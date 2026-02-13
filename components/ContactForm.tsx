@@ -1,0 +1,47 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+
+export function ContactForm() {
+    return (
+        <div className="w-full max-w-lg mx-auto rounded-2xl border border-border bg-surface-2 p-8">
+            <h3 className="font-display text-xl font-bold mb-1">Send us a message</h3>
+            <p className="text-sm text-text-secondary mb-6">
+                We usually respond within 24 hours.
+            </p>
+            <form className="grid gap-5" onSubmit={(e) => e.preventDefault()}>
+                <div className="grid gap-2">
+                    <Label htmlFor="name" className="text-sm text-text-secondary">Name</Label>
+                    <Input
+                        id="name"
+                        placeholder="John Doe"
+                        className="bg-background border-border text-foreground placeholder:text-text-tertiary"
+                    />
+                </div>
+                <div className="grid gap-2">
+                    <Label htmlFor="email" className="text-sm text-text-secondary">Email</Label>
+                    <Input
+                        id="email"
+                        type="email"
+                        placeholder="john@example.com"
+                        className="bg-background border-border text-foreground placeholder:text-text-tertiary"
+                    />
+                </div>
+                <div className="grid gap-2">
+                    <Label htmlFor="message" className="text-sm text-text-secondary">Message</Label>
+                    <Textarea
+                        id="message"
+                        placeholder="How can we help you?"
+                        className="min-h-[120px] bg-background border-border text-foreground placeholder:text-text-tertiary"
+                    />
+                </div>
+                <Button variant="accent" type="submit" className="w-full">
+                    Send Message
+                </Button>
+            </form>
+        </div>
+    )
+}
