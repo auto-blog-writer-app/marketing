@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   title: "Autoblogwriter — Stop writing blog posts. Start ranking for them.",
   description:
     "AI-generated posts, automatic scheduling, and built-in SEO — delivered through a simple React SDK. Your blog runs itself.",
+  openGraph: {
+    images: [{ url: "/og-image.png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
