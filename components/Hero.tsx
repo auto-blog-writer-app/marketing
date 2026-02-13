@@ -42,7 +42,7 @@ export function Hero() {
                 >
                     {/* Badge */}
                     <motion.div variants={fadeInUp}>
-                        <div className="inline-flex items-center rounded-full border border-border bg-surface-2 px-4 py-1.5 text-sm font-medium text-text-secondary mb-8 shadow-sm">
+                        <div className="inline-flex items-center rounded-full border border-border bg-surface-2 px-4 py-1.5 text-sm font-medium text-text-secondary mb-8 mt-8 shadow-sm">
                             <span className="relative flex h-2 w-2 mr-2.5">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
