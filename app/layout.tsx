@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -40,6 +41,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-93YYK3V492"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-93YYK3V492');
+          `}
+        </Script>
+      </head>
       <body
         className={`${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} antialiased`}
       >
