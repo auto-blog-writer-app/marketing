@@ -134,7 +134,8 @@ export function Pricing() {
                     viewport={viewportConfig}
                 >
                     <p className="text-sm font-medium text-primary">
-                        Founding Member Discount — 40% off your first year on Pro or Business.{" "}
+                        Founding Member Discount — 40% off your first year on Pro or Business. Use code{" "}
+                        <span className="font-bold">FOUNDER</span> at checkout.{" "}
                         <span className="text-text-secondary">Limited time only.</span>
                     </p>
                 </motion.div>
