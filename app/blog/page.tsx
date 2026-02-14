@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import Image from "next/image"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
 import { fetchBlogPosts } from "@autoblogwriter/sdk/next"
 import { BlogPostList } from "@autoblogwriter/sdk/react"
-import { BlogPostGrid } from "./BlogPostGrid"
 
 export const metadata: Metadata = {
     title: "Blog — Autoblogwriter",
@@ -31,9 +31,8 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                             Insights, strategies, and updates from the Autoblogwriter team.
                         </p>
                     </div>
-
-                    {/* <BlogPostGrid posts={posts} /> */}
-                    <BlogPostList posts={posts} linkComponent={Link} layout="card" postsPerPage={6} page={pageNumber} paginationHref={(nextPage) => `/blog?page=${nextPage}`} />
+                    <BlogPostList posts={posts} linkComponent={Link} layout="card" postsPerPage={6} page={pageNumber} paginationHref={(nextPage) => `/blog?page=${nextPage}`} 
+                        imageComponent={Image} imageProps={{ width: 1000, height: 1000 }}/>
                 </div>
             </main>
             <Footer />
