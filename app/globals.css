@@ -264,14 +264,23 @@ body::before {
   color: var(--ba-color-text-muted);
 }
 
+/* Any nested list defaults to ul-style bullets */
 .blog-post-content .ba-markdown ul ul,
-.blog-post-content .ba-markdown ol ul {
+.blog-post-content .ba-markdown ol ul,
+.blog-post-content .ba-markdown ul ol,
+.blog-post-content .ba-markdown ol ol {
   list-style-type: circle;
   margin: 0.35rem 0;
 }
 
 .blog-post-content .ba-markdown ul ul ul,
-.blog-post-content .ba-markdown ol ul ul {
+.blog-post-content .ba-markdown ol ul ul,
+.blog-post-content .ba-markdown ul ol ul,
+.blog-post-content .ba-markdown ol ol ul,
+.blog-post-content .ba-markdown ul ul ol,
+.blog-post-content .ba-markdown ol ul ol,
+.blog-post-content .ba-markdown ul ol ol,
+.blog-post-content .ba-markdown ol ol ol {
   list-style-type: square;
 }
 
