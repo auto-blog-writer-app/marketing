@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
 import { fetchBlogPosts } from "@autoblogwriter/sdk/next"
+import { BlogPostList } from "@autoblogwriter/sdk/react"
 import { BlogPostGrid } from "./BlogPostGrid"
 
 export const metadata: Metadata = {
@@ -10,8 +12,10 @@ export const metadata: Metadata = {
         "Insights on AI content generation, SEO strategy, and scaling organic traffic. From the Autoblogwriter team.",
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+    const { page } = await searchParams;
     const { posts } = await fetchBlogPosts();
+    const pageNumber = Math.max(1, Number(page ?? "1"));
 
     return (
         <div className="min-h-screen bg-background">
@@ -28,7 +32,8 @@ export default async function BlogPage() {
                         </p>
                     </div>
 
-                    <BlogPostGrid posts={posts} />
+                    {/* <BlogPostGrid posts={posts} /> */}
+                    <BlogPostList posts={posts} linkComponent={Link} layout="card" postsPerPage={6} page={pageNumber} paginationHref={(nextPage) => `/blog?page=${nextPage}`} />
                 </div>
             </main>
             <Footer />

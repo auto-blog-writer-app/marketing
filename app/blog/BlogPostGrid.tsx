@@ -36,6 +36,8 @@ export function BlogPostGrid({ posts }: { posts: BlogPost[] }) {
                         >
                             {post.metadata?.ogImageUrl ? (
                                 <Image
+                                    width={1000}
+                                    height={1000}
                                     src={post.metadata.ogImageUrl}
                                     alt={post.title}
                                     className="aspect-video w-full object-cover"
