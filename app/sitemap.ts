@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next"
+import { generateBlogSitemap } from "@autoblogwriter/sdk/next"
+
+export const revalidate = 300;
 
 const BASE_URL = "https://autoblogwriter.app"
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    return [
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const staticEntries: MetadataRoute.Sitemap = [
         {
             url: BASE_URL,
             lastModified: new Date(),
@@ -47,4 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.3,
         },
     ]
+
+    const blogEntries = await generateBlogSitemap();
+
+    return [...staticEntries, ...blogEntries];
 }

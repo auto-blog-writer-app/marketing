@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Outfit, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import "@autoblogwriter/sdk/styles.css";
 import "./globals.css";
+import { createAutoBlogWriterFromEnv } from "@autoblogwriter/sdk";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -21,10 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+const { siteUrl } = createAutoBlogWriterFromEnv();
+
 export const metadata: Metadata = {
   title: "Autoblogwriter — Stop writing blog posts. Start ranking for them.",
   description:
     "AI-generated posts, automatic scheduling, and built-in SEO — delivered through a simple React SDK. Your blog runs itself.",
+  metadataBase: new URL(siteUrl),
   openGraph: {
     images: [{ url: "/og-image.png" }],
   },

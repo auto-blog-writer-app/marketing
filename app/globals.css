@@ -141,3 +141,104 @@ body::before {
 .syntax-function { color: #E0E0E4; }
 .syntax-punctuation { color: #9B9BA5; }
 .syntax-number { color: #F5C542; }
+
+/* ── SDK light-theme overrides ── */
+:root {
+  --ba-color-bg: #FAFAF8;
+  --ba-color-text: #1A1A1F;
+  --ba-color-text-muted: #9B9BA5;
+  --ba-color-text-secondary: #5C5C66;
+  --ba-color-text-content: #3A3A44;
+  --ba-color-link: #059669;
+  --ba-color-link-hover: #047857;
+  --ba-color-border: rgba(0, 0, 0, 0.08);
+  --ba-color-border-hover: rgba(0, 0, 0, 0.15);
+  --ba-color-card-bg: #FFFFFF;
+  --ba-color-card-bg-hover: #F8F8F6;
+  --ba-color-chip-bg: rgba(5, 150, 105, 0.08);
+  --ba-color-chip-border: rgba(5, 150, 105, 0.25);
+  --ba-color-chip-text: #059669;
+  --ba-color-code-bg: rgba(0, 0, 0, 0.05);
+  --ba-color-pre-bg: #1E1E22;
+  --ba-color-img-shadow: rgba(0, 0, 0, 0.08);
+  --ba-font-sans: var(--font-instrument), system-ui, sans-serif;
+  --ba-font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+/* ── Blog post article typography ── */
+.blog-post-content .ba-markdown {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ba-color-text-content);
+}
+
+.blog-post-content .ba-markdown h1,
+.blog-post-content .ba-markdown h2,
+.blog-post-content .ba-markdown h3,
+.blog-post-content .ba-markdown h4 {
+  color: var(--ba-color-text);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.blog-post-content .ba-markdown h2 {
+  font-size: 1.65rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.blog-post-content .ba-markdown h3 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+
+.blog-post-content .ba-markdown p {
+  margin: 1.25rem 0;
+}
+
+.blog-post-content .ba-markdown a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(5, 150, 105, 0.35);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+
+.blog-post-content .ba-markdown a:hover {
+  text-decoration-color: #059669;
+}
+
+.blog-post-content .ba-markdown strong {
+  color: var(--ba-color-text);
+  font-weight: 600;
+}
+
+.blog-post-content .ba-markdown code {
+  font-size: 0.85em;
+  padding: 0.2em 0.45em;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.blog-post-content .ba-markdown pre {
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.blog-post-content .ba-markdown pre code {
+  color: #E0E0E4;
+  font-weight: 400;
+}
+
+.blog-post-content .ba-markdown img {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.blog-post-content .ba-category-chip {
+  font-family: var(--font-instrument), system-ui, sans-serif;
+}
