@@ -133,10 +133,8 @@ export function Pricing() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={viewportConfig}
                 >
-                    <p className="text-sm font-medium text-primary">
-                        Founding Member Discount — 40% off your first year on Pro or Business. Use code{" "}
-                        <span className="font-bold">FOUNDER</span> at checkout.{" "}
-                        <span className="text-text-secondary">Limited time only.</span>
+                    <p className="text-sm font-medium text-primary text-center">
+                        Founding Member Discount — 40% off your first year with code FOUNDER. <span className="text-text-secondary">Limited time only.</span>
                     </p>
                 </motion.div>
 
