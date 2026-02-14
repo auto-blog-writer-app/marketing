@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
@@ -67,7 +68,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                         </div>
 
                         {post.images?.hero?.url && (
-                            <img
+                            <Image
                                 src={post.images?.hero?.url}
                                 alt={post.title}
                                 className="w-full aspect-video object-cover rounded-2xl border border-border mb-12"

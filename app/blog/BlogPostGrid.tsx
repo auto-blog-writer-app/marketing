@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import type { BlogPost } from "@autoblogwriter/sdk"
 import { Button } from "@/components/ui/button"
 
@@ -34,7 +35,7 @@ export function BlogPostGrid({ posts }: { posts: BlogPost[] }) {
                             className="group flex flex-col h-full rounded-2xl border border-border bg-surface-2 overflow-hidden transition-all duration-200 hover:border-border-hover hover:-translate-y-1"
                         >
                             {post.metadata?.ogImageUrl ? (
-                                <img
+                                <Image
                                     src={post.metadata.ogImageUrl}
                                     alt={post.title}
                                     className="aspect-video w-full object-cover"
