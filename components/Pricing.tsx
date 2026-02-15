@@ -15,11 +15,11 @@ const tiers = [
         annualPrice: "$0",
         description: "For personal blogs and developers evaluating.",
         features: [
-            "5 AI articles / month",
+            "3 AI articles / month",
+            "3 AI image generations / month",
             "20 AI idea generations / month",
             "10 AI polish edits / month",
             "1 workspace",
-            "5 active scheduled posts",
             "Rich text editor",
             "SEO scorer + metadata",
             "SDK + React components",
@@ -28,7 +28,7 @@ const tiers = [
             "Community support",
         ],
         excluded: [
-            "AI image generation",
+            "Auto Scheduler (batch)",
             "GA4 analytics",
             "Content performance",
         ],
