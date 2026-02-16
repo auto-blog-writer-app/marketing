@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const title = "Privacy Policy — Autoblogwriter";
+const title = "Privacy Policy | Autoblogwriter";
 const description =
   "Read how Autoblogwriter collects, uses, and protects data across the marketing site and product.";
 

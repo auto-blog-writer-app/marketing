@@ -6,7 +6,7 @@ import { FAQ } from "@/components/FAQ";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 
-const title = "Pricing — Autoblogwriter";
+const title = "Pricing | Autoblogwriter";
 const description =
   "Compare plans for AI blog generation, automatic SEO metadata, scheduling, and Next.js rendering. Start with a free trial.";
 

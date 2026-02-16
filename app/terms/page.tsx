@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const title = "Terms of Service — Autoblogwriter";
+const title = "Terms of Service | Autoblogwriter";
 const description =
   "Review the Autoblogwriter terms for account use, billing, ownership, and service limitations.";
 

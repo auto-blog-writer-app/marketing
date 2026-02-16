@@ -5,7 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 
-const title = "Contact — Autoblogwriter";
+const title = "Contact | Autoblogwriter";
 const description =
   "Contact the Autoblogwriter team for integration questions, plan guidance, or partnership inquiries.";
 

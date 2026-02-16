@@ -7,7 +7,7 @@ import { fetchBlogPosts } from "@autoblogwriter/sdk/next"
 import { BlogPostList } from "@autoblogwriter/sdk/react"
 
 export const metadata: Metadata = {
-    title: "Blog — Autoblogwriter",
+    title: "Blog | Autoblogwriter",
     description:
         "Insights on AI content generation, SEO strategy, and scaling organic traffic. From the Autoblogwriter team.",
 }

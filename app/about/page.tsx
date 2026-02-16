@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 import { getSignupUrl } from "@/lib/links";
 
-const title = "About — Autoblogwriter";
+const title = "About | Autoblogwriter";
 const description =
   "Learn why Autoblogwriter exists, who it serves, and how it helps technical teams run content as a repeatable growth channel.";
 
