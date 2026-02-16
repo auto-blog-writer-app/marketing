@@ -1,159 +1,215 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Terminal, Settings, TrendingUp } from "lucide-react"
-import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations"
+import { useRef } from "react";
+import { motion } from "framer-motion";
+import { BrainCircuit, CalendarClock, Component, Database, SearchCheck, Terminal } from "lucide-react";
+
+import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
+import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
 const steps = [
-    {
-        number: "01",
-        title: "Install the SDK",
-        description: "Add the React components and helpers to your Next.js project with a single command.",
-        icon: Terminal,
-        visual: (
-            <div className="rounded-xl code-block border border-black/10 p-4 font-mono text-sm">
-                <span className="syntax-comment">$ </span>
-                <span className="syntax-keyword">npm install</span>
-                <span className="syntax-function"> @autoblogwriter/sdk</span>
-            </div>
-        ),
+  {
+    number: "01",
+    label: "Setup",
+    title: "Connect your workspace and source context",
+    description:
+      "Install the SDK, connect your workspace, and feed product context from your site or docs so output matches your terminology.",
+    icon: Terminal,
+    checks: [
+      "Install SDK in your Next.js app",
+      "Set workspace context and audience",
+      "Sync docs/site language into generation context",
+    ],
+    flow: {
+      input: "Product docs, audience notes, topic goals",
+      action: "Context ingestion + workspace configuration",
+      output: "Brand-aligned generation baseline",
     },
-    {
-        number: "02",
-        title: "Configure your content",
-        description: "Use the Idea Generator to find high-impact topics, then set your auto-scheduler to keep posts flowing.",
-        icon: Settings,
-        visual: (
-            <div className="rounded-xl bg-surface-1 border border-border p-4 text-sm space-y-2">
-                <div className="flex items-center justify-between">
-                    <span className="text-text-secondary">Topics</span>
-                    <span className="text-primary font-mono text-xs">3 queued</span>
-                </div>
-                <div className="flex gap-2 flex-wrap">
-                    {["nextjs seo", "react perf", "typescript tips"].map((k) => (
-                        <span key={k} className="px-2 py-0.5 rounded-md bg-accent-muted text-primary text-xs font-mono">
-                            {k}
-                        </span>
-                    ))}
-                </div>
-                <div className="flex items-center justify-between pt-1">
-                    <span className="text-text-secondary">Auto-Schedule</span>
-                    <span className="text-foreground text-xs">Weekly, Mon 9am</span>
-                </div>
-            </div>
-        ),
+  },
+  {
+    number: "02",
+    label: "Production",
+    title: "Generate ideas, drafts, and metadata",
+    description:
+      "Run keyword and competitor-informed idea generation, create drafts in bulk, and prepare metadata for each post automatically.",
+    icon: BrainCircuit,
+    checks: [
+      "Idea generation from keyword opportunities",
+      "AI drafts with metadata and structure",
+      "Optional batch generation for programmatic SEO",
+    ],
+    flow: {
+      input: "Seed keywords + competitor topics",
+      action: "AI idea, draft, and metadata generation",
+      output: "Review-ready content queue",
     },
-    {
-        number: "03",
-        title: "Watch traffic grow",
-        description: "SEO-optimized posts publish on schedule. Drop in the React components and your blog is live.",
-        icon: TrendingUp,
-        visual: (
-            <div className="rounded-xl bg-surface-1 border border-border p-4">
-                <div className="flex items-end gap-1 h-16">
-                    {[20, 28, 25, 35, 42, 38, 55, 62, 58, 72, 80, 95].map((h, i) => (
-                        <div
-                            key={i}
-                            className="flex-1 rounded-sm bg-primary/20"
-                            style={{ height: `${h}%` }}
-                        >
-                            <div
-                                className="w-full rounded-sm bg-primary"
-                                style={{ height: `${Math.min(100, h + 10)}%` }}
-                            />
-                        </div>
-                    ))}
-                </div>
-                <div className="flex items-center justify-between mt-2">
-                    <span className="text-xs text-text-tertiary">Jan</span>
-                    <span className="text-xs text-primary font-medium">+340% traffic</span>
-                    <span className="text-xs text-text-tertiary">Dec</span>
-                </div>
-            </div>
-        ),
+  },
+  {
+    number: "03",
+    label: "Publish",
+    title: "Schedule and render in your app",
+    description:
+      "Autoblogwriter serves as the managed CMS layer while your Next.js frontend renders posts with SDK components on your domain.",
+    icon: CalendarClock,
+    checks: [
+      "Auto-scheduler controls publishing cadence",
+      "SDK components render posts in Next.js",
+      "Metadata and publishing stay synchronized",
+    ],
+    flow: {
+      input: "Approved draft queue",
+      action: "Scheduled publish + component rendering",
+      output: "Live blog on your app with compounding output",
     },
-]
+  },
+] as const;
+
+const outcomeItems = [
+  {
+    icon: Database,
+    title: "Managed CMS Layer",
+    text: "Autoblogwriter manages content operations and metadata lifecycle.",
+  },
+  {
+    icon: Component,
+    title: "Native Next.js Rendering",
+    text: "Your app stays in control of design and frontend behavior.",
+  },
+  {
+    icon: SearchCheck,
+    title: "SEO-Ready Publishing",
+    text: "Each post ships with metadata and a repeatable publishing workflow.",
+  },
+] as const;
 
 export function HowItWorks() {
-    return (
-        <section id="how-it-works" className="relative py-24 md:py-32">
-            <div className="container mx-auto px-4 md:px-6">
-                <motion.div
-                    className="mx-auto max-w-[58rem] text-center mb-16"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={viewportConfig}
-                >
-                    <motion.p variants={fadeInUp} className="text-sm font-medium text-primary mb-3 tracking-wide uppercase">
-                        How It Works
-                    </motion.p>
-                    <motion.h2
-                        variants={fadeInUp}
-                        className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-4"
-                    >
-                        Live in five minutes
-                    </motion.h2>
-                    <motion.p variants={fadeInUp} className="text-text-secondary text-lg max-w-2xl mx-auto">
-                        From npm install to published posts — three steps, no backend required.
-                    </motion.p>
-                </motion.div>
+  const didTrackSection = useRef(false);
 
-                {/* Desktop: horizontal cards with dashed line between */}
-                <motion.div
-                    className="hidden md:grid grid-cols-3 gap-6 relative"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={viewportConfig}
-                >
-                    {/* Connecting dashed line */}
-                    <div className="absolute top-12 left-[20%] right-[20%] h-px border-t border-dashed border-primary/20 pointer-events-none" />
+  return (
+    <section id="how-it-works" className="relative py-20 md:py-24 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(5,150,105,0.07)_0%,_transparent_60%)] pointer-events-none" />
 
-                    {steps.map((step) => (
-                        <motion.div
-                            key={step.number}
-                            variants={fadeInUp}
-                            className="relative rounded-2xl border border-border bg-surface-2 p-6 text-center"
-                        >
-                            <div className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-accent-muted mb-5 relative z-10">
-                                <step.icon className="h-6 w-6 text-primary" />
-                            </div>
-                            <span className="block text-xs font-mono text-text-tertiary mb-2">{step.number}</span>
-                            <h3 className="font-display text-lg font-bold mb-2">{step.title}</h3>
-                            <p className="text-text-secondary text-sm mb-5 leading-relaxed">{step.description}</p>
-                            {step.visual}
-                        </motion.div>
-                    ))}
-                </motion.div>
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <motion.div
+          className="mx-auto max-w-[64rem] text-center mb-12"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportConfig}
+          onViewportEnter={() => {
+            if (didTrackSection.current) {
+              return;
+            }
+            didTrackSection.current = true;
+            trackMarketingEvent("marketing_section_viewed", {
+              section: "how_it_works",
+              position: "how_it_works",
+            });
+          }}
+        >
+          <motion.p variants={fadeInUp} className="text-sm font-medium text-primary mb-3 tracking-wide uppercase">
+            How It Works
+          </motion.p>
+          <motion.h2
+            variants={fadeInUp}
+            className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-3 max-w-4xl mx-auto"
+          >
+            A three-stage publishing pipeline for teams that ship in Next.js.
+          </motion.h2>
+          <motion.p variants={fadeInUp} className="text-text-secondary text-base md:text-lg max-w-3xl mx-auto">
+            Configure context once, generate content at scale, and publish through a managed CMS
+            layer while keeping your frontend in your own codebase.
+          </motion.p>
+        </motion.div>
 
-                {/* Mobile: vertical stack */}
-                <motion.div
-                    className="md:hidden space-y-6"
-                    variants={staggerContainer}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={viewportConfig}
-                >
-                    {steps.map((step) => (
-                        <motion.div
-                            key={step.number}
-                            variants={fadeInUp}
-                            className="rounded-2xl border border-border bg-surface-2 p-6"
-                        >
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-accent-muted">
-                                    <step.icon className="h-5 w-5 text-primary" />
-                                </div>
-                                <span className="text-xs font-mono text-text-tertiary">{step.number}</span>
-                            </div>
-                            <h3 className="font-display text-lg font-bold mb-2">{step.title}</h3>
-                            <p className="text-text-secondary text-sm mb-4 leading-relaxed">{step.description}</p>
-                            {step.visual}
-                        </motion.div>
-                    ))}
-                </motion.div>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <motion.aside
+            className="lg:col-span-4"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
+            viewport={viewportConfig}
+          >
+            <div className="lg:sticky lg:top-24 rounded-2xl border border-border bg-surface-2 p-5 md:p-6 glow-accent">
+              <p className="text-xs font-mono text-primary tracking-wide">Outcome</p>
+              <h3 className="font-display text-xl md:text-2xl font-bold mt-2 mb-4">What this gives you</h3>
+              <div className="space-y-3">
+                {outcomeItems.map((item) => (
+                  <div key={item.title} className="rounded-xl border border-border bg-background p-3.5">
+                    <div className="flex items-center gap-2.5 mb-1.5">
+                      <item.icon className="h-4 w-4 text-primary" />
+                      <p className="text-sm font-semibold text-foreground">{item.title}</p>
+                    </div>
+                    <p className="text-sm text-text-secondary leading-relaxed">{item.text}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-        </section>
-    )
+          </motion.aside>
+
+          <motion.div
+            className="lg:col-span-8 relative"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
+            <div className="hidden md:block absolute left-[1.05rem] top-6 bottom-6 w-px bg-gradient-to-b from-primary/40 via-primary/20 to-transparent" />
+
+            <div className="space-y-4">
+              {steps.map((step) => (
+                <motion.article
+                  key={step.number}
+                  variants={fadeInUp}
+                  className="relative rounded-2xl border border-border bg-surface-2 p-5 md:p-6"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-accent-muted text-primary text-xs font-mono">
+                      {step.number}
+                    </span>
+                    <span className="text-xs font-semibold tracking-wide uppercase text-text-tertiary">
+                      {step.label}
+                    </span>
+                  </div>
+
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <div className="inline-flex items-center justify-center h-9 w-9 rounded-xl bg-accent-muted mb-2.5">
+                        <step.icon className="h-5 w-5 text-primary" />
+                      </div>
+                      <h3 className="font-display text-lg md:text-xl font-bold mb-2">{step.title}</h3>
+                      <p className="text-sm text-text-secondary leading-relaxed mb-3">{step.description}</p>
+
+                      <ul className="space-y-1.5">
+                        {step.checks.map((check) => (
+                          <li key={check} className="text-sm text-text-secondary flex items-start gap-2.5">
+                            <span className="mt-[0.45rem] h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                            <span>{check}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-xl border border-border bg-background p-3.5 md:p-4">
+                      <p className="text-xs font-mono text-text-tertiary mb-2">FLOW</p>
+                      <div className="space-y-2">
+                        <p className="text-xs text-text-tertiary uppercase tracking-wide">Input</p>
+                        <p className="text-sm text-text-secondary leading-relaxed">{step.flow.input}</p>
+                        <div className="h-px bg-border" />
+                        <p className="text-xs text-text-tertiary uppercase tracking-wide">Action</p>
+                        <p className="text-sm text-text-secondary leading-relaxed">{step.flow.action}</p>
+                        <div className="h-px bg-border" />
+                        <p className="text-xs text-primary uppercase tracking-wide">Output</p>
+                        <p className="text-sm text-foreground leading-relaxed">{step.flow.output}</p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 }

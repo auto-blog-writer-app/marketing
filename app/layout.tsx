@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Outfit, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
-import "@autoblogwriter/sdk/styles.css";
-import "./globals.css";
+
 import { createAutoBlogWriterFromEnv } from "@autoblogwriter/sdk";
+import "@autoblogwriter/sdk/styles.css";
+
+import { PostHogProvider } from "@/components/PostHogProvider";
+import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -25,16 +28,41 @@ const jetbrainsMono = JetBrains_Mono({
 
 const { siteUrl } = createAutoBlogWriterFromEnv();
 
+const siteTitle = "Autoblogwriter — Your Next.js blog, on autopilot.";
+const siteDescription =
+  "Generate and publish SEO-ready blog content in your Next.js app with AI writing, scheduling, and drop-in React components.";
+
 export const metadata: Metadata = {
-  title: "Autoblogwriter — Stop writing blog posts. Start ranking for them.",
-  description:
-    "AI-generated posts, automatic scheduling, and built-in SEO — delivered through a simple React SDK. Your blog runs itself.",
+  title: siteTitle,
+  description: siteDescription,
   metadataBase: new URL(siteUrl),
+  applicationName: "Autoblogwriter",
+  authors: [{ name: "Autoblogwriter Team" }],
+  creator: "Autoblogwriter",
+  publisher: "Autoblogwriter",
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "nextjs blog automation",
+    "ai blog generation",
+    "nextjs seo",
+    "react blog components",
+    "headless blog cms",
+    "programmatic seo",
+  ],
   openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+    siteName: "Autoblogwriter",
+    type: "website",
     images: [{ url: "/og-image.png" }],
   },
   twitter: {
     card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/og-image.png"],
   },
 };
@@ -63,7 +91,7 @@ export default function RootLayout({
       <body
         className={`${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        {children}
+        <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
   );

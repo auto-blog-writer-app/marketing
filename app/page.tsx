@@ -1,35 +1,85 @@
-import { Navbar } from "@/components/Navbar"
-import { Hero } from "@/components/Hero"
-import { SocialProof } from "@/components/SocialProof"
-import { Features } from "@/components/Features"
-import { HowItWorks } from "@/components/HowItWorks"
-import { SDKShowcase } from "@/components/SDKShowcase"
-import { Pricing } from "@/components/Pricing"
-import { Testimonials } from "@/components/Testimonials"
-import { FAQ } from "@/components/FAQ"
-import { CTA } from "@/components/CTA"
-import { Footer } from "@/components/Footer"
+import type { Metadata } from "next";
+
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { SocialProof } from "@/components/SocialProof";
+import { Features } from "@/components/Features";
+import { HowItWorks } from "@/components/HowItWorks";
+import { SDKShowcase } from "@/components/SDKShowcase";
+import { Pricing } from "@/components/Pricing";
+import { Testimonials } from "@/components/Testimonials";
+import { FAQ } from "@/components/FAQ";
+import { CTA } from "@/components/CTA";
+import { Footer } from "@/components/Footer";
+
+const title = "Autoblogwriter — Your Next.js blog, on autopilot.";
+const description =
+  "Ship an SEO-ready blog in your Next.js app with AI-generated posts, automatic metadata, scheduling, and React components.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Autoblogwriter",
+    type: "website",
+    images: [{ url: "/og-image.png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.png"],
+  },
+};
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Autoblogwriter",
   url: "https://autoblogwriter.app",
-  description:
-    "AI-powered blog automation for Next.js. Generate SEO-optimized posts, schedule publishing, and display content with drop-in React components.",
+  description,
   contactPoint: {
     "@type": "ContactPoint",
     email: "support@autoblogwriter.app",
     contactType: "customer service",
   },
-}
+};
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Autoblogwriter",
   url: "https://autoblogwriter.app",
-}
+};
+
+const softwareApplicationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Autoblogwriter",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: "https://autoblogwriter.app",
+  description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  featureList: [
+    "AI blog post generation",
+    "Automatic SEO metadata generation",
+    "Programmatic SEO content scheduling",
+    "React blog components for Next.js",
+    "Google Analytics integration",
+    "Multi-workspace collaboration",
+  ],
+};
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -37,34 +87,26 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How does the AI generation work?",
+      name: "How does Autoblogwriter work?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You pick a topic (or let the Idea Generator suggest one). Our AI researches top-ranking content, then writes a unique, structured post with keyword optimization and meta tags built in.",
+        text: "Connect your workspace and brand context, generate SEO-focused posts with AI, then publish on schedule and render everything in your Next.js app with React components.",
       },
     },
     {
       "@type": "Question",
-      name: "Can I edit the posts before publishing?",
+      name: "Do I need to build a custom blog backend?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Absolutely. Every post lands in your dashboard for review before it goes live. Edit, approve, or reschedule — you always have full control.",
+        text: "No. Autoblogwriter provides the managed CMS layer for drafts, metadata, and scheduling, so you do not need to build a separate custom blog backend.",
       },
     },
     {
       "@type": "Question",
-      name: "Does it work with my existing Next.js site?",
+      name: "Can I edit posts before publishing?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Install the SDK, drop in the React components, and your blog is live. Works with any Next.js app using the App Router.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What happens if I cancel?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "If you cancel, you keep all the content generated so far. Your subscription will remain active until the end of the current billing cycle.",
+        text: "Yes. Every draft is editable before publish. You can review, update SEO fields, and schedule each post when you are ready.",
       },
     },
     {
@@ -72,11 +114,11 @@ const faqSchema = {
       name: "Is there a free trial?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, every plan comes with a 14-day free trial. No credit card required.",
+        text: "Yes. Paid plans include a 14-day free trial with no credit card required.",
       },
     },
   ],
-}
+};
 
 export default function Home() {
   return (
@@ -84,7 +126,12 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([organizationSchema, websiteSchema, faqSchema]),
+          __html: JSON.stringify([
+            organizationSchema,
+            websiteSchema,
+            softwareApplicationSchema,
+            faqSchema,
+          ]),
         }}
       />
       <Navbar />
@@ -101,5 +148,5 @@ export default function Home() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }
