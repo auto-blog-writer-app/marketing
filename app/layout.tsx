@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const { siteUrl } = createAutoBlogWriterFromEnv();
 
-const siteTitle = "Autoblogwriter — Your Next.js blog, on autopilot.";
+const siteTitle = "Autoblogwriter | Your Next.js blog, on autopilot.";
 const siteDescription =
   "Generate and publish SEO-ready blog content in your Next.js app with AI writing, scheduling, and drop-in React components.";
 

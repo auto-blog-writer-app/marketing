@@ -12,7 +12,7 @@ import { FAQ } from "@/components/FAQ";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 
-const title = "Autoblogwriter — Your Next.js blog, on autopilot.";
+const title = "Autoblogwriter | Your Next.js blog, on autopilot.";
 const description =
   "Ship an SEO-ready blog in your Next.js app with AI-generated posts, automatic metadata, scheduling, and React components.";
 
