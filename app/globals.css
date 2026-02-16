@@ -287,3 +287,7 @@ body::before {
 .blog-post-content .ba-category-chip {
   font-family: var(--font-instrument), system-ui, sans-serif;
 }
+
+.ba-markdown pre code {
+  color: #e0e0e4;
+}
