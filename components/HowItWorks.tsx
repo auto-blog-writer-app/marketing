@@ -13,16 +13,16 @@ const steps = [
     label: "Setup",
     title: "Connect your workspace and source context",
     description:
-      "Install the SDK, connect your workspace, and feed product context from your site or docs so output matches your terminology.",
+      "Install the SDK, connect your workspace, and use the Content Assistant to pull context from your site, docs, or deep competitor research — so every post starts from your actual positioning.",
     icon: Terminal,
     checks: [
       "Install SDK in your Next.js app",
       "Set workspace context and audience",
-      "Sync docs/site language into generation context",
+      "Run Content Assistant to extract context from URLs, docs, or competitor research",
     ],
     flow: {
       input: "Product docs, audience notes, topic goals",
-      action: "Context ingestion + workspace configuration",
+      action: "Content Assistant extraction + workspace configuration",
       output: "Brand-aligned generation baseline",
     },
   },
@@ -49,11 +49,11 @@ const steps = [
     label: "Publish",
     title: "Schedule and render in your app",
     description:
-      "Autoblogwriter serves as the managed CMS layer while your Next.js frontend renders posts with SDK components on your domain.",
+      "Autoblogwriter serves as the managed CMS layer while your Next.js frontend renders posts using the `AutoBlogPost` and `AutoBlogPostList` server components on your own domain.",
     icon: CalendarClock,
     checks: [
       "Auto-scheduler controls publishing cadence",
-      "SDK components render posts in Next.js",
+      "`AutoBlogPost` server component renders posts in Next.js",
       "Metadata and publishing stay synchronized",
     ],
     flow: {
@@ -117,8 +117,8 @@ export function HowItWorks() {
             A three-stage publishing pipeline for teams that ship in Next.js.
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-text-secondary text-base md:text-lg max-w-3xl mx-auto">
-            Configure context once, generate content at scale, and publish through a managed CMS
-            layer while keeping your frontend in your own codebase.
+            Run the Content Assistant once to source context, generate on-brand drafts at scale,
+            and publish through a managed CMS layer — your Next.js frontend stays entirely in your codebase.
           </motion.p>
         </motion.div>
 
