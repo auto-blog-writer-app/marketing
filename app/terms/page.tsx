@@ -41,7 +41,9 @@ export default function TermsPage() {
           <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl mb-2">
             Terms of Service
           </h1>
-          <p className="text-text-tertiary text-sm mb-12">Last updated: February 2026</p>
+          <p className="text-text-tertiary text-sm mb-12">
+            Last updated: February 18, 2026
+          </p>
 
           <div className="prose-custom space-y-8 text-text-secondary leading-relaxed">
             <section>
@@ -61,14 +63,15 @@ export default function TermsPage() {
               </h2>
               <p>
                 Autoblogwriter provides AI-powered blog content generation,
-                scheduling, and publishing tools delivered through a web dashboard
-                and React SDK. The Service is provided on a subscription basis.
+                scheduling, and publishing tools delivered through a web dashboard,
+                API, and React SDK. The Service is provided on a subscription
+                basis.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                3. Accounts
+                3. Accounts and Security
               </h2>
               <p>
                 You are responsible for maintaining the security of your account
@@ -79,7 +82,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                4. Content Ownership
+                4. Your Content and Ownership
               </h2>
               <p>
                 You retain ownership of all content generated through the Service.
@@ -90,43 +93,109 @@ export default function TermsPage() {
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                5. Acceptable Use
+                5. Acceptable Use and Abuse Prevention
               </h2>
-              <p>
-                You agree not to use the Service to generate content that is
-                illegal, harmful, threatening, abusive, defamatory, or otherwise
-                objectionable. We reserve the right to suspend accounts that
-                violate this policy.
+              <p className="mb-3">
+                You agree not to misuse the Service. Prohibited uses include:
+              </p>
+              <ul className="list-disc list-inside space-y-1 ml-1">
+                <li>Illegal, harmful, threatening, abusive, or defamatory content</li>
+                <li>Infringing content or content that violates third-party rights</li>
+                <li>Spam, deceptive behavior, or attempts to evade enforcement</li>
+                <li>
+                  Reverse engineering, scraping, probing, or disrupting the Service
+                </li>
+                <li>
+                  Excessive, automated, or abusive usage of AI features (including
+                  attempts to bypass usage limits)
+                </li>
+              </ul>
+              <p className="mt-3">
+                To protect the Service and other customers, we may apply rate
+                limits or throttling to AI features, restrict certain actions, or
+                suspend/terminate accounts when we detect abuse, unusual activity,
+                or repeated violations of these Terms.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                6. Payment and Billing
+                6. Payment and Billing (Stripe)
               </h2>
               <p>
-                Paid plans are billed in advance on a monthly basis. Refunds are
-                not provided for partial months of service. You may cancel your
-                subscription at any time and will retain access through the end of
-                your current billing period.
+                Paid plans are billed in advance and processed by Stripe. By
+                subscribing, you authorize us (through Stripe) to charge your
+                payment method on a recurring basis according to your plan. You
+                can cancel at any time; unless required by law, we do not provide
+                refunds for partial billing periods.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                7. Limitation of Liability
+                7. AI Outputs and Your Responsibility
               </h2>
               <p>
-                The Service is provided &ldquo;as is&rdquo; without warranties of
-                any kind. Autoblogwriter shall not be liable for any indirect,
-                incidental, special, or consequential damages arising from your use
-                of the Service.
+                The Service uses AI to generate text and metadata based on inputs
+                you provide. AI outputs may be inaccurate, incomplete, or
+                inappropriate for your use case. You are responsible for reviewing,
+                editing, and verifying outputs (including citations, claims, and
+                compliance with applicable laws and platform policies) before you
+                publish or rely on them.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                8. Changes to Terms
+                8. Third-Party Services
+              </h2>
+              <p>
+                The Service may integrate with or rely on third-party services,
+                including authentication (Better Auth), analytics (Google Analytics
+                and PostHog), and error monitoring (Sentry). Your use of those
+                services may be subject to their terms and policies.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-lg font-bold text-foreground mb-3">
+                9. Disclaimer of Warranties
+              </h2>
+              <p>
+                The Service is provided &ldquo;as is&rdquo; and &ldquo;as
+                available&rdquo; without warranties of any kind, whether express,
+                implied, or statutory, including implied warranties of
+                merchantability, fitness for a particular purpose, and
+                non-infringement.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-lg font-bold text-foreground mb-3">
+                10. Limitation of Liability
+              </h2>
+              <p>
+                To the fullest extent permitted by law, Autoblogwriter will not be
+                liable for any indirect, incidental, special, consequential, or
+                punitive damages, or any loss of profits, revenues, data, or
+                goodwill, arising from or related to your use of the Service.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-lg font-bold text-foreground mb-3">
+                11. Termination
+              </h2>
+              <p>
+                You may stop using the Service at any time. We may suspend or
+                terminate your access to the Service if you violate these Terms,
+                if required by law, or to protect the Service and other customers.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-lg font-bold text-foreground mb-3">
+                12. Changes to Terms
               </h2>
               <p>
                 We reserve the right to modify these terms at any time. Continued
@@ -137,7 +206,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="font-display text-lg font-bold text-foreground mb-3">
-                9. Contact
+                13. Contact
               </h2>
               <p>
                 Questions about these terms? Reach out at{" "}
