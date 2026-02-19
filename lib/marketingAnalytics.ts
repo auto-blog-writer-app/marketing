@@ -7,6 +7,7 @@ export type MarketingEventName =
   | "marketing_nav_clicked"
   | "marketing_cta_clicked"
   | "marketing_section_viewed"
+  | "marketing_how_it_works_step_clicked"
   | "marketing_pricing_plan_selected"
   | "marketing_faq_opened"
   | "marketing_contact_form_submitted"
