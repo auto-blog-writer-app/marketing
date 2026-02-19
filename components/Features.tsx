@@ -21,9 +21,9 @@ import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 const heroFeature = {
   title: "Content Assistant",
   description:
-    "Build a structured workspace context from your own URLs and documents, then run deep competitor and keyword research — all before a word is generated. The Source tab extracts product language from any URL or doc; the Research tab maps keyword opportunities, content angles, and competitor gaps.",
+    "Build a structured workspace context from your own URLs and documents, then run deep competitor and keyword research - all before a word is generated. The Source tab extracts product language from any URL or doc; the Research tab maps keyword opportunities, content angles, and competitor gaps.",
   shortDescription:
-    "Pull context from your site, docs, or competitors — then run deep keyword and competitive research to prioritize exactly what to write next.",
+    "Pull context from your site, docs, or competitors - then run deep keyword and competitive research to prioritize exactly what to write next.",
   icon: Brain,
   badge: "New",
 };
@@ -32,7 +32,7 @@ const features = [
   {
     title: "AI Blog Generation",
     description:
-      "Turn a topic into a structured, publish-ready post calibrated to your product positioning and target audience — not a generic AI draft.",
+      "Turn a topic into a structured, publish-ready post calibrated to your product positioning and target audience - not a generic AI draft.",
     icon: Wand2,
   },
   {
@@ -44,7 +44,7 @@ const features = [
   {
     title: "React Blog Components",
     description:
-      "Render posts with `AutoBlogPost` and `AutoBlogPostList` server components in your existing Next.js app — no custom CMS frontend needed.",
+      "Render posts with `AutoBlogPost` and `AutoBlogPostList` server components in your existing Next.js app - no custom CMS frontend needed.",
     icon: Component,
   },
   {
@@ -117,7 +117,7 @@ export function Features() {
             variants={fadeInUp}
             className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-4 max-w-3xl mx-auto"
           >
-            From research to published post — without leaving your stack.
+            From research to published post - without leaving your stack.
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-text-secondary text-lg max-w-2xl mx-auto">
             Autoblogwriter gives dev teams a complete content pipeline: source context, generate
@@ -132,7 +132,7 @@ export function Features() {
           whileInView="visible"
           viewport={viewportConfig}
         >
-          {/* Content Assistant — hero card */}
+          {/* Content Assistant - hero card */}
           <motion.div
             variants={fadeInUp}
             whileHover={{ y: -3 }}
@@ -171,7 +171,7 @@ export function Features() {
             </div>
           </motion.div>
 
-          {/* Remaining feature cards — 2/3-column grid */}
+          {/* Remaining feature cards - 2/3-column grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {features.map((feature) => (
               <motion.div

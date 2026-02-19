@@ -20,7 +20,7 @@ const tiers = [
       "3 AI articles / month",
       "3 AI image generations / month",
       "20 idea generations / month",
-      "10 polish edits / month",
+      "10 ai edits / month",
       "SEO metadata helpers",
       "React components + SDK",
       "1 workspace",
@@ -45,7 +45,7 @@ const tiers = [
       "50 AI articles / month",
       "100 AI image generations / month",
       "Unlimited idea generations",
-      "Unlimited polish edits",
+      "Unlimited ai edits",
       "Auto Scheduler",
       "Google Analytics integration",
       "3 workspaces",
@@ -66,7 +66,7 @@ const tiers = [
       "200 AI articles / month",
       "300 AI image generations / month",
       "Unlimited idea generations",
-      "Unlimited polish edits",
+      "Unlimited ai edits",
       "Auto Scheduler",
       "Assistant research",
       "GA4 analytics",
@@ -90,7 +90,7 @@ const tiers = [
       "Unlimited AI articles",
       "Unlimited AI images",
       "Unlimited idea generations",
-      "Unlimited polish edits",
+      "Unlimited ai edits",
       "Auto Scheduler",
       "Assistant research",
       "GA4 analytics",
@@ -109,7 +109,9 @@ const tiers = [
 
 export function Pricing() {
   const [isAnnual, setIsAnnual] = useState(false);
+  const [expandedTiers, setExpandedTiers] = useState<Record<string, boolean>>({});
   const didTrackSection = useRef(false);
+  const defaultVisibleItems = 6;
 
   return (
     <section id="pricing" className="relative py-24 md:py-32">
@@ -193,6 +195,15 @@ export function Pricing() {
           {tiers.map((tier) => {
             const price = isAnnual ? tier.annualPrice : tier.monthlyPrice;
             const isCustom = price === "Custom";
+            const tierItems = [
+              ...tier.features.map((feature) => ({ feature, isIncluded: true })),
+              ...tier.excluded.map((feature) => ({ feature, isIncluded: false })),
+            ];
+            const isExpanded = expandedTiers[tier.name] ?? false;
+            const visibleItems = isExpanded ? tierItems : tierItems.slice(0, defaultVisibleItems);
+            const hasMoreItems = tierItems.length > defaultVisibleItems;
+            const collapsedCardHeightClass = !isExpanded ? "min-h-[34rem]" : "";
+
             return (
               <motion.div
                 key={tier.name}
@@ -202,7 +213,7 @@ export function Pricing() {
                   tier.featured
                     ? "border-[var(--border-accent)] bg-surface-2 glow-accent scale-[1.02] z-10"
                     : "border-border bg-surface-2 hover:border-border-hover"
-                }`}
+                } ${collapsedCardHeightClass}`}
               >
                 {tier.featured && (
                   <div className="absolute -top-3.5 left-0 right-0 mx-auto w-fit rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
@@ -221,19 +232,35 @@ export function Pricing() {
                   <p className="text-text-secondary text-sm mt-1">{tier.description}</p>
                 </div>
                 <ul className="space-y-2.5 mb-6 flex-1">
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-text-secondary">
-                      <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      {feature}
-                    </li>
-                  ))}
-                  {tier.excluded.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-text-secondary/50">
-                      <X className="h-4 w-4 text-text-secondary/30 shrink-0 mt-0.5" />
-                      {feature}
+                  {visibleItems.map((item) => (
+                    <li
+                      key={`${tier.name}-${item.feature}`}
+                      className={`flex items-start gap-2.5 text-sm ${item.isIncluded ? "text-text-secondary" : "text-text-secondary/50"}`}
+                    >
+                      {item.isIncluded ? (
+                        <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      ) : (
+                        <X className="h-4 w-4 text-text-secondary/30 shrink-0 mt-0.5" />
+                      )}
+                      {item.feature}
                     </li>
                   ))}
                 </ul>
+                {hasMoreItems && (
+                  <button
+                    type="button"
+                    className="mb-6 w-fit text-xs font-medium text-primary hover:text-primary/80 transition-colors"
+                    onClick={() =>
+                      setExpandedTiers((prev) => ({
+                        ...prev,
+                        [tier.name]: !isExpanded,
+                      }))
+                    }
+                    aria-expanded={isExpanded}
+                  >
+                    {isExpanded ? "Show less" : `See more (${tierItems.length - defaultVisibleItems})`}
+                  </button>
+                )}
                 <Button variant={tier.featured ? "accent" : "outline"} className="w-full" asChild>
                   <Link
                     href={tier.href}
