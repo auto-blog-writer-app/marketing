@@ -1,4 +1,10 @@
 const DEFAULT_APP_URL = "https://app.autoblogwriter.app";
+const ATTRIBUTION_PARAMS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+] as const;
 
 function trimTrailingSlash(url: string): string {
   return url.replace(/\/+$/, "");
@@ -12,12 +18,29 @@ export function getAppBaseUrl(): string {
   return trimTrailingSlash(configured);
 }
 
+function applyAttributionParams(target: URL): URL {
+  if (typeof window === "undefined") {
+    return target;
+  }
+
+  const currentParams = new URLSearchParams(window.location.search);
+  for (const key of ATTRIBUTION_PARAMS) {
+    const value = currentParams.get(key);
+    if (!value || target.searchParams.has(key)) {
+      continue;
+    }
+    target.searchParams.set(key, value);
+  }
+
+  return target;
+}
+
 export function getSignupUrl(plan?: string): string {
   const signupUrl = new URL("/signup", `${getAppBaseUrl()}/`);
   if (plan) {
     signupUrl.searchParams.set("plan", plan);
   }
-  return signupUrl.toString();
+  return applyAttributionParams(signupUrl).toString();
 }
 
 export function getLoginUrl(): string {
