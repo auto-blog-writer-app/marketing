@@ -15,13 +15,12 @@ export function ContactForm() {
         className="grid gap-5"
         action="https://formspree.io/f/xnqgwego"
         method="POST"
-        onSubmit={(e) => {
+        onSubmit={() => {
           trackMarketingEvent("marketing_contact_form_submitted", {
             section: "contact",
             position: "contact_form",
             cta_label: "Send Message",
           });
-          // Do NOT prevent default or Formspree won’t receive it
         }}
       >
         <div className="grid gap-2">
@@ -30,31 +29,43 @@ export function ContactForm() {
           </Label>
           <Input
             id="name"
+            name="name"            // ✅ REQUIRED
+            required               // ✅ recommended
             placeholder="John Doe"
             className="bg-background border-border text-foreground placeholder:text-text-tertiary"
           />
         </div>
+      
         <div className="grid gap-2">
           <Label htmlFor="email" className="text-sm text-text-secondary">
             Email
           </Label>
           <Input
             id="email"
+            name="email"           // ✅ REQUIRED
             type="email"
+            required
             placeholder="john@example.com"
             className="bg-background border-border text-foreground placeholder:text-text-tertiary"
           />
         </div>
+      
         <div className="grid gap-2">
           <Label htmlFor="message" className="text-sm text-text-secondary">
             Message
           </Label>
           <Textarea
             id="message"
+            name="message"         // ✅ REQUIRED
+            required
             placeholder="How can we help you?"
             className="min-h-[120px] bg-background border-border text-foreground placeholder:text-text-tertiary"
           />
         </div>
+      
+        {/* Optional spam trap */}
+        <input type="text" name="_gotcha" className="hidden" />
+      
         <Button variant="accent" type="submit" className="w-full">
           Send Message
         </Button>
