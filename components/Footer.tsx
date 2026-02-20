@@ -17,17 +17,13 @@ export function Footer() {
                             AI-powered blog automation for Next.js.
                         </p>
                         <div className="flex gap-4">
-                            <Link href="#" className="text-text-tertiary hover:text-primary transition-colors">
+                            <Link href="https://x.com/ConnorFitzDev" className="text-text-tertiary hover:text-primary transition-colors">
                                 <Twitter className="h-5 w-5" />
                                 <span className="sr-only">Twitter</span>
                             </Link>
-                            <Link href="#" className="text-text-tertiary hover:text-primary transition-colors">
+                            <Link href="https://github.com/ConnorFitzgerald17" className="text-text-tertiary hover:text-primary transition-colors">
                                 <Github className="h-5 w-5" />
                                 <span className="sr-only">GitHub</span>
-                            </Link>
-                            <Link href="#" className="text-text-tertiary hover:text-primary transition-colors">
-                                <Linkedin className="h-5 w-5" />
-                                <span className="sr-only">LinkedIn</span>
                             </Link>
                         </div>
                     </div>
