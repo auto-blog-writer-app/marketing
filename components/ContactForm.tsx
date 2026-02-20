@@ -13,13 +13,15 @@ export function ContactForm() {
       <p className="text-sm text-text-secondary mb-6">We usually respond within 24 hours.</p>
       <form
         className="grid gap-5"
+        action="https://formspree.io/f/xnqgwego"
+        method="POST"
         onSubmit={(e) => {
-          e.preventDefault();
           trackMarketingEvent("marketing_contact_form_submitted", {
             section: "contact",
             position: "contact_form",
             cta_label: "Send Message",
           });
+          // Do NOT prevent default or Formspree won’t receive it
         }}
       >
         <div className="grid gap-2">
