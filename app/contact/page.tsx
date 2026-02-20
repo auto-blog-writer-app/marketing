@@ -55,35 +55,11 @@ export default function ContactPage() {
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-accent-muted shrink-0">
-                    <MapPin className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-sm mb-1">Headquarters</h3>
-                    <p className="text-text-secondary text-sm">
-                      123 Innovation Drive
-                      <br />
-                      San Francisco, CA 94103
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-accent-muted shrink-0">
                     <Mail className="h-5 w-5 text-primary" />
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-sm mb-1">Email</h3>
                     <p className="text-text-secondary text-sm">support@autoblogwriter.app</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-accent-muted shrink-0">
-                    <Phone className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-sm mb-1">Phone</h3>
-                    <p className="text-text-secondary text-sm">+1 (555) 123-4567</p>
                   </div>
                 </div>
               </div>
