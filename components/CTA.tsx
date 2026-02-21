@@ -29,10 +29,11 @@ export function CTA() {
               variants={fadeInUp}
               className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-6"
             >
-              Turn SEO execution into a repeatable growth system.
+              Rank on Google.{" "}
+              <span className="gradient-text">Get cited in AI answers.</span>
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-text-secondary text-lg mb-8">
-              See It In Action and launch your first automated SEO workflow this week.
+              Structured content published consistently is the only thing that wins in both channels. Launch your first automated workflow today.
             </motion.p>
             <motion.div variants={fadeInUp}>
               <Button variant="accent" size="lg" asChild>
@@ -42,12 +43,12 @@ export function CTA() {
                     trackMarketingEvent("marketing_cta_clicked", {
                       section: "final_cta",
                       position: "final_cta",
-                      cta_label: "Start Free Trial",
+                      cta_label: "Start winning Google + AI",
                       cta_destination: signupHref,
                     });
                   }}
                 >
-                  Start Free Trial
+                  Start winning Google + AI
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>

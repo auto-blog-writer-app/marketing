@@ -46,3 +46,7 @@ export function getSignupUrl(plan?: string): string {
 export function getLoginUrl(): string {
   return new URL("/login", `${getAppBaseUrl()}/`).toString();
 }
+
+export function getGoogleAuthUrl(): string {
+  return new URL("/api/auth/sign-in/social?provider=google", `${getAppBaseUrl()}/`).toString();
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SocialProof } from "@/components/SocialProof";
+import { FirstPost } from "@/components/FirstPost";
 import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
 import { SDKShowcase } from "@/components/SDKShowcase";
@@ -138,7 +138,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <SocialProof />
+        <FirstPost />
         <Features />
         <HowItWorks />
         <SDKShowcase />
