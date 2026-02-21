@@ -10,9 +10,9 @@ import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
 const highlights = [
-  "Drop-in React components for blog list and post pages",
-  "Metadata and sitemap helpers for Next.js SEO",
-  "Bulk generation plus scheduled publishing workflows",
+  "Drop-in React components for blog lists and post pages",
+  "Built-in metadata, schema, and sitemap generation",
+  "Bulk generation with enforced publishing workflows",
   "Webhooks for revalidation and deployment automation",
 ];
 
@@ -56,20 +56,28 @@ export function SDKShowcase() {
               });
             }}
           >
-            <motion.p variants={fadeInUp} className="text-sm font-medium text-primary mb-3 tracking-wide uppercase">
-              For Developers
+            <motion.p
+              variants={fadeInUp}
+              className="text-sm font-medium text-primary mb-3 tracking-wide uppercase"
+            >
+              Works with modern app stacks
             </motion.p>
+
             <motion.h2
               variants={fadeInUp}
               className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-6 max-w-xl"
             >
-              Your CMS layer, built in.
+              Your CMS layer, without the CMS overhead.
               <br />
-              <span className="gradient-text">No separate CMS infrastructure.</span>
+              <span className="gradient-text">Keep your UI. Enforce your SEO.</span>
             </motion.h2>
-            <motion.p variants={fadeInUp} className="text-text-secondary text-lg mb-8 max-w-lg">
-              Autoblogwriter acts as the managed CMS for drafts, metadata, and scheduling,
-              while your blog UI stays in your Next.js codebase.
+
+            <motion.p
+              variants={fadeInUp}
+              className="text-text-secondary text-lg mb-8 max-w-lg"
+            >
+              Autoblogwriter operates as a managed content layer for drafts, metadata, schema, and scheduling. 
+              Your application renders the UI. The system enforces execution standards behind the scenes.
             </motion.p>
             <motion.ul variants={fadeInUp} className="space-y-3 mb-8">
               {highlights.map((feature) => (

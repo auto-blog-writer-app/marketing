@@ -28,9 +28,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 const { siteUrl } = createAutoBlogWriterFromEnv();
 
-const siteTitle = "Autoblogwriter | Your Next.js blog, on autopilot.";
+const siteTitle = "Autoblogwriter | Automated SEO Infrastructure for SaaS";
+
 const siteDescription =
-  "Generate and publish SEO-ready blog content in your Next.js app with AI writing, scheduling, and drop-in React components.";
+  "Automate structured SEO execution for your SaaS. Generate content, enforce metadata and schema, schedule publishing, and build compounding organic traffic without manual workflows.";
 
 export const metadata: Metadata = {
   title: siteTitle,
@@ -44,12 +45,12 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   keywords: [
-    "nextjs blog automation",
-    "ai blog generation",
-    "nextjs seo",
-    "react blog components",
-    "headless blog cms",
+    "seo automation for saas",
     "programmatic seo",
+    "automated blog publishing",
+    "structured seo workflows",
+    "saas organic growth",
+    "managed content layer",
   ],
   openGraph: {
     title: siteTitle,

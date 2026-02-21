@@ -29,11 +29,10 @@ export function CTA() {
               variants={fadeInUp}
               className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-6"
             >
-              Turn your blog into a repeatable growth system.
+              Turn SEO execution into a repeatable growth system.
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-text-secondary text-lg mb-8">
-              Start your free trial and publish your first AI-assisted post from your
-              own Next.js app.
+              See It In Action and launch your first automated SEO workflow this week.
             </motion.p>
             <motion.div variants={fadeInUp}>
               <Button variant="accent" size="lg" asChild>

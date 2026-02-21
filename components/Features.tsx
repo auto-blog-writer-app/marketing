@@ -2,86 +2,54 @@
 
 import { useRef } from "react";
 import {
-  Wand2,
   Calendar,
   Search,
-  BarChart3,
-  Layers,
-  Component,
   Database,
-  Brain,
-  ImagePlus,
-  SlidersHorizontal,
+  GitBranch,
+  ShieldCheck,
+  CheckCircle,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
-const heroFeature = {
-  title: "Content Assistant",
-  description:
-    "Build a structured workspace context from your own URLs and documents, then run deep competitor and keyword research - all before a word is generated. The Source tab extracts product language from any URL or doc; the Research tab maps keyword opportunities, content angles, and competitor gaps.",
-  shortDescription:
-    "Pull context from your site, docs, or competitors - then run deep keyword and competitive research to prioritize exactly what to write next.",
-  icon: Brain,
-  badge: "New",
-};
-
 const features = [
   {
-    title: "AI Blog Generation",
+    title: "Cadence Without Fire Drills",
     description:
-      "Turn a topic into a structured, publish-ready post calibrated to your product positioning and target audience - not a generic AI draft.",
-    icon: Wand2,
-  },
-  {
-    title: "Automatic Metadata + SEO",
-    description:
-      "Generate titles, descriptions, Open Graph fields, JSON-LD structured data, and sitemap-ready metadata automatically with SDK helpers.",
-    icon: Search,
-  },
-  {
-    title: "React Blog Components",
-    description:
-      "Render posts with `AutoBlogPost` and `AutoBlogPostList` server components in your existing Next.js app - no custom CMS frontend needed.",
-    icon: Component,
-  },
-  {
-    title: "Google Analytics Integration",
-    description:
-      "Connect GA to monitor content performance and identify posts that drive qualified traffic.",
-    icon: BarChart3,
-  },
-  {
-    title: "Programmatic SEO Workflows",
-    description:
-      "Generate ideas, drafts, and images in bulk, then schedule a consistent publishing cadence.",
+      "SEO should not depend on whoever has time this week. Enforced workflows keep publishing predictable, so content ships on schedule even when engineering priorities shift.",
     icon: Calendar,
   },
   {
-    title: "Multi-Workspace Collaboration",
+    title: "Metadata Ships Correctly",
     description:
-      "Run multiple products or client blogs with isolated workspaces and team-friendly controls.",
-    icon: Layers,
+      "Titles, descriptions, canonicals, and Open Graph fields stay aligned on every post. Critical metadata is validated before content goes live, not after rankings slip.",
+    icon: Search,
   },
   {
-    title: "Managed Headless Content Layer",
+    title: "Schema You Can Trust",
     description:
-      "Use Autoblogwriter as your blog CMS layer without building a custom backend or maintaining a separate CMS.",
+      "Structured data is generated and validated automatically, so markup stays consistent, machine-readable, and ready for reliable indexing at scale.",
     icon: Database,
   },
   {
-    title: "AI Image Generation",
+    title: "Publishing Without Regressions",
     description:
-      "Generate featured images and in-post visuals automatically for every post, or plug in your own asset pipeline.",
-    icon: ImagePlus,
+      "Ad hoc handoffs create missed steps and silent SEO defects. A controlled publish path keeps formatting clean and technical standards enforced every time.",
+    icon: ShieldCheck,
   },
   {
-    title: "Brand Voice Controls",
+    title: "Compounding Traffic by Design",
     description:
-      "Set tone, style guides, and off-limits language at the workspace level so every draft sounds like your team wrote it.",
-    icon: SlidersHorizontal,
+      "One-off pushes create spikes. Systems create momentum. Each publish cycle strengthens topical authority instead of restarting growth from zero.",
+    icon: GitBranch,
+  },
+  {
+    title: "Standards Enforced, Not Remembered",
+    description:
+      "SEO rules should live in your system, not in someone’s checklist. Enforcement replaces reminders, so execution quality does not drift over time.",
+    icon: CheckCircle,
   },
 ];
 
@@ -94,7 +62,7 @@ export function Features() {
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
-          className="mx-auto max-w-[58rem] text-center mb-16"
+          className="mx-auto max-w-2xl lg:text-center"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -115,79 +83,44 @@ export function Features() {
           </motion.p>
           <motion.h2
             variants={fadeInUp}
-            className="font-display text-3xl font-bold sm:text-4xl md:text-5xl mb-4 max-w-3xl mx-auto"
+            className="font-display text-3xl font-bold sm:text-4xl md:text-5xl text-balance text-foreground"
           >
-            From research to published post - without leaving your stack.
+            SEO breaks in execution. Growth requires a system.
           </motion.h2>
-          <motion.p variants={fadeInUp} className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Autoblogwriter gives dev teams a complete content pipeline: source context, generate
-            on-brand drafts, and publish through a managed CMS layer in your existing Next.js app.
+
+          <motion.p variants={fadeInUp} className="mt-6 text-lg leading-8 text-text-secondary">
+            Most SaaS teams do not lose on strategy. They lose on drift. One missed metadata field,
+            one broken schema block, or one skipped publish window quietly erodes visibility.
+            Manual workflows pass sprint reviews but fail in production. If execution is not enforced,
+            traffic does not compound. It stalls.
           </motion.p>
         </motion.div>
 
         <motion.div
-          className="flex flex-col gap-4"
+          className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-5xl"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
         >
-          {/* Content Assistant - hero card */}
-          <motion.div
-            variants={fadeInUp}
-            whileHover={{ y: -3 }}
-            className="group relative rounded-2xl border border-primary/30 bg-surface-2 p-6 md:p-8 transition-all duration-200 hover:border-primary/50 glow-accent-strong overflow-hidden"
-          >
-            {/* Subtle accent background strip */}
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(5,150,105,0.07)_0%,_transparent_60%)] pointer-events-none" />
-
-            <div className="relative z-10 flex flex-col md:flex-row md:items-start gap-6">
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="inline-flex items-center justify-center h-11 w-11 rounded-xl bg-accent-muted border border-primary/20">
-                    <heroFeature.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <span className="inline-flex items-center rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-xs font-semibold text-primary tracking-wide">
-                    {heroFeature.badge}
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl font-bold mb-3">{heroFeature.title}</h3>
-                <p className="text-base text-text-secondary leading-relaxed max-w-3xl">
-                  {heroFeature.description}
-                </p>
-              </div>
-
-              {/* Feature callouts */}
-              <div className="md:w-72 shrink-0 grid grid-cols-1 gap-2.5">
-                <div className="rounded-xl border border-border bg-background/60 px-4 py-3">
-                  <p className="text-xs font-mono text-primary mb-1">Source tab</p>
-                  <p className="text-sm text-text-secondary">Extract product language from any URL or document</p>
-                </div>
-                <div className="rounded-xl border border-border bg-background/60 px-4 py-3">
-                  <p className="text-xs font-mono text-primary mb-1">Research tab</p>
-                  <p className="text-sm text-text-secondary">Map keyword opportunities, content angles, and competitor gaps</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Remaining feature cards - 2/3-column grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-14">
             {features.map((feature) => (
               <motion.div
                 key={feature.title}
                 variants={fadeInUp}
-                whileHover={{ y: -4 }}
-                className="group rounded-2xl border border-border bg-surface-2 p-6 transition-all duration-200 hover:border-border-hover hover:glow-accent"
+                whileHover={{ y: -3 }}
+                className="relative pl-16 pr-3"
               >
-                <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-accent-muted mb-4">
-                  <feature.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-display text-lg font-bold mb-2">{feature.title}</h3>
-                <p className="text-sm text-text-secondary leading-relaxed">{feature.description}</p>
+                <dt className="text-base/7 font-semibold text-foreground">
+                  <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg bg-primary shadow-sm shadow-primary/20">
+                    <feature.icon aria-hidden="true" className="h-5 w-5 text-primary-foreground" />
+                  </div>
+                  {feature.title}
+                </dt>
+                <dd className="mt-2 text-base/7 text-text-secondary">{feature.description}</dd>
               </motion.div>
             ))}
-          </div>
+          </dl>
         </motion.div>
       </div>
     </section>

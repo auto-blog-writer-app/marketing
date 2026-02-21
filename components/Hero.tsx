@@ -1,163 +1,136 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 import { getSignupUrl } from "@/lib/links";
 
-const HERO_HOOKS = [
-  "Your Next.js blog, on autopilot.",
-  "Ship SEO-ready posts without building a content pipeline.",
-  "Run a compounding blog channel from your existing codebase.",
-] as const;
-
-const codeLines = [
-  { line: '<span class="syntax-comment">// app/blog/page.tsx</span>' },
-  { line: '<span class="syntax-keyword">import</span> <span class="syntax-function">Link</span> <span class="syntax-keyword">from</span> <span class="syntax-string">"next/link"</span><span class="syntax-punctuation">;</span>' },
-  { line: '<span class="syntax-keyword">import</span> <span class="syntax-punctuation">{</span> <span class="syntax-function">fetchBlogPosts</span> <span class="syntax-punctuation">}</span> <span class="syntax-keyword">from</span> <span class="syntax-string">"@autoblogwriter/sdk/next"</span><span class="syntax-punctuation">;</span>' },
-  { line: '<span class="syntax-keyword">import</span> <span class="syntax-punctuation">{</span> <span class="syntax-function">BlogPostList</span> <span class="syntax-punctuation">}</span> <span class="syntax-keyword">from</span> <span class="syntax-string">"@autoblogwriter/sdk/react"</span><span class="syntax-punctuation">;</span>' },
-  { line: "" },
-  { line: '<span class="syntax-keyword">export default async function</span> <span class="syntax-function">BlogPage</span><span class="syntax-punctuation">()</span> <span class="syntax-punctuation">{</span>' },
-  { line: '  <span class="syntax-keyword">const</span> <span class="syntax-punctuation">{</span> <span class="syntax-function">posts</span> <span class="syntax-punctuation">}</span> <span class="syntax-punctuation">=</span> <span class="syntax-keyword">await</span> <span class="syntax-function">fetchBlogPosts</span><span class="syntax-punctuation">();</span>' },
-  { line: '  <span class="syntax-keyword">return</span> <span class="syntax-punctuation">(</span>' },
-  { line: '    <span class="syntax-punctuation">&lt;</span><span class="syntax-type">main</span><span class="syntax-punctuation">&gt;</span>' },
-  { line: '      <span class="syntax-punctuation">&lt;</span><span class="syntax-type">BlogPostList</span> <span class="syntax-function">posts</span><span class="syntax-punctuation">={</span><span class="syntax-function">posts</span><span class="syntax-punctuation">}</span> <span class="syntax-function">linkComponent</span><span class="syntax-punctuation">={</span><span class="syntax-function">Link</span><span class="syntax-punctuation">}</span> <span class="syntax-punctuation">/&gt;</span>' },
-  { line: '    <span class="syntax-punctuation">&lt;/</span><span class="syntax-type">main</span><span class="syntax-punctuation">&gt;</span>' },
-  { line: '  <span class="syntax-punctuation">);</span>' },
-  { line: '<span class="syntax-punctuation">}</span>' },
-];
+const HERO_HEADLINE = "Turn SEO into a compounding growth system.";
+const HERO_SUBHEADLINE =
+  "Run a structured SEO engine that turns ideas into publish-ready content, enforces metadata and schema automatically, and builds predictable organic traffic over time.";
 
 export function Hero() {
-  const didTrackSection = useRef(false);
   const signupHref = getSignupUrl();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 md:pt-16">
-      <div className="absolute inset-0 bg-grid opacity-40" />
-      <div className="absolute top-[-15%] left-1/2 -translate-x-1/2 w-[1000px] h-[800px] rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(5,150,105,0.28)_0%,_transparent_55%)] pointer-events-none blur-3xl" />
-      <div className="absolute top-[10%] right-[5%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(37,99,235,0.18)_0%,_transparent_55%)] pointer-events-none blur-3xl" />
-      <div className="absolute top-[35%] left-[0%] w-[500px] h-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(147,51,234,0.14)_0%,_transparent_55%)] pointer-events-none blur-3xl" />
+    <section className="relative isolate min-h-screen overflow-hidden bg-background">
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 size-full stroke-border [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
+      >
+        <defs>
+          <pattern
+            id="hero-grid-pattern"
+            x="50%"
+            y={-1}
+            width={200}
+            height={200}
+            patternUnits="userSpaceOnUse"
+          >
+            <path d="M.5 200V.5H200" fill="none" />
+          </pattern>
+        </defs>
+        <svg x="50%" y={-1} className="overflow-visible fill-surface-1">
+          <path
+            d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z"
+            strokeWidth={0}
+          />
+        </svg>
+        <rect fill="url(#hero-grid-pattern)" width="100%" height="100%" strokeWidth={0} />
+      </svg>
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          className="flex flex-col items-center text-center max-w-5xl mx-auto"
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          onViewportEnter={() => {
-            if (didTrackSection.current) {
-              return;
-            }
-            didTrackSection.current = true;
-            trackMarketingEvent("marketing_section_viewed", {
-              section: "hero",
-              position: "hero",
-            });
+      <div
+        aria-hidden="true"
+        className="absolute left-[calc(50%-4rem)] top-10 -z-10 transform-gpu blur-3xl sm:left-[calc(50%-18rem)] lg:left-48 lg:top-[calc(50%-30rem)] xl:left-[calc(50%-24rem)]"
+      >
+        <div
+          className="aspect-[1108/632] w-[69.25rem] opacity-30"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(5, 150, 105, 0.22) 0%, rgba(37, 99, 235, 0.18) 55%, rgba(147, 51, 234, 0.16) 100%)",
+            clipPath:
+              "polygon(73.6% 51.7%, 91.7% 11.8%, 100% 46.4%, 97.4% 82.2%, 92.5% 84.9%, 75.7% 64%, 55.3% 47.5%, 46.5% 49.4%, 45% 62.9%, 50.3% 87.2%, 21.3% 64.1%, 0.1% 100%, 5.4% 51.1%, 21.4% 63.9%, 58.9% 0.2%, 73.6% 51.7%)",
           }}
-        >
-          <motion.div variants={fadeInUp}>
-            <div className="inline-flex items-center rounded-full border border-border bg-surface-2 px-4 py-1.5 text-sm font-medium text-text-secondary mb-8 mt-8 shadow-sm">
-              <span className="relative flex h-2 w-2 mr-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+        />
+      </div>
+
+      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center px-6 py-14 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-2xl shrink-0 lg:mx-0 lg:pt-8">
+          <div className="mt-24 sm:mt-32 lg:mt-16">
+            <Link href="/pricing" className="inline-flex space-x-6">
+              <span className="rounded-full bg-accent-muted px-3 py-1 text-sm/6 font-semibold text-primary ring-1 ring-inset ring-[var(--border-accent)]">
+                Now in public beta
               </span>
-              Now in public beta
-            </div>
-          </motion.div>
+              <span className="inline-flex items-center space-x-2 text-sm/6 font-medium text-text-secondary">
+                <span>Founding discount available</span>
+                <ChevronRight aria-hidden="true" className="size-5 text-text-tertiary" />
+              </span>
+            </Link>
+          </div>
 
-          <motion.h1
-            variants={fadeInUp}
-            className="font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6 max-w-4xl"
-          >
-            {HERO_HOOKS[0]}
-          </motion.h1>
+          <h1 className="mt-10 text-pretty text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
+            {HERO_HEADLINE}
+          </h1>
 
-          <motion.p
-            variants={fadeInUp}
-            className="max-w-3xl text-lg leading-relaxed text-text-secondary sm:text-xl mb-10"
-          >
-            Generate SEO-ready posts with AI, auto-generate metadata, schedule publishing,
-            and render everything with React components directly in your Next.js app.
-          </motion.p>
+          <p className="mt-8 text-pretty text-lg font-medium text-text-secondary sm:text-xl/8">
+            {HERO_SUBHEADLINE}
+          </p>
 
-          <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 mb-8">
-            <Button variant="accent" size="lg" asChild>
-              <Link
-                href={signupHref}
-                onClick={() => {
-                  trackMarketingEvent("marketing_cta_clicked", {
-                    section: "hero",
-                    position: "hero_primary",
-                    cta_label: "Start Free Trial",
-                    cta_destination: signupHref,
-                  });
-                }}
-              >
-                Start Free Trial
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link
-                href="#how-it-works"
-                onClick={() => {
-                  trackMarketingEvent("marketing_cta_clicked", {
-                    section: "hero",
-                    position: "hero_secondary",
-                    cta_label: "See How It Works",
-                    cta_destination: "#how-it-works",
-                  });
-                }}
-              >
-                See How It Works
-              </Link>
-            </Button>
-          </motion.div>
-
-          <motion.div
-            variants={fadeInUp}
-            className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-text-tertiary"
-          >
-            <span>No credit card required</span>
-            <span className="hidden sm:inline text-text-tertiary/40">|</span>
-            <span>14-day free trial</span>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="mt-16 w-full max-w-2xl relative">
-            <div className="absolute -inset-12 bg-[radial-gradient(ellipse_at_center,_rgba(5,150,105,0.3)_0%,_rgba(37,99,235,0.15)_45%,_transparent_70%)] pointer-events-none blur-2xl" />
-
-            <div
-              className="relative rounded-2xl border border-black/10 code-block overflow-hidden shadow-2xl shadow-black/10"
-              style={{ transform: "perspective(2000px) rotateX(2deg)" }}
+          <div className="mt-10 flex items-center gap-x-6">
+            <Link
+              href={signupHref}
+              className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm shadow-[0_2px_16px_rgba(5,150,105,0.2)] hover:bg-[var(--accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              onClick={() => {
+                trackMarketingEvent("marketing_cta_clicked", {
+                  section: "hero",
+                  position: "hero_primary",
+                  cta_label: "Start Free Trial",
+                  cta_destination: signupHref,
+                });
+              }}
             >
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-white/6 bg-white/3">
-                <div className="flex gap-1.5">
-                  <div className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                  <div className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                  <div className="h-3 w-3 rounded-full bg-[#28c840]" />
-                </div>
-                <div className="flex-1 text-center">
-                  <span className="text-xs text-[#9B9BA5] font-mono">app/blog/page.tsx</span>
-                </div>
-              </div>
-              <div className="p-5 font-mono text-sm leading-7 text-left overflow-x-auto whitespace-pre">
-                {codeLines.map((item, i) => (
-                  <div key={i} className="flex">
-                    <span className="select-none w-8 text-right mr-4 text-[#4A4A52] text-xs leading-7">
-                      {i + 1}
-                    </span>
-                    <span dangerouslySetInnerHTML={{ __html: item.line || "&nbsp;" }} />
-                  </div>
-                ))}
-              </div>
+              Start Free Trial
+            </Link>
+
+            <Link
+              href="#how-it-works"
+              className="text-sm/6 font-semibold text-foreground transition-colors hover:text-primary"
+              onClick={() => {
+                trackMarketingEvent("marketing_cta_clicked", {
+                  section: "hero",
+                  position: "hero_secondary",
+                  cta_label: "See It In Action",
+                  cta_destination: "#how-it-works",
+                });
+              }}
+            >
+              See It In Action <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text-secondary">
+            <span>No credit card required</span>
+            <span className="hidden text-text-tertiary/40 sm:inline">|</span>
+            <span>14-day free trial</span>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-24">
+          <div className="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
+            <div className="-m-2 rounded-xl bg-gray-900/5 p-2 ring-1 ring-inset ring-gray-900/10 lg:-m-4 lg:rounded-2xl lg:p-4 shadow-xl">
+              <Image
+                src="/hero-workflow-screenshot.png"
+                alt="Autoblogwriter workflow showing draft editor, SEO metadata/schema validation, and publish scheduling"
+                width={2560}
+                height={1440}
+                priority
+                className="w-[76rem] max-w-full rounded-md border border-border bg-surface-2 ring-1 ring-border"
+              />
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

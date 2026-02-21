@@ -1,95 +1,41 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, BrainCircuit, CalendarClock, Sparkles, Terminal } from "lucide-react";
 
 import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
-const steps = [
-  {
-    id: "setup",
-    number: "01",
-    label: "Setup",
-    title: "Set context once",
-    description:
-      "Connect your workspace and pull product context from your site or docs.",
-    icon: Terminal,
-    bullets: ["Install SDK", "Add brand + audience context"],
-    outcome: "Clear brand baseline for every draft.",
-  },
-  {
-    id: "generate",
-    number: "02",
-    label: "Generate",
-    title: "Create ideas and drafts",
-    description:
-      "Generate keyword-aware blog ideas and on-brand drafts in minutes.",
-    icon: BrainCircuit,
-    bullets: ["Idea generation from target topics", "Draft + metadata creation"],
-    outcome: "Review-ready content queue.",
-  },
-  {
-    id: "publish",
-    number: "03",
-    label: "Publish",
-    title: "Ship on your domain",
-    description:
-      "Schedule posts and render them with Next.js components in your app.",
-    icon: CalendarClock,
-    bullets: ["Set publishing cadence", "Render with AutoBlog components"],
-    outcome: "Live posts shipped on your domain.",
-  },
+const setupBullets = [
+  "Define positioning baseline once",
+  "Set metadata and schema defaults",
+  "Apply standards across every post",
 ] as const;
 
-const outcomeItems = ["Managed CMS operations", "Native Next.js rendering", "Repeatable SEO-ready publishing"] as const;
+const generateBullets = [
+  "Generate drafts with required fields",
+  "Validate SEO output before publish",
+] as const;
+
+const outcomeItems = [
+  "Managed CMS operations",
+  "Native Next.js rendering",
+  "Repeatable SEO-ready publishing",
+] as const;
+
+const codeLines = [
+  { line: '<span class="syntax-comment">// app/blog/[slug]/page.tsx</span>' },
+  { line: '<span class="syntax-keyword">import</span> <span class="syntax-punctuation">{</span> <span class="syntax-function">fetchBlogPost</span><span class="syntax-punctuation">,</span> <span class="syntax-function">generatePostMetadata</span> <span class="syntax-punctuation">}</span> <span class="syntax-keyword">from</span> <span class="syntax-string">"@autoblogwriter/sdk/next"</span><span class="syntax-punctuation">;</span>' },
+  { line: '<span class="syntax-keyword">import</span> <span class="syntax-punctuation">{</span> <span class="syntax-function">BlogPost</span> <span class="syntax-punctuation">}</span> <span class="syntax-keyword">from</span> <span class="syntax-string">"@autoblogwriter/sdk/react"</span><span class="syntax-punctuation">;</span>' },
+  { line: "" },
+  { line: '<span class="syntax-keyword">const</span> <span class="syntax-function">post</span> <span class="syntax-punctuation">=</span> <span class="syntax-keyword">await</span> <span class="syntax-function">fetchBlogPost</span><span class="syntax-punctuation">(</span><span class="syntax-string">slug</span><span class="syntax-punctuation">);</span>' },
+  { line: '<span class="syntax-keyword">const</span> <span class="syntax-function">metadata</span> <span class="syntax-punctuation">=</span> <span class="syntax-keyword">await</span> <span class="syntax-function">generatePostMetadata</span><span class="syntax-punctuation">(</span><span class="syntax-string">slug</span><span class="syntax-punctuation">);</span>' },
+  { line: '<span class="syntax-keyword">return</span> <span class="syntax-punctuation">&lt;</span><span class="syntax-type">BlogPost</span> <span class="syntax-function">post</span><span class="syntax-punctuation">={</span><span class="syntax-function">post</span><span class="syntax-punctuation">}</span> <span class="syntax-punctuation">/&gt;;</span>' },
+] as const;
 
 export function HowItWorks() {
   const didTrackSection = useRef(false);
-  const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const activeStep = steps[activeStepIndex];
-
-  const handleStepChange = (index: number) => {
-    setActiveStepIndex(index);
-    const step = steps[index];
-    trackMarketingEvent("marketing_how_it_works_step_clicked", {
-      step_number: step.number,
-      step_label: step.label,
-      step_title: step.title,
-    });
-  };
-
-  const handleStepKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      handleStepChange(index);
-      return;
-    }
-
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      handleStepChange((index + 1) % steps.length);
-      return;
-    }
-
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      handleStepChange((index - 1 + steps.length) % steps.length);
-      return;
-    }
-
-    if (event.key === "Home") {
-      event.preventDefault();
-      handleStepChange(0);
-      return;
-    }
-
-    if (event.key === "End") {
-      event.preventDefault();
-      handleStepChange(steps.length - 1);
-    }
-  };
 
   return (
     <section id="how-it-works" className="relative py-24 md:py-28 overflow-hidden">
@@ -125,154 +71,158 @@ export function HowItWorks() {
             Go from context to published posts in 3 steps.
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-text-secondary text-base md:text-lg max-w-3xl mx-auto">
-            Set your context once, generate drafts fast, and publish in your Next.js app.
+            Define standards once, enforce them on every draft, and ship reliably from your Next.js stack.
           </motion.p>
         </motion.div>
 
         <motion.div
-          className="relative rounded-[1.75rem] border border-border bg-surface-2/95 backdrop-blur-sm p-4 md:p-6 lg:p-8 shadow-[0_30px_80px_-45px_rgba(5,150,105,0.45)]"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.25, 0.4, 0.25, 1] }}
+          className="mx-auto max-w-7xl"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
           viewport={viewportConfig}
         >
-          <div className="pointer-events-none absolute -inset-px rounded-[1.75rem] border border-primary/10" />
-
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div
-                role="tablist"
-                aria-label="How it works steps"
-                className="rounded-2xl border border-border bg-background/70 p-2.5 md:p-3"
-              >
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1">
-                  {steps.map((step, index) => {
-                    const isActive = index === activeStepIndex;
-                    return (
-                      <motion.button
-                        key={step.id}
-                        type="button"
-                        role="tab"
-                        id={`how-it-works-tab-${step.id}`}
-                        aria-selected={isActive}
-                        aria-controls={`how-it-works-panel-${step.id}`}
-                        tabIndex={isActive ? 0 : -1}
-                        onClick={() => handleStepChange(index)}
-                        onKeyDown={(event) => handleStepKeyDown(event, index)}
-                        whileHover={{ y: -2 }}
-                        className={`relative cursor-pointer overflow-hidden rounded-xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
-                          isActive
-                            ? "border-primary/35 bg-primary/10 text-foreground"
-                            : "border-border bg-surface-2 text-text-secondary hover:border-border-hover hover:text-foreground"
-                        }`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`absolute right-3 top-2 font-display text-3xl leading-none transition-opacity ${
-                            isActive ? "text-primary/25 opacity-100" : "text-text-tertiary/25 opacity-70"
-                          }`}
-                        >
-                          {step.number}
-                        </span>
-                        <span
-                          className={`mb-2 inline-flex h-1.5 w-7 rounded-full transition-colors ${
-                            isActive ? "bg-primary" : "bg-border"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <p className="text-xs font-semibold uppercase tracking-[0.18em] mb-1">{step.label}</p>
-                        <p className={`text-sm font-medium max-w-[16ch] ${isActive ? "text-foreground" : "text-text-secondary"}`}>
-                          {step.title}
-                        </p>
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <motion.div
-              className="lg:col-span-8 relative"
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportConfig}
+          <div className="mt-10 grid gap-4 sm:mt-16 lg:grid-cols-3 lg:grid-rows-2">
+            <motion.article
+              variants={fadeInUp}
+              className="relative lg:row-span-2"
             >
-              <AnimatePresence mode="wait">
-                <motion.article
-                  key={activeStep.id}
-                  role="tabpanel"
-                  id={`how-it-works-panel-${activeStep.id}`}
-                  aria-labelledby={`how-it-works-tab-${activeStep.id}`}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.24, ease: [0.25, 0.4, 0.25, 1] }}
-                  className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-surface-2 via-surface-2 to-emerald-50/40 p-5 md:p-7"
-                >
-                  <div className="absolute right-4 top-4 hidden sm:block">
-                    <span className="font-display text-6xl leading-none tracking-tight text-primary/15">
-                      {activeStep.number}
-                    </span>
+              <div className="absolute inset-px rounded-2xl bg-surface-2 lg:rounded-l-[2rem]" />
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.xl)+1px)] border border-border lg:rounded-l-[calc(2rem+1px)]">
+                <div className="px-8 pb-3 pt-8 sm:px-10 sm:pb-0 sm:pt-10">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-muted mb-3">
+                    <Terminal className="h-5 w-5 text-primary" />
                   </div>
-
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="inline-flex items-center justify-center h-11 w-11 rounded-xl bg-accent-muted border border-primary/20">
-                        <activeStep.icon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-tertiary">
-                          Stage {activeStep.number}
-                        </p>
-                        <p className="text-sm font-medium text-text-secondary">{activeStep.label}</p>
-                      </div>
-                    </div>
-
-                    <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight mb-2 max-w-[18ch]">
-                      {activeStep.title}
-                    </h3>
-                    <p className="text-base text-text-secondary leading-relaxed max-w-[58ch] mb-5">
-                      {activeStep.description}
-                    </p>
-
-                    <div className="grid gap-2.5 sm:grid-cols-2 mb-5">
-                      {activeStep.bullets.map((bullet) => (
-                        <div key={bullet} className="rounded-xl border border-border bg-background/75 px-3.5 py-2.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-tertiary">Stage 01</p>
+                  <p className="mt-2 text-xl font-semibold tracking-tight text-foreground max-lg:text-center">
+                    Define your baseline once
+                  </p>
+                  <p className="mt-2 max-w-lg text-sm/6 text-text-secondary max-lg:text-center">
+                    Set positioning, metadata, and schema rules once. Every future post inherits the
+                    same operational standards.
+                  </p>
+                </div>
+                <div className="relative min-h-[20rem] w-full grow px-8 pb-8 pt-6 sm:px-10">
+                  <div className="h-full rounded-2xl border border-border bg-background/70 p-4">
+                    <div className="space-y-2.5">
+                      {setupBullets.map((bullet, i) => (
+                        <div key={bullet} className="flex items-center gap-2.5 rounded-lg border border-border bg-surface-2 px-3 py-2.5">
+                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[11px] font-semibold text-primary">
+                            {i + 1}
+                          </span>
                           <p className="text-sm text-text-secondary">{bullet}</p>
                         </div>
                       ))}
                     </div>
-
-                    <div className="rounded-xl border border-primary/20 bg-primary/[0.07] px-4 py-3">
-                      <p className="text-xs font-mono text-primary uppercase tracking-wide mb-1">Result</p>
-                      <p className="text-sm text-foreground">{activeStep.outcome}</p>
+                    <div className="mt-4 rounded-lg border border-primary/20 bg-primary/[0.07] px-3 py-2.5">
+                      <p className="text-xs text-primary font-medium">Result: one baseline enforced across all content</p>
                     </div>
                   </div>
-                </motion.article>
-              </AnimatePresence>
+                </div>
+              </div>
+              <div className="pointer-events-none absolute inset-px rounded-2xl shadow outline outline-1 outline-black/5 lg:rounded-l-[2rem]" />
+            </motion.article>
 
-              <motion.aside
-                variants={fadeInUp}
-                className="mt-4 rounded-2xl border border-border bg-background/80 p-4 md:p-5"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  <p className="text-sm font-semibold text-foreground">What you get</p>
+            <motion.article variants={fadeInUp} className="relative max-lg:row-start-1">
+              <div className="absolute inset-px rounded-2xl bg-surface-2 max-lg:rounded-t-[2rem]" />
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.xl)+1px)] border border-border max-lg:rounded-t-[calc(2rem+1px)]">
+                <div className="px-8 pt-8 sm:px-10 sm:pt-10">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-muted mb-3">
+                    <BrainCircuit className="h-5 w-5 text-primary" />
+                  </div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-tertiary">Stage 02</p>
+                  <p className="mt-2 text-lg font-medium tracking-tight text-foreground max-lg:text-center">
+                    Generate with structure enforced
+                  </p>
+                  <p className="mt-2 max-w-lg text-sm/6 text-text-secondary max-lg:text-center">
+                    Draft generation runs against required SEO rules so output is consistent and publish-ready.
+                  </p>
                 </div>
-                <div className="grid gap-2 sm:grid-cols-3">
-                  {outcomeItems.map((item) => (
-                    <div key={item} className="rounded-lg border border-border bg-surface-2 px-3 py-2.5">
-                      <p className="text-xs text-text-secondary">{item}</p>
+                <div className="flex flex-1 items-center px-8 pb-8 pt-6 sm:px-10">
+                  <div className="w-full space-y-2">
+                    {generateBullets.map((bullet) => (
+                      <div key={bullet} className="rounded-lg border border-border bg-background/70 px-3 py-2.5">
+                        <p className="text-sm text-text-secondary">{bullet}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="pointer-events-none absolute inset-px rounded-2xl shadow outline outline-1 outline-black/5 max-lg:rounded-t-[2rem]" />
+            </motion.article>
+
+            <motion.article
+              variants={fadeInUp}
+              className="relative max-lg:row-start-3 lg:col-start-2 lg:row-start-2"
+            >
+              <div className="absolute inset-px rounded-2xl bg-surface-2" />
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.xl)+1px)] border border-border">
+                <div className="px-8 pt-8 sm:px-10 sm:pt-10">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-muted mb-3">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                  </div>
+                  <p className="mt-2 text-lg font-medium tracking-tight text-foreground max-lg:text-center">What you get</p>
+                  <p className="mt-2 max-w-lg text-sm/6 text-text-secondary max-lg:text-center">
+                    Managed operations for consistent publishing and dependable SEO execution.
+                  </p>
+                </div>
+                <div className="flex flex-1 flex-col justify-end px-8 pb-8 pt-4 sm:px-10">
+                  <div className="grid gap-2">
+                    {outcomeItems.map((item) => (
+                      <div key={item} className="rounded-lg border border-border bg-background/70 px-3 py-2.5">
+                        <p className="text-xs text-text-secondary">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex items-center gap-2 text-xs font-medium text-primary">
+                    <span>Publish loop that compounds</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
+                </div>
+              </div>
+              <div className="pointer-events-none absolute inset-px rounded-2xl shadow outline outline-1 outline-black/5" />
+            </motion.article>
+
+            <motion.article variants={fadeInUp} className="relative lg:row-span-2">
+              <div className="absolute inset-px rounded-2xl bg-surface-2 max-lg:rounded-b-[2rem] lg:rounded-r-[2rem]" />
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(theme(borderRadius.xl)+1px)] border border-border max-lg:rounded-b-[calc(2rem+1px)] lg:rounded-r-[calc(2rem+1px)]">
+                <div className="px-8 pb-3 pt-8 sm:px-10 sm:pb-0 sm:pt-10">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-muted mb-3">
+                    <CalendarClock className="h-5 w-5 text-primary" />
+                  </div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-tertiary">Stage 03</p>
+                  <p className="mt-2 text-lg font-medium tracking-tight text-foreground max-lg:text-center">
+                    Ship with reliability
+                  </p>
+                  <p className="mt-2 max-w-lg text-sm/6 text-text-secondary max-lg:text-center">
+                    Publish on schedule with schema, sitemap, and metadata kept aligned on every release.
+                  </p>
+                </div>
+                <div className="relative min-h-[20rem] w-full grow">
+                  <div className="absolute bottom-0 left-8 right-0 top-8 overflow-hidden rounded-tl-xl code-block shadow-2xl outline outline-1 outline-white/10">
+                    <div className="flex bg-white/5 outline outline-1 outline-white/10">
+                      <div className="-mb-px flex text-sm/6 font-medium text-[#9B9BA5]">
+                        <div className="border-b border-r border-b-white/20 border-r-white/10 bg-white/5 px-4 py-2 text-[#E0E0E4]">
+                          app/blog/[slug]/page.tsx
+                        </div>
+                        <div className="border-r border-white/10 px-4 py-2">metadata.ts</div>
+                      </div>
                     </div>
-                  ))}
+                    <div className="px-4 pb-10 pt-4 font-mono text-sm leading-7 text-left overflow-x-auto whitespace-pre">
+                      {codeLines.map((item, i) => (
+                        <div key={i} className="flex">
+                          <span className="select-none w-8 text-right mr-3 text-[#4A4A52] text-xs leading-7">
+                            {i + 1}
+                          </span>
+                          <span dangerouslySetInnerHTML={{ __html: item.line || "&nbsp;" }} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-3 flex items-center gap-2 text-xs font-medium text-primary">
-                  <span>Publish loop that compounds</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </div>
-              </motion.aside>
-            </motion.div>
+              </div>
+              <div className="pointer-events-none absolute inset-px rounded-2xl shadow outline outline-1 outline-black/5 max-lg:rounded-b-[2rem] lg:rounded-r-[2rem]" />
+            </motion.article>
           </div>
         </motion.div>
       </div>

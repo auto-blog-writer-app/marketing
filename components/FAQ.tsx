@@ -15,37 +15,47 @@ const faqs = [
   {
     question: "Is there a free plan?",
     answer:
-      "Yes. The Free plan gives you enough capacity to validate workflow fit before you upgrade.",
+      "Yes. The Free plan lets you validate workflow fit and see how structured publishing works before committing to a paid plan.",
   },
   {
     question: "What happens during the free trial?",
     answer:
-      "Paid plans include a 14-day trial with no credit card required so you can evaluate generation quality, scheduling, and SDK integration.",
+      "Paid plans include a 14-day trial with no credit card required. You can evaluate generation quality, metadata enforcement, scheduling, and how the system fits into your stack.",
+  },
+  {
+    question: "Is this just an AI blog writer?",
+    answer:
+      "No. The goal is not just content generation. Autoblogwriter enforces metadata, schema, publishing cadence, and workflow reliability so SEO execution stays consistent over time.",
   },
   {
     question: "Do I need to build a blog backend?",
     answer:
-      "No. Autoblogwriter runs the managed content layer for drafts, metadata, and scheduling, so you do not need to build a custom blog backend.",
+      "No. Autoblogwriter acts as the managed content layer for drafts, metadata, schema, and scheduling. Your application renders the UI, without maintaining a separate CMS.",
   },
   {
-    question: "Can I still control final content?",
+    question: "Can I control the final content?",
     answer:
-      "Yes. Every post is editable before publish. You can update copy, metadata, and schedule settings from your workspace.",
+      "Yes. Every post is fully editable before publishing. You can update copy, metadata, and scheduling settings at any time.",
   },
   {
-    question: "How does SEO metadata work?",
+    question: "How does SEO metadata and schema work?",
     answer:
-      "Autoblogwriter generates metadata fields and integrates with Next.js helpers so titles, descriptions, Open Graph fields, and sitemaps stay in sync.",
+      "Metadata fields and structured data are generated and validated automatically so titles, descriptions, canonicals, and schema stay consistent and indexing-ready.",
   },
   {
-    question: "Does this support multiple products or clients?",
+    question: "What platforms does this support?",
     answer:
-      "Yes. Multi-workspace support lets you run independent content pipelines with separate context and publishing schedules.",
+      "Autoblogwriter works with modern app stacks and supports structured publishing workflows. Integrations expand over time while maintaining consistent SEO enforcement.",
+  },
+  {
+    question: "Can I manage multiple products or clients?",
+    answer:
+      "Yes. Multi-workspace support lets you run independent content pipelines with separate positioning, context, and publishing schedules.",
   },
   {
     question: "What happens if I cancel?",
     answer:
-      "Your paid access remains active through the current billing period, then your account moves to the Free plan.",
+      "Your paid access remains active through the current billing period. After that, your account transitions to the Free plan without losing your existing drafts.",
   },
 ];
 

@@ -7,14 +7,14 @@ import { Features } from "@/components/Features";
 import { HowItWorks } from "@/components/HowItWorks";
 import { SDKShowcase } from "@/components/SDKShowcase";
 import { Pricing } from "@/components/Pricing";
-import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 
-const title = "Autoblogwriter | Your Next.js blog, on autopilot.";
+const title = "Autoblogwriter | Automated SEO Infrastructure for SaaS";
+
 const description =
-  "Ship an SEO-ready blog in your Next.js app with AI-generated posts, automatic metadata, scheduling, and React components.";
+  "Automate structured SEO execution for your SaaS. Generate content, enforce metadata and schema, schedule publishing, and build compounding organic traffic without fragile manual workflows.";
 
 export const metadata: Metadata = {
   title,
@@ -47,7 +47,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     email: "support@autoblogwriter.app",
-    contactType: "customer service",
+    contactType: "customer support",
   },
 };
 
@@ -56,6 +56,7 @@ const websiteSchema = {
   "@type": "WebSite",
   name: "Autoblogwriter",
   url: "https://autoblogwriter.app",
+  description,
 };
 
 const softwareApplicationSchema = {
@@ -72,12 +73,12 @@ const softwareApplicationSchema = {
     priceCurrency: "USD",
   },
   featureList: [
-    "AI blog post generation",
-    "Automatic SEO metadata generation",
-    "Programmatic SEO content scheduling",
-    "React blog components for Next.js",
-    "Google Analytics integration",
-    "Multi-workspace collaboration",
+    "Automated SEO workflow enforcement",
+    "Structured metadata and schema generation",
+    "Programmatic content scheduling",
+    "Managed content layer for modern app stacks",
+    "Multi-workspace content pipelines",
+    "Publishing automation with deployment hooks",
   ],
 };
 
@@ -87,10 +88,10 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How does Autoblogwriter work?",
+      name: "Is this just an AI blog writer?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Connect your workspace and brand context, generate SEO-focused posts with AI, then publish on schedule and render everything in your Next.js app with React components.",
+        text: "No. Autoblogwriter is an SEO execution system. It enforces structured publishing, metadata, schema, and scheduling so organic traffic compounds consistently over time.",
       },
     },
     {
@@ -98,7 +99,7 @@ const faqSchema = {
       name: "Do I need to build a custom blog backend?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. Autoblogwriter provides the managed CMS layer for drafts, metadata, and scheduling, so you do not need to build a separate custom blog backend.",
+        text: "No. Autoblogwriter provides a managed content layer for drafts, metadata, schema, and scheduling so you do not need to build or maintain a separate blog backend.",
       },
     },
     {
@@ -106,7 +107,7 @@ const faqSchema = {
       name: "Can I edit posts before publishing?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Every draft is editable before publish. You can review, update SEO fields, and schedule each post when you are ready.",
+        text: "Yes. Every draft is fully editable. You control copy, metadata, schema, and publishing schedules before anything goes live.",
       },
     },
     {
@@ -114,7 +115,7 @@ const faqSchema = {
       name: "Is there a free trial?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Paid plans include a 14-day free trial with no credit card required.",
+        text: "Yes. Paid plans include a 14-day trial with no credit card required so you can evaluate workflow fit and publishing reliability.",
       },
     },
   ],
@@ -142,7 +143,6 @@ export default function Home() {
         <HowItWorks />
         <SDKShowcase />
         <Pricing />
-        <Testimonials />
         <FAQ />
         <CTA />
       </main>

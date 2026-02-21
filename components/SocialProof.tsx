@@ -3,10 +3,22 @@
 import { motion } from "framer-motion"
 import { fadeIn, viewportConfig } from "@/lib/animations"
 
-const stats = [
-    { value: "500+", label: "Developers in beta" },
-    { value: "12k", label: "Posts generated" },
-    { value: "4.9/5", label: "Developer satisfaction" },
+const proofBlocks = [
+    {
+        title: "Reliability by default",
+        microCopy:
+            "Every post includes validated title length, meta description length, canonical tag, and structured data.",
+    },
+    {
+        title: "Indexing-ready output",
+        microCopy:
+            "Sitemaps update automatically. Schema passes validation. No manual checklist.",
+    },
+    {
+        title: "Built for technical teams",
+        microCopy:
+            "Drop-in components or export anywhere. No CMS migration required.",
+    },
 ]
 
 export function SocialProof() {
@@ -19,15 +31,20 @@ export function SocialProof() {
             viewport={viewportConfig}
         >
             <div className="container mx-auto px-4 md:px-6">
-                <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-8">
-                    {stats.map((stat) => (
-                        <div key={stat.label} className="text-center">
-                            <span className="block font-display text-3xl font-bold text-foreground">
-                                {stat.value}
-                            </span>
-                            <span className="text-sm text-text-tertiary">
-                                {stat.label}
-                            </span>
+                <div className="mx-auto max-w-4xl text-center mb-10">
+                    <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
+                        Proof grounded in execution quality
+                    </h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    {proofBlocks.map((block) => (
+                        <div key={block.title} className="rounded-2xl border border-border bg-surface-2 p-6">
+                            <h3 className="font-display text-lg font-bold text-foreground mb-2">
+                                {block.title}
+                            </h3>
+                            <p className="text-sm leading-relaxed text-text-secondary">
+                                {block.microCopy}
+                            </p>
                         </div>
                     ))}
                 </div>
