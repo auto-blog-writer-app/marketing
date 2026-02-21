@@ -13,6 +13,7 @@ import { getLoginUrl, getSignupUrl } from "@/lib/links";
 const navLinks = [
   { href: "/#features", label: "Features" },
   { href: "/#how-it-works", label: "How It Works" },
+  { href: "/integrations", label: "Integrations" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
 ] as const;

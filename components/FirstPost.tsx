@@ -59,11 +59,11 @@ export function FirstPost() {
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="e.g. &ldquo;best project management tools for startups&rdquo;"
-                className="h-11 flex-1 rounded-lg border border-border bg-surface-2 px-4 text-sm text-foreground placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                className="h-12 w-full sm:w-2/3 rounded-lg border border-border bg-surface-2 px-4 text-base text-foreground placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all sm:h-11 sm:text-sm"
               />
               <button
                 type="submit"
-                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_2px_16px_rgba(5,150,105,0.2)] transition-colors hover:bg-(--accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[0_2px_16px_rgba(5,150,105,0.2)] transition-colors hover:bg-(--accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-11 sm:w-auto sm:text-sm"
               >
                 Generate my first post
                 <ArrowRight className="size-4" />

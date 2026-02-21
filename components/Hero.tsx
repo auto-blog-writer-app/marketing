@@ -144,7 +144,7 @@ export function Hero() {
   const googleAuthHref = `${signupHref}?google=true`;
 
   return (
-    <section className="relative isolate min-h-screen overflow-hidden bg-background">
+    <section className="relative isolate min-h-screen overflow-x-hidden bg-background">
       {/* Fine dot grid */}
       <div
         aria-hidden="true"
@@ -191,16 +191,16 @@ export function Hero() {
         }}
       />
 
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center px-6 py-14 sm:py-16 lg:px-8 lg:py-20">
+      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col items-center px-6 py-14 sm:py-16 lg:flex-row lg:px-8 lg:py-20">
         {/* ── Left: content ── */}
         <motion.div
-          className="mx-auto max-w-2xl shrink-0 lg:mx-0 lg:pt-8"
+          className="mx-auto w-full max-w-2xl shrink-0 lg:mx-0 lg:w-auto lg:pt-8"
           variants={contentVariants}
           initial="hidden"
           animate="visible"
         >
           <motion.div variants={itemVariants} className="mt-24 sm:mt-32 lg:mt-16">
-            <Link href="/pricing" className="inline-flex space-x-6">
+            <Link href="/pricing" className="inline-flex flex-wrap items-center gap-x-6 gap-y-2 max-w-full">
               <span className="rounded-full bg-accent-muted px-3 py-1 text-sm/6 font-semibold text-primary ring-1 ring-inset ring-[var(--border-accent)]">
                 Now in public beta
               </span>
@@ -272,12 +272,12 @@ export function Hero() {
 
         {/* ── Right: screenshot + floating badges ── */}
         <motion.div
-          className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-24"
+          className="mx-auto mt-16 flex w-full max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:w-auto lg:max-w-none lg:flex-none xl:ml-24"
           variants={imageVariants}
           initial="hidden"
           animate="visible"
         >
-          <div className="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none relative">
+          <div className="relative w-full max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
             {/* Floating metric badges — desktop only */}
             <div className="hidden lg:block">
               {metrics.map((m, i) => (
@@ -303,7 +303,7 @@ export function Hero() {
                 width={2560}
                 height={1440}
                 priority
-                className="w-[76rem] max-w-full rounded-md border border-border bg-surface-2 ring-1 ring-border"
+                className="w-full max-w-[76rem] rounded-md border border-border bg-surface-2 ring-1 ring-border"
               />
             </div>
           </div>

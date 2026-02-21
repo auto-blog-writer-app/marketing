@@ -1,170 +1,72 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Check, TrendingUp, ArrowUp, Settings2, FileText, Rocket } from "lucide-react";
+import { Check, Plug } from "lucide-react";
 
 import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
 // ── Inline mockup visuals ──────────────────────────────────────────────────
 
-function SetupMockup() {
-  const fields = [
-    { label: "Schema template", value: "BlogPosting", done: true },
-    { label: "Metadata defaults", value: "Applied", done: true },
-    { label: "Internal linking", value: "Enforced", done: true },
-    { label: "Canonical strategy", value: "Self-ref", done: true },
-  ];
-
+function IntegrationOrbit() {
   return (
-    <div className="rounded-2xl border border-border bg-surface-2 shadow-[0_4px_40px_rgba(0,0,0,0.06)] overflow-hidden">
-      <div className="flex items-center gap-1.5 border-b border-border bg-surface-1 px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-red-400/70" />
-        <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-        <span className="h-3 w-3 rounded-full bg-green-400/70" />
-        <span className="ml-3 text-xs font-medium text-text-tertiary">Content Standards</span>
-      </div>
-      <div className="p-5 space-y-4">
-        <div>
-          <label className="text-xs font-medium text-text-tertiary uppercase tracking-wide">Brand positioning</label>
-          <div className="mt-1.5 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground">
-            B2B SaaS content platform
-          </div>
-        </div>
-        <div className="space-y-2">
-          {fields.map((f) => (
-            <div key={f.label} className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2.5">
-              <span className="text-sm text-text-secondary">{f.label}</span>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-foreground">{f.value}</span>
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary/10">
-                  <Check className="h-2.5 w-2.5 text-primary" />
-                </span>
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-2 p-8 shadow-[0_4px_40px_rgba(0,0,0,0.06)]">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(5,150,105,0.08)_0%,_transparent_60%)]" />
+      <div className="absolute inset-0 bg-grid opacity-30" />
+      <div className="relative flex items-center justify-center py-6">
+        <div className="relative h-72 w-72">
+          <div className="absolute inset-0 rounded-full border border-border bg-white/70 shadow-[inset_0px_-18px_30px_rgba(0,0,0,0.08)]" />
+          <div className="absolute inset-6 rounded-full border border-border/70 bg-surface-1/70" />
+          <div className="absolute inset-12 rounded-full border border-primary/20 bg-primary/[0.04]" />
+
+          <div className="absolute inset-0 animate-[spin_32s_linear_infinite]">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+              <div className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-white/90 ring-1 ring-black/5 shadow-lg">
+                <Image
+                  src="/WordPress_blue_logo.svg.png"
+                  alt="WordPress"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+                <div className="absolute top-full left-1/2 mt-3 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-text-secondary shadow-sm ring-1 ring-black/10 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                  WordPress
+                </div>
               </div>
             </div>
-          ))}
-        </div>
-        <div className="flex items-start gap-2.5 rounded-lg border border-primary/20 bg-primary/[0.06] px-3 py-2.5">
-          <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
-          <p className="text-xs text-primary font-medium leading-relaxed">
-            All future posts inherit these standards automatically.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+          </div>
 
-function GenerateMockup() {
-  const checks = [
-    { label: "Title", detail: "58 / 60 chars" },
-    { label: "Meta description", detail: "152 / 160 chars" },
-    { label: "Schema", detail: "BlogPosting" },
-    { label: "Canonical", detail: "/blog/best-seo-tools…" },
-    { label: "Internal links", detail: "3 found" },
-    { label: "OG image", detail: "Generated" },
-  ];
-
-  return (
-    <div className="rounded-2xl border border-border bg-surface-2 shadow-[0_4px_40px_rgba(0,0,0,0.06)] overflow-hidden">
-      <div className="flex items-center gap-1.5 border-b border-border bg-surface-1 px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-red-400/70" />
-        <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-        <span className="h-3 w-3 rounded-full bg-green-400/70" />
-        <span className="ml-3 text-xs font-medium text-text-tertiary">Draft Validation</span>
-      </div>
-      <div className="p-5 space-y-3">
-        <div className="rounded-lg border border-border bg-background px-3 py-2.5">
-          <p className="text-sm font-medium text-foreground">
-            &ldquo;Best SEO Tools for SaaS in 2025&rdquo;
-          </p>
-        </div>
-        <div className="space-y-1.5">
-          {checks.map((c) => (
-            <div key={c.label} className="flex items-center justify-between py-1.5 border-b border-border/50 last:border-0">
-              <div className="flex items-center gap-2">
-                <Check className="h-3.5 w-3.5 text-primary" />
-                <span className="text-sm text-text-secondary">{c.label}</span>
+          <div className="absolute inset-0 animate-[spin_32s_linear_infinite] [animation-direction:reverse]">
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2">
+              <div className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-white/90 ring-1 ring-black/5 shadow-lg">
+                <Image
+                  src="/nextjs.jpg"
+                  alt="Next.js"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+                <div className="absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-text-secondary shadow-sm ring-1 ring-black/10 opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                  Next.js
+                </div>
               </div>
-              <span className="text-xs font-medium text-text-tertiary">{c.detail}</span>
             </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-between rounded-lg bg-primary px-4 py-2.5 mt-1">
-          <span className="text-sm font-semibold text-primary-foreground">Ready to publish</span>
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
-            <Check className="h-3 w-3 text-white" />
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
+          </div>
 
-function RankMockup() {
-  const googleRows = [
-    { pos: "#1", query: "saas seo tools", delta: "+3" },
-    { pos: "#2", query: "automated seo blog", delta: "+8" },
-    { pos: "#4", query: "seo automation saas", delta: "+2" },
-  ];
-  const aiRows = [
-    { source: "ChatGPT", count: "14 citations", color: "text-[#10A37F]" },
-    { source: "Perplexity", count: "6 citations", color: "text-[#5436DA]" },
-  ];
-
-  return (
-    <div className="rounded-2xl border border-border bg-surface-2 shadow-[0_4px_40px_rgba(0,0,0,0.06)] overflow-hidden">
-      <div className="flex items-center gap-1.5 border-b border-border bg-surface-1 px-4 py-3">
-        <span className="h-3 w-3 rounded-full bg-red-400/70" />
-        <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-        <span className="h-3 w-3 rounded-full bg-green-400/70" />
-        <span className="ml-3 text-xs font-medium text-text-tertiary">Rankings + Citations</span>
-      </div>
-      <div className="p-5 space-y-4">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">Google Search</span>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white ring-1 ring-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
+              <Image
+                src="/favicon.png"
+                alt="Autoblogwriter"
+                width={48}
+                height={48}
+                className="h-12 w-12 object-contain"
+              />
+            </div>
           </div>
-          <div className="space-y-1.5">
-            {googleRows.map((r) => (
-              <div key={r.query} className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-sm font-bold text-primary w-6">{r.pos}</span>
-                  <span className="text-sm text-text-secondary">&ldquo;{r.query}&rdquo;</span>
-                </div>
-                <div className="flex items-center gap-1 text-xs font-medium text-primary">
-                  <ArrowUp className="h-3 w-3" />
-                  {r.delta}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <div className="mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-text-tertiary">AI Citations this week</span>
-          </div>
-          <div className="space-y-1.5">
-            {aiRows.map((r) => (
-              <div key={r.source} className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" />
-                  <span className={`text-sm font-medium ${r.color}`}>{r.source}</span>
-                </div>
-                <span className="text-xs text-text-secondary">{r.count}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between rounded-lg border border-primary/20 bg-primary/[0.06] px-3 py-2.5">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium text-foreground">Organic traffic</span>
-          </div>
-          <span className="text-sm font-bold text-primary">+847% this month</span>
         </div>
       </div>
     </div>
@@ -172,58 +74,6 @@ function RankMockup() {
 }
 
 // ── Step data ──────────────────────────────────────────────────────────────
-
-const steps = [
-  {
-    number: "01",
-    icon: Settings2,
-    tag: "Setup",
-    title: "Define your content standards once.",
-    description:
-      "Set your brand positioning, schema rules, and metadata templates one time. Every post generated from that point inherits the same baseline — no configuration drift, no missed fields.",
-    bullets: [
-      "Brand voice and content pillars locked in globally",
-      "Schema and metadata templates auto-applied per post",
-      "Internal linking rules enforced across the board",
-    ],
-    visual: <SetupMockup />,
-    flip: false,
-  },
-  {
-    number: "02",
-    icon: FileText,
-    tag: "Generate",
-    title: "Generate drafts that are validated before you review them.",
-    description:
-      "Every draft arrives with validated title length, meta description, canonical, schema markup, and internal links already checked. Review content — not technical debt.",
-    bullets: [
-      "All SEO fields validated against character limits",
-      "Schema generated and confirmed machine-readable",
-      "Internal links surfaced and inserted automatically",
-    ],
-    visual: <GenerateMockup />,
-    flip: true,
-  },
-  {
-    number: "03",
-    icon: Rocket,
-    tag: "Rank",
-    title: (
-      <>
-        Publish on schedule.
-      </>
-    ),
-    description:
-      "Structured content published consistently wins in both channels. Each publish cycle strengthens topical authority — compounding Google rankings and increasing how often AI systems cite your content.",
-    bullets: [
-      "Sitemaps and canonicals updated on every publish",
-      "AI-citation-ready structured data on every post",
-      "Compounding authority with each publish cycle",
-    ],
-    visual: <RankMockup />,
-    flip: false,
-  },
-] as const;
 
 // ── Component ──────────────────────────────────────────────────────────────
 
@@ -238,7 +88,7 @@ export function HowItWorks() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Section header */}
         <motion.div
-          className="mx-auto max-w-2xl text-center mb-20 md:mb-28"
+          className="mx-auto max-w-3xl text-center mb-20 md:mb-28"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -252,79 +102,87 @@ export function HowItWorks() {
             });
           }}
         >
+          <span id="integrations" className="block scroll-mt-28" />
           <motion.p variants={fadeInUp} className="text-sm font-medium text-primary mb-3 tracking-wide uppercase">
-            How It Works
+            Integrations
           </motion.p>
           <motion.h2
             variants={fadeInUp}
             className="font-display text-3xl font-bold sm:text-4xl md:text-5xl tracking-tight text-foreground"
           >
-            Three steps from setup to ranking.
+            Publish content while you sleep.
           </motion.h2>
           <motion.p variants={fadeInUp} className="mt-4 text-text-secondary text-base md:text-lg">
-            Define standards once, generate validated drafts, and publish on a cadence that compounds — on Google and in AI answers.
+            Autoblogwriter fits into your existing workflow. Connect Next.js and WordPress in minutes,
+            then let structured publishing run on autopilot.
           </motion.p>
+          <motion.div variants={fadeInUp} className="mt-6 flex justify-center">
+            <Link
+              href="/integrations"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-[var(--accent-hover)]"
+              onClick={() => {
+                trackMarketingEvent("marketing_nav_clicked", {
+                  section: "how_it_works",
+                  position: "how_it_works_integrations",
+                  cta_label: "See all integrations",
+                  cta_destination: "/integrations",
+                });
+              }}
+            >
+              See all integrations
+              <span className="transition-transform duration-200 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </motion.div>
         </motion.div>
 
-        {/* Steps */}
-        <div className="mx-auto max-w-6xl space-y-24 md:space-y-32">
-          {steps.map((step) => (
-            <motion.div
-              key={step.number}
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportConfig}
-              className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-center"
-            >
-              {/* Content — conditionally flipped */}
-              <motion.div
-                variants={fadeInUp}
-                className={step.flip ? "lg:order-last" : ""}
-              >
-                <div className="flex items-center gap-3 mb-6">
-                  <span
-                    className="font-display text-7xl font-bold leading-none text-foreground/[0.06] select-none"
-                    aria-hidden="true"
-                  >
-                    {step.number}
+        <div className="mx-auto max-w-6xl">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+            className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-center"
+          >
+            <motion.div variants={fadeInUp}>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="flex flex-col gap-1.5">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-muted px-2.5 py-0.5 text-xs font-semibold text-primary ring-1 ring-inset ring-[var(--border-accent)]">
+                    <Plug className="h-3 w-3" />
+                    Connect
                   </span>
-                  <div className="flex flex-col gap-1.5">
-                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-accent-muted px-2.5 py-0.5 text-xs font-semibold text-primary ring-1 ring-inset ring-[var(--border-accent)]">
-                      <step.icon className="h-3 w-3" />
-                      {step.tag}
-                    </span>
-                  </div>
                 </div>
+              </div>
 
-                <h3 className="font-display text-2xl font-bold sm:text-3xl tracking-tight text-foreground mb-4">
-                  {step.title}
-                </h3>
-                <p className="text-text-secondary text-base md:text-lg leading-relaxed mb-6">
-                  {step.description}
-                </p>
+              <h3 className="font-display text-2xl font-bold sm:text-3xl tracking-tight text-foreground mb-4">
+                Plug into Next.js and WordPress in minutes.
+              </h3>
+              <p className="text-text-secondary text-base md:text-lg leading-relaxed mb-6">
+                Autoblogwriter sits between your app and your CMS. Add the Next.js SDK, connect
+                WordPress once, and publishing starts flowing without new workflows.
+              </p>
 
-                <ul className="space-y-2.5">
-                  {step.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                        <Check className="h-3 w-3 text-primary" />
-                      </span>
-                      <span className="text-sm text-text-secondary">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-
-              {/* Visual */}
-              <motion.div
-                variants={fadeInUp}
-                className={step.flip ? "lg:order-first" : ""}
-              >
-                {step.visual}
-              </motion.div>
+              <ul className="space-y-2.5">
+                {[
+                  "Next.js App Router helpers for SEO-safe rendering",
+                  "Secure WordPress OAuth with role-based publishing",
+                  "Zero manual steps after initial connection",
+                ].map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                      <Check className="h-3 w-3 text-primary" />
+                    </span>
+                    <span className="text-sm text-text-secondary">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
-          ))}
+
+            <motion.div variants={fadeInUp}>
+              <IntegrationOrbit />
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>
