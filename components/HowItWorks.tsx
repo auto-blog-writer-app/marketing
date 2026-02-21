@@ -56,6 +56,23 @@ function IntegrationOrbit() {
             </div>
           </div>
 
+          <div className="absolute inset-0 animate-[spin_40s_linear_infinite]">
+            <div className="absolute right-0 top-1/2 -translate-y-1/2">
+              <div className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-white/90 ring-1 ring-black/5 shadow-lg">
+                <Image
+                  src="/shopify-bag-icon-symbol-logo-701751695132537nenecmhs0u.png"
+                  alt="Shopify"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+                <div className="absolute left-full top-1/2 ml-3 -translate-y-1/2 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-text-secondary shadow-sm ring-1 ring-black/10 opacity-0 translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                  Shopify
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white ring-1 ring-black/10 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
               <Image
@@ -113,7 +130,7 @@ export function HowItWorks() {
             Publish content while you sleep.
           </motion.h2>
           <motion.p variants={fadeInUp} className="mt-4 text-text-secondary text-base md:text-lg">
-            Autoblogwriter fits into your existing workflow. Connect Next.js and WordPress in minutes,
+            Autoblogwriter fits into your existing workflow. Connect Next.js, WordPress, and Shopify in minutes,
             then let structured publishing run on autopilot.
           </motion.p>
           <motion.div variants={fadeInUp} className="mt-6 flex justify-center">
@@ -156,17 +173,17 @@ export function HowItWorks() {
               </div>
 
               <h3 className="font-display text-2xl font-bold sm:text-3xl tracking-tight text-foreground mb-4">
-                Plug into Next.js and WordPress in minutes.
+                Plug into Next.js, WordPress, and Shopify in minutes.
               </h3>
               <p className="text-text-secondary text-base md:text-lg leading-relaxed mb-6">
                 Autoblogwriter sits between your app and your CMS. Add the Next.js SDK, connect
-                WordPress once, and publishing starts flowing without new workflows.
+                WordPress or Shopify once, and publishing starts flowing without new workflows.
               </p>
 
               <ul className="space-y-2.5">
                 {[
                   "Next.js App Router helpers for SEO-safe rendering",
-                  "Secure WordPress OAuth with role-based publishing",
+                  "Shopify blog publishing via secure client credentials",
                   "Zero manual steps after initial connection",
                 ].map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5">

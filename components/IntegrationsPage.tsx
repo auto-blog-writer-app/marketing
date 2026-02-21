@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle, Sparkles, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -11,21 +12,31 @@ import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 const availableIntegrations = [
   {
     name: "WordPress",
+    icon: "/WordPress_blue_logo.svg.png",
     description:
       "Publish drafts and scheduled posts directly to WordPress with SEO metadata and schema enforced automatically.",
+    docsUrl: "https://docs.autoblogwriter.app/docs/integrations/wordpress",
     highlights: [
       "One-click connection with publishing roles",
       "Scheduled posts + drafts synced from Autoblogwriter",
       "Metadata, schema, and canonical rules enforced",
     ],
   },
+  {
+    name: "Shopify",
+    icon: "/shopify-bag-icon-symbol-logo-701751695132537nenecmhs0u.png",
+    description:
+      "Publish blog posts to Shopify with client credentials and consistent SEO defaults.",
+    docsUrl: "https://docs.autoblogwriter.app/docs/integrations/shopify",
+    highlights: [
+      "Secure client credentials auth (no manual token refresh)",
+      "Drafts and scheduled posts supported",
+      "Hero images included when available",
+    ],
+  },
 ];
 
 const comingSoon = [
-  {
-    name: "Shopify",
-    detail: "Blog publishing + product SEO metadata support.",
-  },
   {
     name: "Webflow",
     detail: "CMS sync for landing pages and editorial workflows.",
@@ -71,14 +82,14 @@ export function IntegrationsPage() {
               className="font-display text-4xl font-bold sm:text-5xl md:text-6xl text-balance text-foreground"
             >
               Publish in the CMS you already run.{" "}
-              <span className="gradient-text">WordPress is live today.</span>
+              <span className="gradient-text">WordPress and Shopify are live today.</span>
             </motion.h1>
             <motion.p
               variants={fadeInUp}
               className="mt-6 text-lg leading-8 text-text-secondary"
             >
               Autoblogwriter plugs into your existing publishing stack and enforces the same SEO
-              standards on every post. Start with WordPress now, then expand to Shopify, Webflow,
+              standards on every post. Start with WordPress or Shopify now, then expand to Webflow,
               Wix, and Framer as new connectors roll out.
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap gap-3">
@@ -141,7 +152,7 @@ export function IntegrationsPage() {
                 Launch on proven infrastructure.
               </motion.h2>
               <motion.p variants={fadeInUp} className="mt-3 text-lg text-text-secondary">
-                Go live with WordPress while we ship the next wave of integrations.
+                Go live with WordPress or Shopify while we ship the next wave of integrations.
               </motion.p>
             </div>
             <motion.div
@@ -164,13 +175,24 @@ export function IntegrationsPage() {
                 className="rounded-2xl border border-border bg-background p-8 shadow-[0_4px_40px_rgba(0,0,0,0.06)]"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-tertiary">
-                      Integration
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl font-semibold text-foreground">
-                      {integration.name}
-                    </h3>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+                      <Image
+                        src={integration.icon}
+                        alt={integration.name}
+                        width={32}
+                        height={32}
+                        className="h-8 w-8 object-contain"
+                      />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-tertiary">
+                        Integration
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl font-semibold text-foreground">
+                        {integration.name}
+                      </h3>
+                    </div>
                   </div>
                   <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                     Available
@@ -188,17 +210,17 @@ export function IntegrationsPage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button variant="accent" size="sm" asChild>
                     <Link
-                      href="https://docs.autoblogwriter.app/docs/integrations/wordpress"
+                      href={integration.docsUrl}
                       onClick={() => {
                         trackMarketingEvent("marketing_docs_clicked", {
                           section: "integrations_available",
                           position: "integrations_available",
-                          cta_label: "WordPress docs",
-                          cta_destination: "https://docs.autoblogwriter.app/docs/integrations/wordpress",
+                          cta_label: `${integration.name} docs`,
+                          cta_destination: integration.docsUrl,
                         });
                       }}
                     >
-                      WordPress docs
+                      {integration.name} docs
                     </Link>
                   </Button>
                   <Button variant="outline" size="sm" asChild>
@@ -243,19 +265,19 @@ export function IntegrationsPage() {
               <p className="mt-4 text-text-secondary">
                 We are actively building the next integrations and prioritizing based on demand.
               </p>
-              <div className="mt-6 grid gap-3">
+              <div className="mt-6 space-y-3">
                 {comingSoon.map((item) => (
                   <div
                     key={item.name}
-                    className="flex flex-col gap-1 rounded-xl border border-border bg-surface-2 px-4 py-3"
+                    className="flex items-center justify-between rounded-xl border border-border bg-surface-2 px-4 py-3"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-foreground">{item.name}</span>
-                      <span className="text-xs uppercase tracking-[0.2em] text-text-tertiary">
-                        Soon
-                      </span>
+                    <div>
+                      <p className="font-medium text-foreground">{item.name}</p>
+                      <p className="text-sm text-text-tertiary">{item.detail}</p>
                     </div>
-                    <span className="text-sm text-text-tertiary">{item.detail}</span>
+                    <span className="text-xs uppercase tracking-[0.2em] text-text-tertiary">
+                      Soon
+                    </span>
                   </div>
                 ))}
               </div>
