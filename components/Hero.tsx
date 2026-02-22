@@ -9,7 +9,7 @@ import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 import { getSignupUrl } from "@/lib/links";
 
 const HERO_SUBHEADLINE =
-  "AI search and traditional rankings reward the same thing: structured, authoritative content published consistently. Autoblogwriter automates the schema, metadata, and internal links that win Google rankings and earn citations in ChatGPT — on a cadence that compounds.";
+  "Modern search rewards structured, authoritative content published consistently. Autoblogwriter automates the schema, metadata, and internal linking that win rankings and earn AI citations across Next.js, WordPress, and Shopify.";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
@@ -215,9 +215,9 @@ export function Hero() {
             variants={itemVariants}
             className="mt-10 text-pretty text-5xl font-semibold tracking-tight text-foreground sm:text-7xl"
           >
-            Rank on Google.
+            Own your search visibility.
             <br />
-            <span className="gradient-text">Get cited in AI answers.</span>
+            <span className="gradient-text">Across Google and AI.</span>
           </motion.h1>
 
           <motion.p
