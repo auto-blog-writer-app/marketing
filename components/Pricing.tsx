@@ -25,9 +25,8 @@ const tiers = [
     features: [
       "5 AI articles / month",
       "10 AI images / month",
-      "Unlimited AI ideas & polish",
+      "Unlimited AI topics & polish",
       "Auto scheduler",
-      "GA4 analytics",
       "Next.js components + SDK",
       "SEO scorer + metadata",
       "1 workspace",
@@ -35,6 +34,7 @@ const tiers = [
       "Community support",
     ],
     excluded: [
+      "GA4 analytics",
       "Content performance",
       "Research automation",
       "Priority support",
@@ -52,7 +52,7 @@ const tiers = [
     features: [
       "25 AI articles / month",
       "50 AI images / month",
-      "Unlimited AI ideas & polish",
+      "Unlimited AI topics & polish",
       "Auto scheduler",
       "GA4 analytics",
       "Content performance",
@@ -79,7 +79,7 @@ const tiers = [
     features: [
       "100 AI articles / month",
       "200 AI images / month",
-      "Unlimited AI ideas & polish",
+      "Unlimited AI topics & polish",
       "Auto scheduler",
       "GA4 analytics",
       "Content performance",

@@ -10,7 +10,7 @@ const testimonials = [
         title: "Head of Growth, Synthwave",
     },
     {
-        quote: "The idea generator finds topics we never would have thought of. Combined with the auto-scheduler, our content pipeline runs itself.",
+        quote: "The topic generator finds angles we never would have thought of. Combined with the auto-scheduler, our content pipeline runs itself.",
         name: "Marcus Rivera",
         title: "CTO, Stackframe",
     },
