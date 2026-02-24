@@ -141,7 +141,9 @@ function GoogleIcon() {
 
 export function Hero() {
   const signupHref = getSignupUrl();
-  const googleAuthHref = `${signupHref}?google=true`;
+  const googleAuthUrl = new URL(signupHref);
+  googleAuthUrl.searchParams.set("google", "true");
+  const googleAuthHref = googleAuthUrl.toString();
 
   return (
     <section className="relative isolate min-h-screen overflow-x-hidden bg-background">
