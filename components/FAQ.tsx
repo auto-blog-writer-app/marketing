@@ -18,9 +18,9 @@ const faqs = [
       "Yes. The Free plan lets you validate workflow fit and see how structured publishing works before committing to a paid plan.",
   },
   {
-    question: "What happens during the free trial?",
+    question: "How do paid plans work?",
     answer:
-      "Paid plans include a 14-day trial with no credit card required. You can evaluate generation quality, metadata enforcement, scheduling, and how the system fits into your stack.",
+      "You can start on the Free plan and upgrade any workspace when you need higher limits, automated scheduling, analytics, or additional team capacity.",
   },
   {
     question: "Is this just an AI blog writer?",

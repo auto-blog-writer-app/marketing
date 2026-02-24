@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 
 const title = "Pricing | Autoblogwriter";
 const description =
-  "Compare plans for AI blog generation, automatic SEO metadata, scheduling, and Next.js rendering. Start with a free trial.";
+  "Compare plans for AI blog generation, automatic SEO metadata, scheduling, and Next.js rendering. Start free and upgrade when ready.";
 
 export const metadata: Metadata = {
   title,

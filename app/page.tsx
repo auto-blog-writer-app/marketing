@@ -112,10 +112,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Is there a free trial?",
+      name: "Is there a free plan?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Paid plans include a 14-day trial with no credit card required so you can evaluate workflow fit and publishing reliability.",
+        text: "Yes. You can start on the Free plan and upgrade later if you need higher limits, automation, and advanced analytics.",
       },
     },
   ],

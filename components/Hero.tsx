@@ -261,13 +261,6 @@ export function Hero() {
               Start for free
             </Link>
           </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            className="mt-4 text-xs text-text-tertiary"
-          >
-            No credit card required · 14-day free trial
-          </motion.div>
         </motion.div>
 
         {/* ── Right: screenshot + floating badges ── */}

@@ -96,7 +96,7 @@ export default function AboutPage() {
           <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row gap-4">
             <Button variant="accent" asChild>
               <Link href={getSignupUrl()}>
-                Start Free Trial
+                Start Free
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>

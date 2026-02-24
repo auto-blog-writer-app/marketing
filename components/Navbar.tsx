@@ -86,12 +86,12 @@ export function Navbar() {
                 trackMarketingEvent("marketing_cta_clicked", {
                   section: "navbar",
                   position: "navbar_signup",
-                  cta_label: "Start Free Trial",
+                  cta_label: "Start Free",
                   cta_destination: signupHref,
                 });
               }}
             >
-              Start Free Trial
+              Start Free
             </Link>
           </Button>
         </div>
@@ -155,12 +155,12 @@ export function Navbar() {
                           trackMarketingEvent("marketing_cta_clicked", {
                             section: "navbar",
                             position: "mobile_navbar_signup",
-                            cta_label: "Start Free Trial",
+                            cta_label: "Start Free",
                             cta_destination: signupHref,
                           });
                         }}
                       >
-                        Start Free Trial
+                        Start Free
                       </Link>
                     </Button>
                   </div>
