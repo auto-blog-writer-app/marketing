@@ -112,10 +112,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Is there a free plan?",
+      name: "Is there a free trial?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. You can start on the Free plan and upgrade later if you need higher limits, automation, and advanced analytics.",
+        text: "Yes. Every paid plan includes a 3-day free trial with no credit card required. You can explore the full workflow before committing.",
       },
     },
   ],

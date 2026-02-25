@@ -13,14 +13,14 @@ import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
 const faqs = [
   {
-    question: "Is there a free plan?",
+    question: "Is there a free trial?",
     answer:
-      "Yes. The Free plan lets you validate workflow fit and see how structured publishing works before committing to a paid plan.",
+      "Yes. Every paid plan includes a 3-day free trial with no credit card required. You can explore the full workflow before committing.",
   },
   {
     question: "How do paid plans work?",
     answer:
-      "You can start on the Free plan and upgrade any workspace when you need higher limits, automated scheduling, analytics, or additional team capacity.",
+      "Start a free trial on any plan and upgrade or downgrade at any time. Higher tiers unlock more AI throughput, analytics, research automation, and additional workspace capacity.",
   },
   {
     question: "Is this just an AI blog writer?",
@@ -55,7 +55,7 @@ const faqs = [
   {
     question: "What happens if I cancel?",
     answer:
-      "Your paid access remains active through the current billing period. After that, your account transitions to the Free plan without losing your existing drafts.",
+      "Your paid access remains active through the current billing period. After that, your account is suspended and you lose access to paid features, but your existing drafts are preserved.",
   },
 ];
 
