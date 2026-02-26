@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
@@ -13,7 +14,9 @@ export const generateMetadata = async ({ params }: { params: Promise<{ slug: str
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
-    const post = await fetchBlogPost(slug);
+    const post = await fetchBlogPost(slug).catch((error) => {
+        notFound();
+    });
 
     return (
         <div className="min-h-screen bg-background">
