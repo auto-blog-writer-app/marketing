@@ -6,10 +6,12 @@ import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
 import { fetchBlogPost, generatePostMetadata } from "@autoblogwriter/sdk/next"
 import { BlogPost } from "@autoblogwriter/sdk/react"
+import { normalizeGeneratedMetadata } from "@/lib/seo-metadata"
 
 export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params;
-    return generatePostMetadata(slug);
+    const metadata = await generatePostMetadata(slug);
+    return normalizeGeneratedMetadata(metadata);
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {

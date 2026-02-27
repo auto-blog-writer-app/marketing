@@ -1,45 +1,25 @@
-import type { Metadata } from "next";
-
 import { Navbar } from "@/components/Navbar";
 import { Pricing } from "@/components/Pricing";
-import { FAQ } from "@/components/FAQ";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "Pricing | Autoblogwriter";
+const title = "Pricing | AutoBlogWriter";
 const description =
-  "Compare plans for AI blog generation, automatic SEO metadata, scheduling, and Next.js rendering. Start free and upgrade when ready.";
+  "Compare plans for AutoBlogWriter's developer-focused content platform with API publishing, metadata automation, and SEO workflow reliability.";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/pricing",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/pricing",
-    siteName: "Autoblogwriter",
-    type: "website",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+  path: "/pricing",
+});
 
 export default function PricingPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-20">
+      <main>
         <Pricing />
-        <FAQ />
-        <CTA />
       </main>
       <Footer />
     </div>

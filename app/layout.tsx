@@ -6,6 +6,7 @@ import { createAutoBlogWriterFromEnv } from "@autoblogwriter/sdk";
 import "@autoblogwriter/sdk/styles.css";
 
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -28,44 +29,33 @@ const jetbrainsMono = JetBrains_Mono({
 
 const { siteUrl } = createAutoBlogWriterFromEnv();
 
-const siteTitle = "Autoblogwriter | Automated SEO Infrastructure for SaaS";
+const siteTitle = "AutoBlogWriter | API-First Blog Platform for Developer Teams";
 
 const siteDescription =
-  "Automate structured SEO execution for your SaaS. Generate content, enforce metadata and schema, schedule publishing, and build compounding organic traffic without manual workflows.";
+  "AutoBlogWriter gives engineering teams API-first content infrastructure: generation, SEO metadata and schema enforcement, publishing workflows, and indexing-ready delivery.";
 
 export const metadata: Metadata = {
-  title: siteTitle,
-  description: siteDescription,
+  ...buildPageMetadata({
+    title: siteTitle,
+    description: siteDescription,
+    path: "/",
+  }),
   metadataBase: new URL(siteUrl),
-  applicationName: "Autoblogwriter",
-  authors: [{ name: "Autoblogwriter Team" }],
-  creator: "Autoblogwriter",
-  publisher: "Autoblogwriter",
-  alternates: {
-    canonical: "/",
-  },
+  applicationName: "AutoBlogWriter",
+  authors: [{ name: "AutoBlogWriter Team" }],
+  creator: "AutoBlogWriter",
+  publisher: "AutoBlogWriter",
   keywords: [
-    "seo automation for saas",
+    "developer content platform",
+    "api first blog platform",
+    "react sdk publishing",
+    "content infrastructure",
+    "seo automation for developers",
     "programmatic seo",
+    "blog api",
     "automated blog publishing",
-    "structured seo workflows",
-    "saas organic growth",
-    "managed content layer",
+    "metadata and schema automation",
   ],
-  openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: "/",
-    siteName: "Autoblogwriter",
-    type: "website",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    images: ["/og-image.png"],
-  },
 };
 
 export default function RootLayout({

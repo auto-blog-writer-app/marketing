@@ -1,35 +1,19 @@
-import type { Metadata } from "next";
 import { MapPin, Mail, Phone } from "lucide-react";
 
 import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "Contact | Autoblogwriter";
+const title = "Contact | AutoBlogWriter";
 const description =
-  "Contact the Autoblogwriter team for integration questions, plan guidance, or partnership inquiries.";
+  "Contact the AutoBlogWriter team for API and SDK integration support, plan guidance, or partnership requests.";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/contact",
-    siteName: "Autoblogwriter",
-    type: "website",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

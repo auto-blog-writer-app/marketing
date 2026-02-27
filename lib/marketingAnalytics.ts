@@ -9,6 +9,7 @@ export type MarketingEventName =
   | "marketing_section_viewed"
   | "marketing_how_it_works_step_clicked"
   | "marketing_pricing_plan_selected"
+  | "marketing_billing_toggle_changed"
   | "marketing_faq_opened"
   | "marketing_contact_form_submitted"
   | "marketing_docs_clicked";
@@ -25,6 +26,9 @@ export type MarketingEventProperties = {
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
+  billing_period?: string;
+  step_id?: string;
+  topic?: string;
   [key: string]: string | number | boolean | null | undefined;
 };
 

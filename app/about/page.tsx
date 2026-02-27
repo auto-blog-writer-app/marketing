@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -7,32 +6,18 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 
 import { getSignupUrl } from "@/lib/links";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "About | Autoblogwriter";
+const title = "About | AutoBlogWriter";
 const description =
-  "Learn why Autoblogwriter exists, who it serves, and how it helps technical teams run content as a repeatable growth channel.";
+  "Learn why AutoBlogWriter was built for developers and product teams that need API-first, repeatable content operations.";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/about",
-    siteName: "Autoblogwriter",
-    type: "article",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+  path: "/about",
+  type: "article",
+});
 
 export default function AboutPage() {
   return (
@@ -62,7 +47,7 @@ export default function AboutPage() {
                 Most tools either force you into a generic CMS or stop at AI text
                 generation. Teams still end up stitching together SEO, scheduling,
                 and rendering by hand. We wanted one workflow that fits how
-                Next.js teams actually ship.
+                React + SSR teams actually ship.
               </p>
             </section>
 

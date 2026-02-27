@@ -1,33 +1,17 @@
-import type { Metadata } from "next";
-
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "Terms of Service | Autoblogwriter";
+const title = "Terms of Service | AutoBlogWriter";
 const description =
-  "Review the Autoblogwriter terms for account use, billing, ownership, and service limitations.";
+  "Review the AutoBlogWriter terms for account use, billing, ownership, and platform service limitations.";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/terms",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/terms",
-    siteName: "Autoblogwriter",
-    type: "article",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+  path: "/terms",
+  type: "article",
+});
 
 export default function TermsPage() {
   return (

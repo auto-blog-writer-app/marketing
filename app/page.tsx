@@ -1,47 +1,24 @@
-import type { Metadata } from "next";
-
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { LogoCloud } from "@/components/LogoCloud";
+import { LandingProof } from "@/components/LandingProof";
 import { FirstPost } from "@/components/FirstPost";
-import { Features } from "@/components/Features";
-import { HowItWorks } from "@/components/HowItWorks";
 import { SDKShowcase } from "@/components/SDKShowcase";
-import { Pricing } from "@/components/Pricing";
-import { FAQ } from "@/components/FAQ";
-import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
+import { PricingTeaser } from "@/components/PricingTeaser";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "Autoblogwriter | Automated SEO Infrastructure for SaaS";
+const title = "AutoBlogWriter | API-First Blog Platform for Developer Teams";
 
 const description =
-  "Automate structured SEO execution for your SaaS. Generate content, enforce metadata and schema, schedule publishing, and build compounding organic traffic without fragile manual workflows.";
+  "AutoBlogWriter is the API and SDK platform for developer-led content operations. Generate posts, enforce metadata and schema, and publish through reliable workflows that keep indexing signals fresh.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/",
-    siteName: "Autoblogwriter",
-    type: "website",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+export const metadata = buildPageMetadata({ title, description, path: "/" });
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Autoblogwriter",
+  name: "AutoBlogWriter",
   url: "https://autoblogwriter.app",
   description,
   contactPoint: {
@@ -54,7 +31,7 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Autoblogwriter",
+  name: "AutoBlogWriter",
   url: "https://autoblogwriter.app",
   description,
 };
@@ -62,7 +39,7 @@ const websiteSchema = {
 const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Autoblogwriter",
+  name: "AutoBlogWriter",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: "https://autoblogwriter.app",
@@ -82,45 +59,6 @@ const softwareApplicationSchema = {
   ],
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Is this just an AI blog writer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. Autoblogwriter is an SEO execution system. It enforces structured publishing, metadata, schema, and scheduling so organic traffic compounds consistently over time.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do I need to build a custom blog backend?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. Autoblogwriter provides a managed content layer for drafts, metadata, schema, and scheduling so you do not need to build or maintain a separate blog backend.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I edit posts before publishing?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Every draft is fully editable. You control copy, metadata, schema, and publishing schedules before anything goes live.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is there a free trial?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Every paid plan includes a 3-day free trial with no credit card required. You can explore the full workflow before committing.",
-      },
-    },
-  ],
-};
-
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
@@ -131,19 +69,16 @@ export default function Home() {
             organizationSchema,
             websiteSchema,
             softwareApplicationSchema,
-            faqSchema,
           ]),
         }}
       />
       <Navbar />
       <main>
         <Hero />
-        <FirstPost />
-        <Features />
-        <HowItWorks />
+        <LogoCloud />
+        <LandingProof />
         <SDKShowcase />
-        <FAQ />
-        <CTA />
+        <PricingTeaser />
       </main>
       <Footer />
     </div>

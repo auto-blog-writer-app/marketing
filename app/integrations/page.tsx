@@ -1,32 +1,14 @@
-import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { IntegrationsPage } from "@/components/IntegrationsPage";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "Autoblogwriter | Integrations",
+export const metadata = buildPageMetadata({
+  title: "Integrations | AutoBlogWriter",
   description:
-    "Connect Autoblogwriter to WordPress today and see the CMS integrations coming next.",
-  alternates: {
-    canonical: "/integrations",
-  },
-  openGraph: {
-    title: "Autoblogwriter | Integrations",
-    description:
-      "Connect Autoblogwriter to WordPress today and see the CMS integrations coming next.",
-    url: "/integrations",
-    siteName: "Autoblogwriter",
-    type: "website",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Autoblogwriter | Integrations",
-    description:
-      "Connect Autoblogwriter to WordPress today and see the CMS integrations coming next.",
-    images: ["/og-image.png"],
-  },
-};
+    "Connect AutoBlogWriter to CMS platforms and modern app stacks with API-first publishing integrations.",
+  path: "/integrations",
+});
 
 export default function IntegrationsPageRoute() {
   return (

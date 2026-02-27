@@ -1,33 +1,17 @@
-import type { Metadata } from "next";
-
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "Privacy Policy | Autoblogwriter";
+const title = "Privacy Policy | AutoBlogWriter";
 const description =
-  "Read how Autoblogwriter collects, uses, and protects data across the marketing site and product.";
+  "Read how AutoBlogWriter collects, uses, and protects data across the marketing site and developer platform.";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title,
   description,
-  alternates: {
-    canonical: "/privacy",
-  },
-  openGraph: {
-    title,
-    description,
-    url: "/privacy",
-    siteName: "Autoblogwriter",
-    type: "article",
-    images: [{ url: "/og-image.png" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+  path: "/privacy",
+  type: "article",
+});
 
 export default function PrivacyPage() {
   return (

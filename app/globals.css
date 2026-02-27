@@ -35,6 +35,18 @@
   --font-display: var(--font-outfit);
   --font-body: var(--font-instrument);
   --font-mono: var(--font-jetbrains);
+
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 :root {
@@ -134,13 +146,33 @@ body::before {
 }
 
 /* Code syntax colors (for dark code blocks) */
-.syntax-keyword { color: #6CB6FF; }
-.syntax-string { color: #5DE4A5; }
-.syntax-type { color: #D2A8FF; }
-.syntax-comment { color: #6B6B76; }
-.syntax-function { color: #E0E0E4; }
-.syntax-punctuation { color: #9B9BA5; }
-.syntax-number { color: #F5C542; }
+.syntax-keyword {
+  color: #6CB6FF;
+}
+
+.syntax-string {
+  color: #5DE4A5;
+}
+
+.syntax-type {
+  color: #D2A8FF;
+}
+
+.syntax-comment {
+  color: #6B6B76;
+}
+
+.syntax-function {
+  color: #E0E0E4;
+}
+
+.syntax-punctuation {
+  color: #9B9BA5;
+}
+
+.syntax-number {
+  color: #F5C542;
+}
 
 /* ── SDK light-theme overrides ── */
 :root {

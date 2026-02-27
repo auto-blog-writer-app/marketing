@@ -2,14 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, TrendingUp, Hash, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 
+import { viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 import { getSignupUrl } from "@/lib/links";
 
 const HERO_SUBHEADLINE =
-  "Modern search rewards structured, authoritative content published consistently. Autoblogwriter automates the schema, metadata, and internal linking that win rankings and earn AI citations across Next.js, WordPress, and Shopify.";
+  "Generate, publish, index, and revalidate automatically. No CMS. No manual posting.";
+
+const words = ["React", "Remix", "Astro", "Vite", "+ More"];
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
@@ -40,113 +44,29 @@ const imageVariants = {
   },
 };
 
-const metrics = [
-  {
-    icon: TrendingUp,
-    value: "+847%",
-    label: "organic traffic",
-    iconColor: "text-primary",
-    iconBg: "bg-[rgba(5,150,105,0.1)]",
-    ring: "ring-[var(--border-accent)]",
-    delay: 0.85,
-    style: { top: "8%", left: "-72px" } as React.CSSProperties,
-  },
-  {
-    icon: Hash,
-    value: "#1",
-    label: "Google ranking",
-    iconColor: "text-primary",
-    iconBg: "bg-[rgba(5,150,105,0.1)]",
-    ring: "ring-[var(--border-accent)]",
-    delay: 1.05,
-    style: { top: "22%", right: "-56px" } as React.CSSProperties,
-  },
-  {
-    icon: Sparkles,
-    value: "Cited",
-    label: "in ChatGPT",
-    iconColor: "text-[#2563EB]",
-    iconBg: "bg-[rgba(37,99,235,0.1)]",
-    ring: "ring-[rgba(37,99,235,0.3)]",
-    delay: 1.25,
-    style: { bottom: "14%", right: "-44px" } as React.CSSProperties,
-  },
-];
-
-function MetricBadge({
-  icon: Icon,
-  value,
-  label,
-  iconColor,
-  iconBg,
-  ring,
-  delay,
-  style,
-}: {
-  icon: React.ElementType;
-  value: string;
-  label: string;
-  iconColor: string;
-  iconBg: string;
-  ring: string;
-  delay: number;
-  style: React.CSSProperties;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.82, y: 10 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{
-        delay,
-        type: "spring",
-        stiffness: 280,
-        damping: 22,
-      }}
-      style={style}
-      className={`absolute flex items-center gap-2.5 rounded-xl bg-white/92 px-3.5 py-2.5 shadow-[0_4px_24px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.06)] ring-1 backdrop-blur-sm ${ring}`}
-    >
-      <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${iconBg}`}>
-        <Icon className={`h-3.5 w-3.5 ${iconColor}`} />
-      </div>
-      <div>
-        <p className={`text-sm font-bold leading-none tracking-tight ${iconColor}`}>{value}</p>
-        <p className="mt-1 text-[11px] font-medium leading-none text-text-tertiary">{label}</p>
-      </div>
-    </motion.div>
-  );
-}
-
-function GoogleIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-      <path
-        d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z"
-        fill="#4285F4"
-      />
-      <path
-        d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z"
-        fill="#34A853"
-      />
-      <path
-        d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z"
-        fill="#FBBC05"
-      />
-      <path
-        d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z"
-        fill="#EA4335"
-      />
-    </svg>
-  );
-}
-
 export function Hero() {
   const signupHref = getSignupUrl();
-  const googleAuthUrl = new URL(signupHref);
-  googleAuthUrl.searchParams.set("google", "true");
-  const googleAuthHref = googleAuthUrl.toString();
+  const didTrackSection = useRef(false);
+
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % words.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section className="relative isolate min-h-screen overflow-x-hidden bg-background">
+    <motion.section
+      className="relative isolate min-h-screen overflow-x-hidden bg-background"
+      viewport={viewportConfig}
+      onViewportEnter={() => {
+        if (didTrackSection.current) return;
+        didTrackSection.current = true;
+        trackMarketingEvent("marketing_section_viewed", { section: "hero" });
+      }}
+    >
       {/* Fine dot grid */}
       <div
         aria-hidden="true"
@@ -193,7 +113,7 @@ export function Hero() {
         }}
       />
 
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col items-center px-6 py-14 sm:py-16 lg:flex-row lg:px-8 lg:py-20">
+      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col items-center px-6 pb-14 sm:py-16 lg:flex-row lg:px-8 lg:py-20">
         {/* ── Left: content ── */}
         <motion.div
           className="mx-auto w-full max-w-2xl shrink-0 lg:mx-0 lg:w-auto lg:pt-8"
@@ -203,8 +123,8 @@ export function Hero() {
         >
           <motion.div variants={itemVariants} className="mt-24 sm:mt-32 lg:mt-16">
             <Link href="/pricing" className="inline-flex flex-wrap items-center gap-x-6 gap-y-2 max-w-full">
-              <span className="rounded-full bg-accent-muted px-3 py-1 text-sm/6 font-semibold text-primary ring-1 ring-inset ring-[var(--border-accent)]">
-                Now in public beta
+              <span className="rounded-full bg-accent-muted px-3 py-1 text-sm/6 font-semibold text-text-secondary ring-1 ring-inset ring-[var(--border-accent)]">
+                Trusted by 500+ developers
               </span>
               <span className="inline-flex items-center space-x-2 text-sm/6 font-medium text-text-secondary">
                 <span>Google rankings + AI citations</span>
@@ -217,82 +137,98 @@ export function Hero() {
             variants={itemVariants}
             className="mt-10 text-pretty text-5xl font-semibold tracking-tight text-foreground sm:text-7xl"
           >
-            Own your search visibility.
-            <br />
-            <span className="gradient-text">Across Google and AI.</span>
+            The SEO Infrastructure Layer <br className="hidden sm:block" />
+            for{" "}
+            <span className="relative inline-grid pb-2">
+              {/* Invisible placeholder to maintain width and height */}
+              <span className="invisible pr-2 text-primary">SSR Apps.</span>
+              <AnimatePresence mode="popLayout">
+                <motion.span
+                  key={wordIndex}
+                  initial={{ y: 25, opacity: 0, filter: "blur(4px)" }}
+                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                  exit={{ y: -25, opacity: 0, filter: "blur(4px)" }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  className="absolute left-0 top-0 gradient-text whitespace-nowrap tracking-tight pb-2"
+                >
+                  {words[wordIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="mt-8 text-pretty text-lg font-medium text-text-secondary sm:text-xl/8"
+            className="mt-8 text-pretty text-lg font-medium text-text-secondary sm:text-xl/8 max-w-xl"
           >
             {HERO_SUBHEADLINE}
           </motion.p>
 
           <motion.div variants={itemVariants} className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            {/* Google OAuth */}
-            <Link
-              href={googleAuthHref}
-              className="inline-flex h-11 items-center justify-center gap-2.5 rounded-lg border border-border bg-surface-2 px-5 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-surface-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              onClick={() => {
-                trackMarketingEvent("marketing_cta_clicked", {
-                  section: "hero",
-                  position: "hero_google",
-                  cta_label: "Continue with Google",
-                  cta_destination: googleAuthHref,
-                });
-              }}
-            >
-              <GoogleIcon />
-              Continue with Google
-            </Link>
-
-            {/* Free signup */}
+            {/* Start Free */}
             <Link
               href={signupHref}
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_2px_16px_rgba(5,150,105,0.2)] transition-colors hover:bg-(--accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_2px_16px_rgba(5,150,105,0.2)] transition-colors hover:bg-(--accent-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               onClick={() => {
                 trackMarketingEvent("marketing_cta_clicked", {
                   section: "hero",
                   position: "hero_primary",
-                  cta_label: "Start for free",
+                  cta_label: "Start Free",
                   cta_destination: signupHref,
                 });
               }}
             >
-              Start for free
+              Start Free
+            </Link>
+
+            {/* View Docs */}
+            <Link
+              href="https://docs.autoblogwriter.app/"
+              className="inline-flex h-11 items-center justify-center gap-2.5 rounded-lg border border-border bg-surface-2 px-6 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-surface-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              onClick={() => {
+                trackMarketingEvent("marketing_cta_clicked", {
+                  section: "hero",
+                  position: "hero_secondary",
+                  cta_label: "View Docs",
+                  cta_destination: "https://docs.autoblogwriter.app/",
+                });
+              }}
+            >
+              View Docs
             </Link>
           </motion.div>
 
-          <motion.p variants={itemVariants} className="mt-4 text-xs font-medium text-text-tertiary">
-            3 day free trial • no credit card required
-          </motion.p>
+          {/* Social Proof & Small CTA subtext */}
+          <motion.div variants={itemVariants} className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="flex -space-x-2">
+              {[1, 2, 3].map((i) => (
+                <img
+                  key={i}
+                  className="inline-block h-8 w-8 rounded-full ring-2 ring-background grayscale opacity-80"
+                  src={`https://i.pravatar.cc/100?img=${i + 15}`}
+                  alt=""
+                />
+              ))}
+            </div>
+            <div className="flex flex-col">
+              <span className="text-sm font-medium text-text-secondary">
+                Joined by <span className="font-semibold text-foreground">500+</span> other developers
+              </span>
+              <span className="text-xs font-medium text-text-tertiary">
+                Live in production in under 5 minutes.
+              </span>
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* ── Right: screenshot + floating badges ── */}
         <motion.div
-          className="mx-auto mt-16 flex w-full max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:w-auto lg:max-w-none lg:flex-none xl:ml-24"
+          className="hidden lg:flex mx-auto mt-16 w-full max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:w-auto lg:max-w-none lg:flex-none xl:ml-24"
           variants={imageVariants}
           initial="hidden"
           animate="visible"
         >
           <div className="relative w-full max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
-            {/* Floating metric badges — desktop only */}
-            <div className="hidden lg:block">
-              {metrics.map((m, i) => (
-                <MetricBadge
-                  key={i}
-                  icon={m.icon}
-                  value={m.value}
-                  label={m.label}
-                  iconColor={m.iconColor}
-                  iconBg={m.iconBg}
-                  ring={m.ring}
-                  delay={m.delay}
-                  style={m.style}
-                />
-              ))}
-            </div>
 
             {/* Screenshot */}
             <div className="-m-2 rounded-xl bg-gray-900/5 p-2 ring-1 ring-inset ring-gray-900/10 lg:-m-4 lg:rounded-2xl lg:p-4 shadow-xl">
@@ -308,6 +244,6 @@ export function Hero() {
           </div>
         </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

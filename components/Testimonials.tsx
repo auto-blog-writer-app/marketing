@@ -1,7 +1,9 @@
 "use client"
 
+import { useRef } from "react"
 import { motion } from "framer-motion"
 import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations"
+import { trackMarketingEvent } from "@/lib/marketingAnalytics"
 
 const testimonials = [
     {
@@ -22,8 +24,18 @@ const testimonials = [
 ]
 
 export function Testimonials() {
+    const didTrackSection = useRef(false);
+
     return (
-        <section className="relative py-24 md:py-32">
+        <motion.section
+            className="relative py-24 md:py-32"
+            viewport={viewportConfig}
+            onViewportEnter={() => {
+                if (didTrackSection.current) return;
+                didTrackSection.current = true;
+                trackMarketingEvent("marketing_section_viewed", { section: "testimonials" });
+            }}
+        >
             <div className="container mx-auto px-4 md:px-6">
                 <motion.div
                     className="mx-auto max-w-[58rem] text-center mb-16"
@@ -70,6 +82,6 @@ export function Testimonials() {
                     ))}
                 </motion.div>
             </div>
-        </section>
+        </motion.section>
     )
 }

@@ -51,9 +51,18 @@ const comingSoon = [
   },
 ];
 
+const frameworkSupport = [
+  "Next.js",
+  "React",
+  "Remix",
+  "Vite",
+  "Astro",
+  "+ More",
+];
+
 export function IntegrationsPage() {
   return (
-    <main className="pt-20">
+    <main>
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div
           aria-hidden="true"
@@ -88,9 +97,9 @@ export function IntegrationsPage() {
               variants={fadeInUp}
               className="mt-6 text-lg leading-8 text-text-secondary"
             >
-              Autoblogwriter plugs into your existing publishing stack and enforces the same SEO
-              standards on every post. Start with WordPress or Shopify now, then expand to Webflow,
-              Wix, and Framer as new connectors roll out.
+              Autoblogwriter plugs into your existing publishing stack, whether your team runs a
+              CMS or ships through modern web apps. Start with WordPress or Shopify now, then
+              expand to Webflow, Wix, and Framer as new connectors roll out.
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap gap-3">
               <Button variant="accent" size="lg" asChild>
@@ -152,7 +161,7 @@ export function IntegrationsPage() {
                 Launch on proven infrastructure.
               </motion.h2>
               <motion.p variants={fadeInUp} className="mt-3 text-lg text-text-secondary">
-                Go live with WordPress or Shopify while we ship the next wave of integrations.
+                Go live on WordPress or Shopify, or plug into your app stack through framework-friendly APIs.
               </motion.p>
             </div>
             <motion.div
@@ -160,7 +169,7 @@ export function IntegrationsPage() {
               className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-text-tertiary"
             >
               <Layers className="h-4 w-4" />
-              CMS-ready
+              CMS + app-ready
             </motion.div>
           </motion.div>
 
@@ -241,6 +250,59 @@ export function IntegrationsPage() {
                 </div>
               </motion.div>
             ))}
+
+            <motion.div
+              variants={fadeInUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportConfig}
+              className="rounded-2xl border border-border bg-background p-8 shadow-[0_4px_40px_rgba(0,0,0,0.06)]"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                  <Layers className="h-5 w-5 text-primary" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-tertiary">
+                    Framework support
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-foreground">
+                    SSR and SPA app stacks
+                  </h3>
+                </div>
+              </div>
+              <p className="mt-4 text-text-secondary">
+                Building outside a traditional CMS? Autoblogwriter works with API-first workflows
+                across modern frontend frameworks.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {frameworkSupport.map((framework) => (
+                  <span
+                    key={framework}
+                    className="rounded-full border border-border bg-surface-2 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-text-secondary"
+                  >
+                    {framework}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6">
+                <Button variant="outline" size="sm" asChild>
+                  <Link
+                    href="https://docs.autoblogwriter.app/"
+                    onClick={() => {
+                      trackMarketingEvent("marketing_docs_clicked", {
+                        section: "integrations_framework_support",
+                        position: "integrations_framework_support",
+                        cta_label: "Framework docs",
+                        cta_destination: "https://docs.autoblogwriter.app/",
+                      });
+                    }}
+                  >
+                    Framework docs
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
 
             <motion.div
               variants={fadeInUp}

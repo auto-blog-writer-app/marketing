@@ -1,16 +1,17 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
 import { fetchBlogPosts } from "@autoblogwriter/sdk/next"
 import { BlogPostList } from "@autoblogwriter/sdk/react"
+import { buildPageMetadata } from "@/lib/seo-metadata"
 
-export const metadata: Metadata = {
-    title: "Blog | Autoblogwriter",
+export const metadata = buildPageMetadata({
+    title: "Blog | AutoBlogWriter",
     description:
-        "Insights on AI content generation, SEO strategy, and scaling organic traffic. From the Autoblogwriter team.",
-}
+        "Insights on developer-led content infrastructure, API publishing, and practical SEO automation from the AutoBlogWriter team.",
+    path: "/blog",
+})
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
     const { page } = await searchParams;
