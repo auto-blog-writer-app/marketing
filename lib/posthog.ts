@@ -17,8 +17,12 @@ export function initPostHog(): typeof posthog {
   posthog.init(key, {
     api_host: POSTHOG_HOST,
     person_profiles: "identified_only",
+    autocapture: false,
+    capture_performance: false,
     capture_pageview: false,
     capture_pageleave: true,
+    disable_session_recording: true,
+    disable_surveys: true,
     loaded: (client) => {
       if (process.env.NODE_ENV === "development") {
         client.debug();

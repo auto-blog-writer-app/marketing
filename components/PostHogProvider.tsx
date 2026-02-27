@@ -11,7 +11,27 @@ function PostHogTracker({ children }: { children: React.ReactNode }) {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    initPostHog();
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let idleId: number | undefined;
+
+    const startPostHog = () => {
+      initPostHog();
+    };
+
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(startPostHog, { timeout: 5000 });
+    } else {
+      timeoutId = setTimeout(startPostHog, 3000);
+    }
+
+    return () => {
+      if (idleId !== undefined && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   useEffect(() => {
