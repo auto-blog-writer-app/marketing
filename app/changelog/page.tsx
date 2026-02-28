@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata = buildPageMetadata({
   title: "Changelog | AutoBlogWriter",
   description:
-    "Track AutoBlogWriter release notes across SDK updates, API publishing reliability, sitemap freshness, and indexing performance.",
+    "Track AutoBlogWriter release notes across CLI and skill launches, SDK updates, publishing reliability, sitemap freshness, and indexing performance.",
   path: "/changelog",
   type: "article",
 });
@@ -23,6 +23,24 @@ type ChangelogEntry = {
 };
 
 const changelogEntries: ChangelogEntry[] = [
+  {
+    version: "v0.9.7",
+    date: "February 28, 2026",
+    summary:
+      "Launched the AutoBlogWriter CLI and the agentic Skill for end-to-end workflow automation from terminal and agent environments.",
+    added: [
+      "Global CLI package (`@autoblogwriter/cli`) with auth, workspace, integrations, ideas, posts, and workflow run commands.",
+      "Hosted agentic Skill with optimized command contract for AutoBlogWriter operations in agent workflows.",
+    ],
+    improved: [
+      "Default machine-readable JSON responses across commands for scripting and automation reliability.",
+      "Deterministic payload execution patterns with `--json-file` and `--inline` options for generation, scheduling, publishing, and run specs.",
+    ],
+    fixed: [
+      "Inconsistent workflow command usage in docs and examples by standardizing on `--file` and `--inline` inputs.",
+      "Setup friction for first-time CLI users with clearer key resolution order and browser-based login guidance.",
+    ],
+  },
   {
     version: "v0.9.6",
     date: "February 24, 2026",
@@ -145,8 +163,9 @@ export default function ChangelogPage() {
               Product updates and release notes
             </h1>
             <p className="mt-6 text-base/7 text-gray-700">
-              We ship continuous improvements to publishing reliability, indexing readiness, and SEO workflow
-              automation. Each release summarizes what was <strong>Added</strong>, <strong>Improved</strong>, and{" "}
+              We ship continuous improvements across the CLI, agentic skill, SDK, publishing reliability, indexing
+              readiness, and SEO workflow automation. Each release summarizes what was <strong>Added</strong>,{" "}
+              <strong>Improved</strong>, and{" "}
               <strong>Fixed</strong>.
             </p>
           </div>
