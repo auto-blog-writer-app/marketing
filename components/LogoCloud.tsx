@@ -14,6 +14,7 @@ export function LogoCloud() {
         { type: "image", alt: "Mosaic", src: "/mosaic.png" },
         { type: "image", alt: "Torvo", src: "/torvo.png" },
         { type: "image", alt: "RoomRevamp", src: "/logoroomrevamp.svg" },
+        { type: "image", alt: "Speaklane", src: "/speaklane.png" },
         { type: "text", text: "Cold Case Game Kits", src: "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.coldcasegamekits.com/&size=64", class: "font-heading text-lg font-semibold tracking-tight text-foreground hidden sm:block" },
     ];
 
