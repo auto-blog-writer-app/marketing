@@ -18,6 +18,11 @@ export const metadata = buildPageMetadata({
 
 const features = [
   {
+    name: "Agentic JSON Contracts",
+    description:
+      "The CLI returns deterministic JSON envelopes for every command, making it trivial for AI agents to orchestrate or parse content workflows natively.",
+  },
+  {
     name: "Context extraction",
     description:
       "Ingest docs, product pages, and existing content to build a normalized SEO context bundle before writing.",
@@ -72,7 +77,7 @@ export default function OverviewPage() {
                 All-in-one SEO platform
               </p>
               <p className="mt-6 text-base/7 text-gray-700">
-                AutoBlogWriter gives technical teams a complete content operations layer, from strategy and generation to
+                AutoBlogWriter gives technical teams and autonomous agents a complete content operations layer, from strategy and generation to
                 metadata, publishing, and indexability.
               </p>
               <p className="mt-4 text-base/7 text-gray-700">

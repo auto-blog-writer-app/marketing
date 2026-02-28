@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle, Sparkles, Layers } from "lucide-react";
+import { ArrowRight, CheckCircle, Sparkles, Layers, Terminal } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,18 @@ import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 
 const availableIntegrations = [
+  {
+    name: "AI Agents",
+    icon: "terminal", // Special flag for the gradient terminal icon
+    description:
+      "Install the Autoblogwriter CLI as a native skill for Cursor, Clade, or Copilot. Command your agents to leverage our API and orchestrate entire end-to-end content pipelines right from your IDE.",
+    docsUrl: "https://docs.autoblogwriter.app/docs/getting-started/cli-and-agent-skill",
+    highlights: [
+      "Drop-in /skill integration for coding agents",
+      "Orchestrate complex content pipelines via API",
+      "Deterministic JSON outputs for deep chaining",
+    ],
+  },
   {
     name: "WordPress",
     icon: "/WordPress_blue_logo.svg.png",
@@ -90,16 +102,15 @@ export function IntegrationsPage() {
               variants={fadeInUp}
               className="font-display text-4xl font-bold sm:text-5xl md:text-6xl text-balance text-foreground"
             >
-              Publish in the CMS you already run.{" "}
-              <span className="gradient-text">WordPress and Shopify are live today.</span>
+              Integrate with any stack.{" "}
+              <span className="gradient-text">From CMS platforms to AI agents.</span>
             </motion.h1>
             <motion.p
               variants={fadeInUp}
               className="mt-6 text-lg leading-8 text-text-secondary"
             >
-              Autoblogwriter plugs into your existing publishing stack, whether your team runs a
-              CMS or ships through modern web apps. Start with WordPress or Shopify now, then
-              expand to Webflow, Wix, and Framer as new connectors roll out.
+              Autoblogwriter plugs into your existing workflow, whether you're orchestrating pipelines via the CLI,
+              shipping through modern web apps, or publishing directly to CMS platforms like WordPress and Shopify.
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap gap-3">
               <Button variant="accent" size="lg" asChild>
@@ -185,14 +196,20 @@ export function IntegrationsPage() {
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5">
-                      <Image
-                        src={integration.icon}
-                        alt={integration.name}
-                        width={32}
-                        height={32}
-                        className="h-8 w-8 object-contain"
-                      />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5 overflow-hidden">
+                      {integration.icon === "terminal" ? (
+                        <div className="w-full h-full bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center">
+                          <Terminal className="size-5 text-white" />
+                        </div>
+                      ) : (
+                        <Image
+                          src={integration.icon}
+                          alt={integration.name}
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 object-contain"
+                        />
+                      )}
                     </span>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-tertiary">

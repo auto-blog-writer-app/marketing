@@ -9,7 +9,7 @@ import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 import { getSignupUrl } from "@/lib/links";
 
 const HERO_SUBHEADLINE =
-  "Generate, publish, index, and revalidate automatically. No CMS. No manual posting.";
+  "One agentic run generates your post, image, social copy, and links to ship instantly.";
 
 const words = ["React", "Remix", "Astro", "Vite", "Svelte", "Nuxt", "+ More"];
 
@@ -112,8 +112,7 @@ export function Hero() {
           </div>
 
           <h1 className="mt-10 text-pretty text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
-            The SEO Infrastructure Layer <br className="hidden sm:block" />
-            for{" "}
+            Agentic SEO, Engineered for{" "}
             <span className="relative inline-grid pb-2">
               {/* Invisible placeholder to maintain width and height */}
               <span className="invisible pr-2 text-primary">SSR Apps.</span>

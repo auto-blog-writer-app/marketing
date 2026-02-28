@@ -32,6 +32,11 @@ const productLinks = [
     description: "See the system design behind automated SEO execution.",
   },
   {
+    href: "/agentic-workflows",
+    label: "Agentic Workflows",
+    description: "Design, validate, and run autonomous SEO workflows.",
+  },
+  {
     href: "/integrations",
     label: "Integrations",
     description: "Connect CMS, analytics, and distribution tooling.",

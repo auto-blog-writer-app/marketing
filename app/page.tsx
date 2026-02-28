@@ -2,16 +2,15 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { LogoCloud } from "@/components/LogoCloud";
 import { LandingProof } from "@/components/LandingProof";
-import { FirstPost } from "@/components/FirstPost";
 import { SDKShowcase } from "@/components/SDKShowcase";
 import { Footer } from "@/components/Footer";
 import { PricingTeaser } from "@/components/PricingTeaser";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "AutoBlogWriter | API-First Blog Platform for Developer Teams";
+const title = "AutoBlogWriter | Agentic SEO Workflows for Developer Teams";
 
 const description =
-  "AutoBlogWriter is the API and SDK platform for developer-led content operations. Generate posts, enforce metadata and schema, and publish through reliable workflows that keep indexing signals fresh.";
+  "AutoBlogWriter is the API and SDK platform for agentic SEO execution. Generate posts, images, and social content, then publish through reliable workflows with indexing-ready metadata.";
 
 export const metadata = buildPageMetadata({ title, description, path: "/" });
 
@@ -50,9 +49,10 @@ const softwareApplicationSchema = {
     priceCurrency: "USD",
   },
   featureList: [
-    "Automated SEO workflow enforcement",
+    "Agentic SEO workflow orchestration",
     "Structured metadata and schema generation",
     "Programmatic content scheduling",
+    "Prompt-to-output blog, image, and social generation",
     "Managed content layer for modern app stacks",
     "Multi-workspace content pipelines",
     "Publishing automation with deployment hooks",

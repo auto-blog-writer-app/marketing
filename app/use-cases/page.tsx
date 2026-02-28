@@ -47,6 +47,16 @@ const personas = [
       "Reduce ops overhead for recurring SEO deliverables",
     ],
   },
+  {
+    title: "AI Agents & Autonomous Workflows",
+    summary:
+      "Equip your coding and strategy agents with a native content writing skill directly in the IDE.",
+    points: [
+      "Use the CLI as an orchestrated shell tool via Cursor or Clade",
+      "Decouple generating raw assets from end-to-end CMS hosting",
+      "Reliably chain multi-step JSON outputs into broader pipelines",
+    ],
+  },
 ];
 
 const manualVsAutoblogwriter = [
@@ -69,6 +79,11 @@ const manualVsAutoblogwriter = [
     manual: "Publishing cadence breaks whenever priorities shift to product work.",
     autoblogwriter:
       "Scheduled automation keeps consistent output and preserves the compounding effect of regular publishing.",
+  },
+  {
+    manual: "Content creation is trapped in locked GUIs requiring manual clicking.",
+    autoblogwriter:
+      "Agentic JSON contracts mean your workflows can be orchestrated purely via code and /skill commands.",
   },
 ];
 
@@ -104,14 +119,14 @@ export default function UseCasesPage() {
         </section>
 
         <section className="mx-auto mt-16 max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {personas.map((persona) => (
               <article key={persona.title} className="rounded-2xl border border-gray-200 bg-gray-50 p-6">
                 <h2 className="text-lg font-semibold text-gray-900">{persona.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-gray-700">{persona.summary}</p>
                 <ul className="mt-5 space-y-3 text-sm leading-6 text-gray-600">
                   {persona.points.map((point) => (
-                    <li key={point} className="flex gap-2.5">
+                    <li key={point} className="flex gap-2.5 items-start">
                       <CheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
                       <span>{point}</span>
                     </li>

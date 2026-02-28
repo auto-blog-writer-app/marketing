@@ -29,10 +29,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 const { siteUrl } = createAutoBlogWriterFromEnv();
 
-const siteTitle = "AutoBlogWriter | API-First Blog Platform for Developer Teams";
+const siteTitle = "AutoBlogWriter | Agentic SEO Workflows for Developer Teams";
 
 const siteDescription =
-  "AutoBlogWriter gives engineering teams API-first content infrastructure: generation, SEO metadata and schema enforcement, publishing workflows, and indexing-ready delivery.";
+  "AutoBlogWriter gives engineering teams agentic SEO infrastructure: prompt-driven generation, metadata and schema enforcement, publishing workflows, and indexing-ready delivery.";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   publisher: "AutoBlogWriter",
   keywords: [
     "developer content platform",
+    "agentic seo",
+    "agentic workflows",
     "api first blog platform",
     "react sdk publishing",
     "content infrastructure",

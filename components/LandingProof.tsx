@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Check, Cpu, TrendingUp, Zap, Search, Globe, ChevronRight, FileText, ArrowRight } from "lucide-react";
+import { Cpu, TrendingUp, Zap, Search, Globe, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { viewportConfig } from "@/lib/animations";
@@ -23,7 +23,7 @@ export function LandingProof() {
             <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl lg:px-8">
                 <h2 className="text-sm font-medium text-primary tracking-wide uppercase">Zero-touch execution</h2>
                 <p className="mt-2 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                    Automate your entire SEO workflow
+                    Run your agentic SEO workflow end to end
                 </p>
 
                 <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-16 lg:grid-cols-6 lg:grid-rows-2">
@@ -89,61 +89,97 @@ export function LandingProof() {
                         </div>
                     </div>
 
-                    {/* Card 2: Small (Span 2) - Growth Animation */}
-                    <div className="flex p-px lg:col-span-2 rounded-[2rem] lg:rounded-tr-[2.5rem] bg-surface-1 shadow-sm ring-1 ring-border relative overflow-hidden">
+                    {/* Card 2: Small (Span 2) - Agentic Prompt Output */}
+                    <div className="flex p-px lg:col-span-2 rounded-[2rem] lg:rounded-tr-[2.5rem] bg-surface-1 shadow-sm ring-1 ring-border relative overflow-hidden group">
                         <div className="w-full flex flex-col overflow-hidden">
-                            <div className="h-64 w-full bg-[#0d1117] flex items-center justify-center border-b border-border overflow-hidden relative">
-                                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-emerald-500/10 to-transparent pointer-events-none" />
+                            <div className="h-64 w-full bg-[#0d1117] border-b border-border overflow-hidden relative p-4 flex flex-col items-center justify-center">
+                                <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-blue-500/10 pointer-events-none transition-opacity duration-500 group-hover:opacity-70" />
 
-                                {/* Chart Animation */}
-                                <div className="w-full px-8 h-32 relative flex items-end justify-center">
-                                    {/* Grid lines */}
-                                    <div className="absolute inset-x-8 border-b border-white/5 top-0" />
-                                    <div className="absolute inset-x-8 border-b border-white/5 top-1/2" />
-                                    <div className="absolute inset-x-8 border-b border-white/5 bottom-0" />
+                                {/* Glow Effect */}
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-emerald-500/10 rounded-full blur-[40px] pointer-events-none" />
 
-                                    <svg className="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 100">
-                                        <motion.path
-                                            d="M0,100 C20,95 30,70 50,60 C70,50 80,20 100,0 L100,100 Z"
-                                            fill="url(#area-gradient)"
-                                            opacity="0.2"
-                                            initial={{ clipPath: "inset(0 100% 0 0)" }}
-                                            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                                            transition={{ duration: 1.5, ease: "easeInOut", delay: 0.2 }}
+                                <div className="relative z-10 w-full max-w-[260px] rounded-xl border border-white/10 bg-black/40 shadow-2xl overflow-hidden backdrop-blur-md">
+                                    {/* Terminal Header */}
+                                    <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 bg-white/5">
+                                        <div className="size-2 rounded-full bg-red-500/50" />
+                                        <div className="size-2 rounded-full bg-yellow-500/50" />
+                                        <div className="size-2 rounded-full bg-emerald-500/50" />
+                                        <span className="ml-2 text-[9px] text-gray-500 font-mono tracking-wider">Agent Chat / CLI</span>
+                                    </div>
+
+                                    <div className="p-3.5 font-mono text-[11px] leading-relaxed">
+                                        <div className="flex items-start gap-2">
+                                            <span className="text-emerald-400 font-bold shrink-0">❯</span>
+                                            <div className="text-gray-300 break-words w-full">
+                                                <span className="text-blue-400">/skill</span>{' '}
+                                                {"generate a post about agentic SEO, include an image and social copy"
+                                                    .split("")
+                                                    .map((char, i) => (
+                                                        <motion.span
+                                                            key={i}
+                                                            initial={{ opacity: 0 }}
+                                                            whileInView={{ opacity: 1 }}
+                                                            transition={{ duration: 0.015, delay: 0.3 + i * 0.02 }}
+                                                            viewport={{ once: true }}
+                                                        >
+                                                            {char}
+                                                        </motion.span>
+                                                    ))}
+                                                <motion.span
+                                                    initial={{ opacity: 1 }}
+                                                    animate={{ opacity: [1, 0, 1] }}
+                                                    transition={{ duration: 0.8, repeat: Infinity }}
+                                                    className="inline-block w-1.5 h-3 bg-emerald-400 ml-0.5 align-middle"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <motion.div
+                                            initial={{ opacity: 0 }}
+                                            whileInView={{ opacity: 1 }}
+                                            transition={{ delay: 1.8, duration: 0.3 }}
                                             viewport={{ once: true }}
-                                        />
-                                        <motion.path
-                                            d="M0,100 C20,95 30,70 50,60 C70,50 80,20 100,0"
-                                            fill="none"
-                                            stroke="url(#line-gradient)"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            vectorEffect="non-scaling-stroke"
-                                            initial={{ clipPath: "inset(0 100% 0 0)" }}
-                                            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                                            transition={{ duration: 1.5, ease: "easeInOut", delay: 0.2 }}
-                                            viewport={{ once: true }}
-                                        />
-                                        <defs>
-                                            <linearGradient id="line-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                                                <stop offset="0%" stopColor="#3b82f6" />
-                                                <stop offset="100%" stopColor="#10b981" />
-                                            </linearGradient>
-                                            <linearGradient id="area-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                                <stop offset="0%" stopColor="#10b981" />
-                                                <stop offset="100%" stopColor="transparent" />
-                                            </linearGradient>
-                                        </defs>
-                                    </svg>
+                                            className="mt-4 flex items-center gap-2 text-gray-400 text-[10px]"
+                                        >
+                                            <svg className="animate-spin size-3 text-emerald-500/70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            Synthesizing assets...
+                                        </motion.div>
+
+                                        <div className="mt-3.5 grid grid-cols-2 gap-2 text-[9px] sm:text-[10px] w-full">
+                                            {[
+                                                { label: "blog_post.md", color: "text-emerald-300", bg: "bg-emerald-500/10", border: "border-emerald-500/20", delay: 1.8 },
+                                                { label: "hero_img.png", color: "text-blue-300", bg: "bg-blue-500/10", border: "border-blue-500/20", delay: 2.0 },
+                                                { label: "social_x.txt", color: "text-violet-300", bg: "bg-violet-500/10", border: "border-violet-500/20", delay: 2.2 },
+                                                { label: "metadata.json", color: "text-amber-300", bg: "bg-amber-500/10", border: "border-amber-500/20", delay: 2.4 },
+                                            ].map((asset, i) => (
+                                                <motion.div
+                                                    key={i}
+                                                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                                    transition={{ delay: asset.delay, duration: 0.4 }}
+                                                    viewport={{ once: true }}
+                                                    className={`rounded border ${asset.border} ${asset.bg} py-1.5 px-2 flex items-center gap-1.5 ${asset.color}`}
+                                                >
+                                                    <svg className="size-2.5 opacity-70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                                    </svg>
+                                                    <span className="truncate">{asset.label}</span>
+                                                </motion.div>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div className="p-6 xl:p-8 flex-1 flex flex-col justify-end">
                                 <h3 className="text-sm/4 font-semibold text-emerald-500 flex items-center gap-2">
-                                    <TrendingUp className="size-4" /> Organic Traffic
+                                    <Zap className="size-4" /> Agentic Prompting
                                 </h3>
-                                <p className="mt-2 text-lg font-semibold tracking-tight text-foreground">Compounding Growth</p>
+                                <p className="mt-2 text-lg font-semibold tracking-tight text-foreground">Prompt In, Assets Out</p>
                                 <p className="mt-2 text-sm/6 text-text-secondary">
-                                    Consistent, optimized publishing inevitably leads to hockey-stick organic growth.
+                                    One request can generate the blog, image, social copy, and return image/blog links from your workspace.
                                 </p>
                             </div>
                         </div>
@@ -185,7 +221,7 @@ export function LandingProof() {
                                 </h3>
                                 <p className="mt-2 text-lg font-semibold tracking-tight text-foreground">Publishing Automation</p>
                                 <p className="mt-2 text-sm/6 text-text-secondary">
-                                    Fully automated pipeline from topic ideation to live indexing. No clicking required.
+                                    Validate then execute idea, draft, schedule, and publish as one agentic run with deterministic outputs.
                                 </p>
                             </div>
                         </div>
