@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Environment Variables
+
+For Google Ads/GA4 tracking on the marketing site:
+
+```bash
+NEXT_PUBLIC_GA4_ID=G-XXXXXXXXXX
+NEXT_PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXXXXX
+NEXT_PUBLIC_GOOGLE_ADS_TRIAL_CONVERSION_LABEL=XXXXXXXXXXXXXXX
+```
+
 ## Getting Started
 
 First, run the development server:

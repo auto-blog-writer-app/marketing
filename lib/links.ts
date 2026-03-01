@@ -1,5 +1,10 @@
 const DEFAULT_APP_URL = "https://app.autoblogwriter.app";
 const ATTRIBUTION_PARAMS = [
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "utm_id",
+  "utm_term",
   "utm_source",
   "utm_medium",
   "utm_campaign",
