@@ -80,6 +80,20 @@ export default function RootLayout({
             gtag('config', 'G-93YYK3V492');
           `}
         </Script>
+        {/* Google Ads Global Tag */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17985576823"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-17985576823');
+          `}
+        </Script>
       </head>
       <body
         className={`${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} antialiased`}
