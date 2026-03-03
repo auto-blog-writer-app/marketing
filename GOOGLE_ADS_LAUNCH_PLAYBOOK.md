@@ -29,7 +29,13 @@ NEXT_PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXXXXX
 VITE_GOOGLE_ADS_ID=AW-XXXXXXXXXX
 VITE_GOOGLE_ADS_TRIAL_CONVERSION_LABEL=XXXXXXXXXXXXXXX
 VITE_GA4_ID=G-XXXXXXXXXX
+VITE_GOOGLE_ADS_PIXEL_FALLBACK=false
 ```
+
+`VITE_GOOGLE_ADS_TRIAL_CONVERSION_LABEL` must be the Google Ads conversion **label token** (not the conversion action name).
+
+- Wrong: `trial_started`
+- Right: token value like `O2pjCMn7hIEcEPe-mIBD`
 
 ## Campaign Structure
 
@@ -109,3 +115,11 @@ Weekly:
 - Trial conversion event fires once per user
 - Enhanced conversion payload includes hashed user email path via Google tag
 - Consent defaults to denied and updates to granted on signup intent
+
+## Debugging (Direct gtag)
+
+- GTM Preview is not applicable unless a `GTM-...` container is installed
+- Validate with Google Tag Assistant on production domains
+- Validate browser Network requests to `googleadservices.com/pagead/conversion` and Google tag endpoints
+- Use frontend console result codes when `VITE_GOOGLE_ADS_DEBUG=true`
+- Pixel fallback is disabled by default to avoid duplicate send attempts; enable only for targeted troubleshooting with `VITE_GOOGLE_ADS_PIXEL_FALLBACK=true`

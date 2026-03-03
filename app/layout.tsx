@@ -5,7 +5,6 @@ import Script from "next/script";
 import { createAutoBlogWriterFromEnv } from "@autoblogwriter/sdk";
 import "@autoblogwriter/sdk/styles.css";
 
-import { GoogleConsentBridge } from "@/components/GoogleConsentBridge";
 import { PostHogProvider } from "@/components/PostHogProvider";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import "./globals.css";
@@ -39,7 +38,6 @@ const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
 const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
 const googleTagLoaderId = googleAdsId || ga4Id;
 const linkedDomains = ["autoblogwriter.app", "app.autoblogwriter.app"];
-const consentStorageKey = "abw_google_consent_v1";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -87,26 +85,14 @@ export default function RootLayout({
                 window.gtag = window.gtag || function(){dataLayer.push(arguments);};
                 gtag('js', new Date());
                 gtag('consent', 'default', {
-                  ad_storage: 'denied',
-                  ad_user_data: 'denied',
-                  ad_personalization: 'denied',
-                  analytics_storage: 'denied',
-                  wait_for_update: 500
+                  ad_storage: 'granted',
+                  ad_user_data: 'granted',
+                  ad_personalization: 'granted',
+                  analytics_storage: 'granted'
                 });
                 gtag('set', 'linker', { domains: ${JSON.stringify(linkedDomains)} });
                 ${ga4Id ? `gtag('config', '${ga4Id}', { linker: { domains: ${JSON.stringify(linkedDomains)} } });` : ""}
                 ${googleAdsId ? `gtag('config', '${googleAdsId}', { allow_enhanced_conversions: true, linker: { domains: ${JSON.stringify(linkedDomains)} } });` : ""}
-                try {
-                  var savedConsent = window.localStorage && window.localStorage.getItem('${consentStorageKey}');
-                  if (savedConsent === 'granted') {
-                    gtag('consent', 'update', {
-                      ad_storage: 'granted',
-                      ad_user_data: 'granted',
-                      ad_personalization: 'granted',
-                      analytics_storage: 'granted'
-                    });
-                  }
-                } catch (error) {}
               `}
             </Script>
           </>
@@ -115,7 +101,6 @@ export default function RootLayout({
       <body
         className={`${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} antialiased`}
       >
-        <GoogleConsentBridge />
         <PostHogProvider>{children}</PostHogProvider>
       </body>
     </html>
