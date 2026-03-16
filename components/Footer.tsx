@@ -34,6 +34,7 @@ export function Footer() {
                         <Link href="/blog" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_blog" })}>Blog</Link>
                         <Link href="/#how-it-works" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_how_it_works" })}>How It Works</Link>
                         <Link href="/faq" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_faq" })}>FAQ</Link>
+                        <Link href="/tools/schema-validator" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_faq" })}>Schema Validator</Link>
                     </div>
 
                     <div className="flex flex-col gap-3">
