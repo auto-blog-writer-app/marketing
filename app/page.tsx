@@ -7,10 +7,10 @@ import { Footer } from "@/components/Footer";
 import { PricingTeaser } from "@/components/PricingTeaser";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "AutoBlogWriter | Agentic SEO Workflows for Developer Teams";
+const title = "AutoBlogWriter — Automate Your Blog Pipeline for React & Next.js";
 
 const description =
-  "AutoBlogWriter is the API and SDK platform for agentic SEO execution. Generate posts, images, and social content, then publish through reliable workflows with indexing-ready metadata.";
+  "Automate your entire blog content pipeline for React and Next.js apps. Generate SEO-optimized posts, images, and social copy — then publish with validated metadata, schema, and internal links. Starting at $19/mo.";
 
 export const metadata = buildPageMetadata({ title, description, path: "/" });
 
@@ -33,6 +33,11 @@ const websiteSchema = {
   name: "AutoBlogWriter",
   url: "https://autoblogwriter.app",
   description,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://autoblogwriter.app/blog?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+  },
 };
 
 const softwareApplicationSchema = {
@@ -45,17 +50,23 @@ const softwareApplicationSchema = {
   description,
   offers: {
     "@type": "Offer",
-    price: "0",
+    price: "19",
     priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: "19",
+      priceCurrency: "USD",
+      unitText: "MONTH",
+    },
   },
   featureList: [
-    "Agentic SEO workflow orchestration",
+    "Automated blog content pipeline for React and Next.js",
     "Structured metadata and schema generation",
     "Programmatic content scheduling",
-    "Prompt-to-output blog, image, and social generation",
-    "Managed content layer for modern app stacks",
+    "AI blog post generation with images and social copy",  
+    "Headless blog layer for Next.js, Remix, and Astro",
     "Multi-workspace content pipelines",
-    "Publishing automation with deployment hooks",
+    "Automated publishing with ISR revalidation and sitemap updates",
   ],
 };
 
