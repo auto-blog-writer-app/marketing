@@ -2,29 +2,39 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Check, Copy } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
 import { getSignupUrl } from "@/lib/links";
 
 const HERO_SUBHEADLINE =
-  "One run generates your post, image, social copy, and internal links — published and indexed automatically.";
-const words = ["React", "Remix", "Astro", "Vite", "Svelte", "Nuxt", "+ More"];
+  "One agentic run researches, writes, and publishes your post — hero image, validated metadata, and JSON-LD schema included — to your Next.js, React, Astro, or WordPress site.";
+
+const INSTALL_COMMAND = "npm install @autoblogwriter/sdk";
 
 export function Hero() {
   const signupHref = getSignupUrl();
   const didTrackSection = useRef(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const [wordIndex, setWordIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % words.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
+  const copyInstallCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(INSTALL_COMMAND);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+      trackMarketingEvent("marketing_cta_clicked", {
+        section: "hero",
+        position: "hero_install_snippet",
+        cta_label: "Copy install command",
+        cta_destination: "clipboard",
+      });
+    } catch {
+      // Clipboard unavailable (unsupported browser or permissions) — ignore.
+    }
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -101,7 +111,7 @@ export function Hero() {
           <div className="mt-24 sm:mt-32 lg:mt-16">
             <Link href="/pricing" className="inline-flex flex-wrap items-center gap-x-6 gap-y-2 max-w-full">
               <span className="rounded-full bg-accent-muted px-3 py-1 text-sm/6 font-semibold text-text-secondary ring-1 ring-inset ring-[var(--border-accent)]">
-                Trusted by 500+ developers
+                Agentic SEO infrastructure
               </span>
               <span className="inline-flex items-center space-x-2 text-sm/6 font-medium text-text-secondary">
                 <span>Google rankings + AI citations</span>
@@ -111,17 +121,8 @@ export function Hero() {
           </div>
 
           <h1 className="mt-10 text-pretty text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
-            Automate Your Entire Blog Pipeline for{" "}
-            <span className="relative inline-grid pb-2">
-              {/* Invisible placeholder to maintain width and height */}
-              <span className="invisible pr-2 text-primary">SSR Apps.</span>
-              <span
-                key={wordIndex}
-                className="absolute left-0 top-0 gradient-text whitespace-nowrap tracking-tight pb-2"
-              >
-                {words[wordIndex]}
-              </span>
-            </span>
+            Rank on Google. Get cited by AI.{" "}
+            <span className="gradient-text">On autopilot.</span>
           </h1>
 
           <p className="mt-8 text-pretty text-lg font-medium text-text-secondary sm:text-xl/8 max-w-xl">
@@ -162,29 +163,25 @@ export function Hero() {
             </Link>
           </div>
 
-          {/* Social Proof & Small CTA subtext */}
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div className="flex -space-x-2">
-              {[1, 2, 3].map((i) => (
-                <Image
-                  key={i}
-                  className="inline-block h-8 w-8 rounded-full ring-2 ring-background grayscale opacity-80"
-                  src={`https://i.pravatar.cc/100?img=${i + 15}`}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  alt=""
-                />
-              ))}
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium text-text-secondary">
-                Joined by <span className="font-semibold text-foreground">500+</span> other developers
-              </span>
-              <span className="text-xs font-medium text-text-tertiary">
-                Live in production in under 5 minutes.
-              </span>
-            </div>
+          {/* Install snippet — verifiable, developer-first proof */}
+          <div className="mt-8 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={copyInstallCommand}
+              className="group inline-flex w-fit max-w-full items-center gap-3 rounded-lg border border-border bg-surface-2 px-4 py-2.5 font-mono text-sm text-text-secondary shadow-sm transition-colors hover:bg-surface-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              aria-label="Copy npm install command"
+            >
+              <span className="select-none text-text-tertiary">$</span>
+              <span className="truncate text-foreground">{INSTALL_COMMAND}</span>
+              {copied ? (
+                <Check className="size-4 shrink-0 text-primary" />
+              ) : (
+                <Copy className="size-4 shrink-0 text-text-tertiary transition-colors group-hover:text-text-secondary" />
+              )}
+            </button>
+            <span className="text-xs font-medium text-text-tertiary">
+              3-day free trial. No credit card required. Live in production in under 5 minutes.
+            </span>
           </div>
         </div>
 
@@ -195,7 +192,7 @@ export function Hero() {
             <div className="-m-2 w-full max-w-[76rem] rounded-xl bg-gray-900/5 p-2 ring-1 ring-inset ring-gray-900/10 lg:-m-4 lg:rounded-2xl lg:p-4 shadow-xl">
               <Image
                 src="/hero-workflow-screenshot.png"
-                alt="Autoblogwriter workflow showing draft editor, SEO metadata/schema validation, and publish scheduling"
+                alt="AutoBlogWriter workflow showing draft editor, SEO metadata/schema validation, and publish scheduling"
                 width={2560}
                 height={1440}
                 priority

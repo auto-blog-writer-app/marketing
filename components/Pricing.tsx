@@ -44,6 +44,7 @@ const tiers = [
       "Unlimited AI topics & polish",
       "Auto scheduler",
       "GA4 analytics integration",
+      "Keyword & competitor research",
       "CLI, SDK & Components",
       "SEO diagnostics",
       "3 workspaces",
@@ -58,8 +59,8 @@ const tiers = [
     description: "For high-volume publishing.",
     price: { monthly: "$149", annually: "$119" },
     features: [
-      "100 AI articles / month",
-      "200 AI images / month",
+      "200 AI articles / month",
+      "400 AI images / month",
       "Unlimited AI topics & polish",
       "Auto scheduler",
       "GA4 analytics integration",

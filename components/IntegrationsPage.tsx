@@ -14,7 +14,7 @@ const availableIntegrations = [
     name: "AI Agents",
     icon: "terminal", // Special flag for the gradient terminal icon
     description:
-      "Install the Autoblogwriter CLI as a native skill for Cursor, Clade, or Copilot. Command your agents to leverage our API and orchestrate entire end-to-end content pipelines right from your IDE.",
+      "Install the AutoBlogWriter CLI as a native skill for Cursor, Clade, or Copilot. Command your agents to leverage our API and orchestrate entire end-to-end content pipelines right from your IDE.",
     docsUrl: "https://docs.autoblogwriter.app/docs/getting-started/cli-and-agent-skill",
     highlights: [
       "Drop-in /skill integration for coding agents",
@@ -30,7 +30,7 @@ const availableIntegrations = [
     docsUrl: "https://docs.autoblogwriter.app/docs/integrations/wordpress",
     highlights: [
       "One-click connection with publishing roles",
-      "Scheduled posts + drafts synced from Autoblogwriter",
+      "Scheduled posts + drafts synced from AutoBlogWriter",
       "Metadata, schema, and canonical rules enforced",
     ],
   },
@@ -109,7 +109,7 @@ export function IntegrationsPage() {
               variants={fadeInUp}
               className="mt-6 text-lg leading-8 text-text-secondary"
             >
-              Autoblogwriter plugs into your existing workflow, whether you're orchestrating pipelines via the CLI,
+              AutoBlogWriter plugs into your existing workflow, whether you're orchestrating pipelines via the CLI,
               shipping through modern web apps, or publishing directly to CMS platforms like WordPress and Shopify.
             </motion.p>
             <motion.div variants={fadeInUp} className="mt-8 flex flex-wrap gap-3">
@@ -289,7 +289,7 @@ export function IntegrationsPage() {
                 </div>
               </div>
               <p className="mt-4 text-text-secondary">
-                Building outside a traditional CMS? Autoblogwriter works with API-first workflows
+                Building outside a traditional CMS? AutoBlogWriter works with API-first workflows
                 across modern frontend frameworks.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">

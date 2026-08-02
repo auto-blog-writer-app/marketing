@@ -43,9 +43,9 @@ const features = [
       "Generate titles, descriptions, canonicals, and JSON-LD alongside content to stay indexing-ready by default.",
   },
   {
-    name: "Internal linking",
+    name: "Related-post linking",
     description:
-      "Suggest and inject contextual internal links to core pages and related posts for stronger site structure.",
+      "Related posts are suggested automatically and applied before scheduled publish so every article links into your site structure.",
   },
   {
     name: "Publishing workflows",
@@ -77,7 +77,18 @@ export default function OverviewPage() {
                 All-in-one SEO platform
               </p>
               <p className="mt-6 text-base/7 text-gray-700">
-                AutoBlogWriter gives technical teams and autonomous agents a complete content operations layer, from strategy and generation to
+                AutoBlogWriter is an agentic SEO platform: an API, SDK, and CLI
+                that generates and publishes search-optimized blog content for
+                Next.js, React, Astro, Remix, WordPress, and Shopify sites. One
+                agentic run researches, writes, and publishes a full post with
+                an optional hero image, validated metadata, and BlogPosting
+                JSON-LD schema, then triggers revalidation hooks that keep your
+                sitemap and blog routes fresh. Plans start at $19/month with a
+                3-day free trial.
+              </p>
+              <p className="mt-4 text-base/7 text-gray-700">
+                It gives technical teams and autonomous agents a complete
+                content operations layer, from strategy and generation to
                 metadata, publishing, and indexability.
               </p>
               <p className="mt-4 text-base/7 text-gray-700">

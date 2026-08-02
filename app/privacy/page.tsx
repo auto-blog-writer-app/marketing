@@ -35,7 +35,7 @@ export default function PrivacyPage() {
                 1. Scope
               </h2>
               <p>
-                This Privacy Policy explains how Autoblogwriter (&ldquo;Autoblogwriter&rdquo;,
+                This Privacy Policy explains how AutoBlogWriter (&ldquo;AutoBlogWriter&rdquo;,
                 &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses, and shares information
                 when you visit our marketing site or use our product (the
                 &ldquo;Service&rdquo;), including our web app, SDK, and API endpoints.

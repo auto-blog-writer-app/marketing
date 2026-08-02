@@ -136,31 +136,33 @@ export async function POST(request: Request) {
 }`
   },
   {
-    id: "indexed",
-    title: "Instant Indexing",
-    description: "Notify Google Search Console API immediately upon publish.",
+    id: "seo-score",
+    title: "SEO Score & Fix",
+    description: "Every draft is scored against a 10-check SEO rubric, with one-click AI fixes.",
     icon: CheckCircle2,
     color: "text-primary",
     bg: "bg-primary/10",
     border: "border-primary/50",
-    code: `import { google } from 'googleapis'
-
-const jwtClient = new google.auth.JWT(
-  client_email,
-  null,
-  private_key,
-  ['https://www.googleapis.com/auth/indexing'],
-  null
-)
-
-// Ping Google API
-const res = await google.indexing('v3').urlNotifications.publish({
-  auth: jwtClient,
-  requestBody: {
-    url: 'https://acme.com/blog/lean-tools',
-    type: 'URL_UPDATED'
-  }
-})`
+    code: `// POST /workspaces/:ws/posts/:id/seo-fix
+{
+  "score": 92,
+  "checks": {
+    "title_length": "pass",
+    "meta_description": "pass",
+    "heading_structure": "pass",
+    "keyword_placement": "pass",
+    "readability": "pass",
+    "internal_links": "warn",
+    "image_alt_text": "pass",
+    "canonical_url": "pass",
+    "schema_valid": "pass",
+    "content_depth": "pass"
+  },
+  "applied_fixes": [
+    "Shortened meta description to 155 chars",
+    "Added target keyword to H2"
+  ]
+}`
   }
 ];
 
@@ -212,7 +214,7 @@ export function HowItWorks() {
           </motion.h2>
 
           <motion.p variants={fadeInUp} className="mt-6 text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Content creation is only half the battle. Autoblogwriter handles the entire lifecycle—from structured generation to schema validation and indexation pings.
+            Content creation is only half the battle. AutoBlogWriter handles the entire lifecycle—from structured generation to schema validation and indexation pings.
           </motion.p>
         </motion.div>
 

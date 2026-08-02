@@ -34,7 +34,7 @@ export default function AboutPage() {
           <p className="text-text-secondary text-lg mb-12 leading-relaxed">
             Engineering teams know content compounds. The problem is execution.
             Topic research, drafting, SEO metadata, scheduling, and publishing get
-            pushed behind product work. Autoblogwriter exists to make content a
+            pushed behind product work. AutoBlogWriter exists to make content a
             reliable system instead of a side project.
           </p>
 
@@ -53,15 +53,15 @@ export default function AboutPage() {
 
             <section>
               <h2 className="font-display text-xl font-bold text-foreground mb-3">
-                How Autoblogwriter works
+                How AutoBlogWriter works
               </h2>
               <p className="mb-4">
-                Autoblogwriter handles topic ideation, draft generation, metadata,
+                AutoBlogWriter handles topic ideation, draft generation, metadata,
                 and publish scheduling in a managed content layer. Your app keeps
                 control of presentation through React components and SDK helpers.
               </p>
               <p>
-                The result is a headless blog workflow where Autoblogwriter is the
+                The result is a headless blog workflow where AutoBlogWriter is the
                 CMS layer, without maintaining a separate custom backend stack.
               </p>
             </section>

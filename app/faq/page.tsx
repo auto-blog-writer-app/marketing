@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { buildPageMetadata } from "@/lib/seo-metadata";
+import { faqs } from "@/lib/faq-data";
 
 const title = "FAQ | AutoBlogWriter";
 const description =
@@ -14,63 +15,6 @@ export const metadata = buildPageMetadata({
   path: "/faq",
   type: "article",
 });
-
-const faqs = [
-  {
-    id: 1,
-    question: "Is there a free trial?",
-    answer:
-      "Yes. Every paid plan includes a 3-day free trial with no credit card required. You can explore the full workflow before committing.",
-  },
-  {
-    id: 2,
-    question: "How do paid plans work?",
-    answer:
-      "Start a free trial on any plan and upgrade or downgrade at any time. Higher tiers unlock more AI throughput, analytics, research automation, and additional workspace capacity.",
-  },
-  {
-    id: 3,
-    question: "Is this just an AI blog writer?",
-    answer:
-      "No. The goal is not just content generation. Autoblogwriter enforces metadata, schema, publishing cadence, and workflow reliability so SEO execution stays consistent over time.",
-  },
-  {
-    id: 4,
-    question: "Do I need to build a blog backend?",
-    answer:
-      "No. Autoblogwriter acts as the managed content layer for drafts, metadata, schema, and scheduling. Your application renders the UI, without maintaining a separate CMS.",
-  },
-  {
-    id: 5,
-    question: "Can I control the final content?",
-    answer:
-      "Yes. Every post is fully editable before publishing. You can update copy, metadata, and scheduling settings at any time.",
-  },
-  {
-    id: 6,
-    question: "How does SEO metadata and schema work?",
-    answer:
-      "Metadata fields and structured data are generated and validated automatically so titles, descriptions, canonicals, and schema stay consistent and indexing-ready.",
-  },
-  {
-    id: 7,
-    question: "What platforms does this support?",
-    answer:
-      "Autoblogwriter works with modern app stacks and supports structured publishing workflows. Integrations expand over time while maintaining consistent SEO enforcement.",
-  },
-  {
-    id: 8,
-    question: "Can I manage multiple products or clients?",
-    answer:
-      "Yes. Multi-workspace support lets you run independent content pipelines with separate positioning, context, and publishing schedules.",
-  },
-  {
-    id: 9,
-    question: "What happens if I cancel?",
-    answer:
-      "Your paid access remains active through the current billing period. After that, your account is suspended and you lose access to paid features, but your existing drafts are preserved.",
-  },
-];
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -108,7 +52,7 @@ export default function FAQPage() {
           <div className="mt-20">
             <dl className="space-y-16 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-16 sm:space-y-0 lg:grid-cols-3 lg:gap-x-10">
               {faqs.map((faq) => (
-                <div key={faq.id}>
+                <div key={faq.question}>
                   <dt className="text-base/7 font-semibold text-gray-900">{faq.question}</dt>
                   <dd className="mt-2 text-base/7 text-gray-600">{faq.answer}</dd>
                 </div>

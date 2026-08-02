@@ -35,7 +35,7 @@ export default function TermsPage() {
                 1. Acceptance of Terms
               </h2>
               <p>
-                By accessing or using Autoblogwriter (&ldquo;the Service&rdquo;),
+                By accessing or using AutoBlogWriter (&ldquo;the Service&rdquo;),
                 you agree to be bound by these Terms of Service. If you do not
                 agree to these terms, do not use the Service.
               </p>
@@ -46,7 +46,7 @@ export default function TermsPage() {
                 2. Description of Service
               </h2>
               <p>
-                Autoblogwriter provides AI-powered blog content generation,
+                AutoBlogWriter provides AI-powered blog content generation,
                 scheduling, and publishing tools delivered through a web dashboard,
                 API, and React SDK. The Service is provided on a subscription
                 basis.
@@ -70,7 +70,7 @@ export default function TermsPage() {
               </h2>
               <p>
                 You retain ownership of all content generated through the Service.
-                Autoblogwriter does not claim any intellectual property rights over
+                AutoBlogWriter does not claim any intellectual property rights over
                 content created by or for you.
               </p>
             </section>
@@ -159,7 +159,7 @@ export default function TermsPage() {
                 10. Limitation of Liability
               </h2>
               <p>
-                To the fullest extent permitted by law, Autoblogwriter will not be
+                To the fullest extent permitted by law, AutoBlogWriter will not be
                 liable for any indirect, incidental, special, consequential, or
                 punitive damages, or any loss of profits, revenues, data, or
                 goodwill, arising from or related to your use of the Service.

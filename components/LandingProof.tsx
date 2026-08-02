@@ -12,7 +12,8 @@ export function LandingProof() {
 
     return (
         <motion.div
-            className="bg-background py-24 sm:py-32"
+            id="features"
+            className="bg-background py-24 sm:py-32 scroll-mt-16"
             viewport={viewportConfig}
             onViewportEnter={() => {
                 if (didTrackSection.current) return;
@@ -83,7 +84,7 @@ export function LandingProof() {
                                 </h3>
                                 <p className="mt-2 text-xl font-semibold tracking-tight text-foreground">Production-Ready Articles</p>
                                 <p className="mt-3 text-sm/6 text-text-secondary leading-relaxed">
-                                    Autoblogwriter generates authoritative, deeply researched content styled to look native to your site. It includes perfect formatting, internal linking, and compelling hooks out of the box.
+                                    AutoBlogWriter generates authoritative, deeply researched content styled to look native to your site. It includes clean formatting, validated metadata, and compelling hooks out of the box.
                                 </p>
                             </div>
                         </div>
@@ -112,7 +113,7 @@ export function LandingProof() {
                                             <span className="text-emerald-400 font-bold shrink-0">❯</span>
                                             <div className="text-gray-300 break-words w-full">
                                                 <span className="text-blue-400">/skill</span>{' '}
-                                                {"generate a post about agentic SEO, include an image and social copy"
+                                                {"generate a post about agentic SEO, include a hero image and schema"
                                                     .split("")
                                                     .map((char, i) => (
                                                         <motion.span
@@ -152,7 +153,7 @@ export function LandingProof() {
                                             {[
                                                 { label: "blog_post.md", color: "text-emerald-300", bg: "bg-emerald-500/10", border: "border-emerald-500/20", delay: 1.8 },
                                                 { label: "hero_img.png", color: "text-blue-300", bg: "bg-blue-500/10", border: "border-blue-500/20", delay: 2.0 },
-                                                { label: "social_x.txt", color: "text-violet-300", bg: "bg-violet-500/10", border: "border-violet-500/20", delay: 2.2 },
+                                                { label: "schema.jsonld", color: "text-violet-300", bg: "bg-violet-500/10", border: "border-violet-500/20", delay: 2.2 },
                                                 { label: "metadata.json", color: "text-amber-300", bg: "bg-amber-500/10", border: "border-amber-500/20", delay: 2.4 },
                                             ].map((asset, i) => (
                                                 <motion.div
@@ -179,7 +180,7 @@ export function LandingProof() {
                                 </h3>
                                 <p className="mt-2 text-lg font-semibold tracking-tight text-foreground">Prompt In, Assets Out</p>
                                 <p className="mt-2 text-sm/6 text-text-secondary">
-                                    One request can generate the blog, image, social copy, and return image/blog links from your workspace.
+                                    One request can generate the blog post, hero image, and validated metadata, and return the asset links from your workspace.
                                 </p>
                             </div>
                         </div>

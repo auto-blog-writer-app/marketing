@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 import {
@@ -10,56 +11,11 @@ import {
 } from "@/components/ui/accordion";
 import { fadeInUp, staggerContainer, viewportConfig } from "@/lib/animations";
 import { trackMarketingEvent } from "@/lib/marketingAnalytics";
+import { faqs as allFaqs, type FaqItem } from "@/lib/faq-data";
 
-const faqs = [
-  {
-    question: "Is there a free trial?",
-    answer:
-      "Yes. Every paid plan includes a 3-day free trial with no credit card required. You can explore the full workflow before committing.",
-  },
-  {
-    question: "How do paid plans work?",
-    answer:
-      "Start a free trial on any plan and upgrade or downgrade at any time. Higher tiers unlock more AI throughput, analytics, research automation, and additional workspace capacity.",
-  },
-  {
-    question: "Is this just an AI blog writer?",
-    answer:
-      "No. The goal is not just content generation. Autoblogwriter enforces metadata, schema, publishing cadence, and workflow reliability so SEO execution stays consistent over time.",
-  },
-  {
-    question: "Do I need to build a blog backend?",
-    answer:
-      "No. Autoblogwriter acts as the managed content layer for drafts, metadata, schema, and scheduling. Your application renders the UI, without maintaining a separate CMS.",
-  },
-  {
-    question: "Can I control the final content?",
-    answer:
-      "Yes. Every post is fully editable before publishing. You can update copy, metadata, and scheduling settings at any time.",
-  },
-  {
-    question: "How does SEO metadata and schema work?",
-    answer:
-      "Metadata fields and structured data are generated and validated automatically so titles, descriptions, canonicals, and schema stay consistent and indexing-ready.",
-  },
-  {
-    question: "What platforms does this support?",
-    answer:
-      "Autoblogwriter works with modern app stacks and supports structured publishing workflows. Integrations expand over time while maintaining consistent SEO enforcement.",
-  },
-  {
-    question: "Can I manage multiple products or clients?",
-    answer:
-      "Yes. Multi-workspace support lets you run independent content pipelines with separate positioning, context, and publishing schedules.",
-  },
-  {
-    question: "What happens if I cancel?",
-    answer:
-      "Your paid access remains active through the current billing period. After that, your account is suspended and you lose access to paid features, but your existing drafts are preserved.",
-  },
-];
+export function FAQ({ items }: { items?: FaqItem[] }) {
+  const faqs = items ?? allFaqs;
 
-export function FAQ() {
   return (
     <section id="faq" className="relative py-24 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
@@ -115,6 +71,22 @@ export function FAQ() {
               </motion.div>
             ))}
           </Accordion>
+          {items && (
+            <motion.p variants={fadeInUp} className="mt-8 text-center text-sm text-text-secondary">
+              <Link
+                href="/faq"
+                className="font-semibold text-primary hover:text-(--accent-hover) transition-colors"
+                onClick={() =>
+                  trackMarketingEvent("marketing_nav_clicked", {
+                    section: "faq",
+                    position: "faq_see_all",
+                  })
+                }
+              >
+                See all questions →
+              </Link>
+            </motion.p>
+          )}
         </motion.div>
       </div>
     </section>

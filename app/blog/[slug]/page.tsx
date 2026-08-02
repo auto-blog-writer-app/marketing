@@ -4,9 +4,10 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
-import { fetchBlogPost, generatePostMetadata } from "@autoblogwriter/sdk/next"
+import { buildJsonLdScript, fetchBlogPost, generatePostMetadata } from "@autoblogwriter/sdk/next"
 import { BlogPost } from "@autoblogwriter/sdk/react"
 import { normalizeGeneratedMetadata } from "@/lib/seo-metadata"
+import { buildBreadcrumbSchema } from "@/lib/structured-data"
 
 export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params;
@@ -20,8 +21,26 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         notFound();
     });
 
+    const postJsonLd = buildJsonLdScript(post);
+    const breadcrumbSchema = buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: post.title },
+    ]);
+
     return (
         <div className="min-h-screen bg-background">
+            {postJsonLd && (
+                <script
+                    type={postJsonLd.type}
+                    id={postJsonLd.id}
+                    dangerouslySetInnerHTML={postJsonLd.dangerouslySetInnerHTML}
+                />
+            )}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+            />
             <Navbar />
             <main className="pt-24 pb-16">
                 {/* Header */}

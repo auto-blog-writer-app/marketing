@@ -47,7 +47,7 @@ export function Footer() {
                 </div>
 
                 <div className="mt-16 pt-8 border-t border-border text-sm text-text-tertiary">
-                    <p>&copy; {new Date().getFullYear()} Autoblogwriter. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} AutoBlogWriter. All rights reserved.</p>
                 </div>
             </div>
         </footer>

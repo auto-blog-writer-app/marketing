@@ -68,12 +68,12 @@ export function PricingTeaser() {
                                 trackMarketingEvent("marketing_cta_clicked", {
                                     section: "pricing_teaser",
                                     position: "pricing_teaser_cta",
-                                    cta_label: "Get started for free",
+                                    cta_label: "Start free trial",
                                     cta_destination: getSignupUrl(),
                                 });
                             }}
                         >
-                            Get started for free
+                            Start free trial
                             <ArrowRight className="size-4" />
                         </Link>
                     </motion.div>
@@ -94,7 +94,7 @@ export function PricingTeaser() {
                         </div>
                         <div className="flex items-center gap-2">
                             <CheckCircle2 className="size-4 text-primary" />
-                            <span>14-day refund policy</span>
+                            <span>3-day free trial, no credit card</span>
                         </div>
                     </motion.div>
                 </div>

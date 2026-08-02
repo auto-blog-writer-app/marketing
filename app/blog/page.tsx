@@ -29,7 +29,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                             Latest from the blog
                         </h1>
                         <p className="max-w-[700px] text-text-secondary md:text-xl">
-                            Insights, strategies, and updates from the Autoblogwriter team.
+                            Insights, strategies, and updates from the AutoBlogWriter team.
                         </p>
                     </div>
                     <BlogPostList posts={posts} linkComponent={Link} layout="card" postsPerPage={6} page={pageNumber} paginationHref={(nextPage) => `/blog?page=${nextPage}`} 

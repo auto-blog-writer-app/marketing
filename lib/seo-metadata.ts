@@ -30,7 +30,12 @@ export function buildPageMetadata({
 }: BuildPageMetadataOptions): Metadata {
   const normalizedTitle = normalizeBrandCasing(title);
   const normalizedDescription = normalizeBrandCasing(description);
-  const normalizedImages = images.map((image) => ({ url: image }));
+  const normalizedImages = images.map((image) => ({
+    url: image,
+    width: 1200,
+    height: 630,
+    alt: `${normalizedTitle} — ${BRAND_NAME}`,
+  }));
 
   return {
     title: normalizedTitle,
