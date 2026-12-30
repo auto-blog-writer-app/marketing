@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
+import { shareImageAlt } from "./copy";
+
 const BRAND_NAME = "AutoBlogWriter";
-const DEFAULT_IMAGE = "/og-image.png";
+const SHARE_IMAGE = "/share";
 
 type MetadataOpenGraph = NonNullable<Metadata["openGraph"]>;
 type PageType = Extract<
@@ -12,9 +14,9 @@ type PageType = Extract<
 type BuildPageMetadataOptions = {
   title: string;
   description: string;
-  path: string;
+  /** Omit for fallbacks and error pages, which must not claim a canonical address. */
+  path?: string;
   type?: PageType;
-  images?: string[];
 };
 
 function normalizeBrandCasing(value: string): string {
@@ -26,36 +28,26 @@ export function buildPageMetadata({
   description,
   path,
   type = "website",
-  images = [DEFAULT_IMAGE],
 }: BuildPageMetadataOptions): Metadata {
   const normalizedTitle = normalizeBrandCasing(title);
   const normalizedDescription = normalizeBrandCasing(description);
-  const normalizedImages = images.map((image) => ({
-    url: image,
-    width: 1200,
-    height: 630,
-    alt: `${normalizedTitle} — ${BRAND_NAME}`,
-  }));
-
   return {
     title: normalizedTitle,
     description: normalizedDescription,
-    alternates: {
-      canonical: path,
-    },
+    ...(path ? { alternates: { canonical: path } } : {}),
     openGraph: {
       title: normalizedTitle,
       description: normalizedDescription,
-      url: path,
+      ...(path ? { url: path } : {}),
       siteName: BRAND_NAME,
       type,
-      images: normalizedImages,
+      images: [{ url: SHARE_IMAGE, width: 1200, height: 630, alt: shareImageAlt() }],
     },
     twitter: {
       card: "summary_large_image",
       title: normalizedTitle,
       description: normalizedDescription,
-      images,
+      images: [SHARE_IMAGE],
     },
   };
 }

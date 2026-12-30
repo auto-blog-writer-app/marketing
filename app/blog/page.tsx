@@ -1,42 +1,49 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { Navbar } from "@/components/Navbar"
-import { Footer } from "@/components/Footer"
 import { fetchBlogPosts } from "@autoblogwriter/sdk/next"
 import { BlogPostList } from "@autoblogwriter/sdk/react"
+
+import { PageShell } from "@/components/PageShell"
+import { Section } from "@/components/Section"
+import { blogPagePath, parsePageNumber, POSTS_PER_PAGE } from "@/lib/blog-pagination"
+import { copy } from "@/lib/copy"
 import { buildPageMetadata } from "@/lib/seo-metadata"
 
-export const metadata = buildPageMetadata({
-    title: "Blog | AutoBlogWriter",
-    description:
-        "Insights on developer-led content infrastructure, API publishing, and practical SEO automation from the AutoBlogWriter team.",
-    path: "/blog",
-})
+type BlogPageProps = { searchParams: Promise<{ page?: string | string[] }> }
 
-export default async function BlogPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
-    const { page } = await searchParams;
-    const { posts } = await fetchBlogPosts();
-    const pageNumber = Math.max(1, Number(page ?? "1"));
+export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
+    const { page } = await searchParams
+    const { posts } = await fetchBlogPosts()
+
+    return buildPageMetadata({
+        title: "Blog | AutoBlogWriter",
+        description: copy("meta.routes.blogDescription"),
+        path: blogPagePath(parsePageNumber(page), posts.length),
+    })
+}
+
+export default async function BlogPage({ searchParams }: BlogPageProps) {
+    const { page } = await searchParams
+    const { posts } = await fetchBlogPosts()
 
     return (
-        <div className="min-h-screen bg-background">
-            <Navbar />
-            <main className="pt-24 pb-16">
-                <div className="container mx-auto px-4 md:px-6">
-                    <div className="flex flex-col items-center text-center space-y-4 mb-16">
-                        <p className="text-sm font-medium text-primary tracking-wide uppercase">Blog</p>
-                        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-                            Latest from the blog
-                        </h1>
-                        <p className="max-w-[700px] text-text-secondary md:text-xl">
-                            Insights, strategies, and updates from the AutoBlogWriter team.
-                        </p>
-                    </div>
-                    <BlogPostList posts={posts} linkComponent={Link} layout="card" postsPerPage={6} page={pageNumber} paginationHref={(nextPage) => `/blog?page=${nextPage}`} 
-                        imageComponent={Image} imageProps={{ width: 1000, height: 1000 }}/>
-                </div>
-            </main>
-            <Footer />
-        </div>
+        <PageShell>
+            <Section className="blog-index">
+                <p className="type-body prose-cap mb-5 text-text-secondary">{copy("blog.index.description")}</p>
+                {/* The SDK renders the only H1 on this page from its title. */}
+                <BlogPostList
+                    title={copy("blog.index.h1")}
+                    posts={posts}
+                    linkComponent={Link}
+                    layout="card"
+                    postsPerPage={POSTS_PER_PAGE}
+                    page={parsePageNumber(page)}
+                    paginationHref={(nextPage) => `/blog?page=${nextPage}`}
+                    imageComponent={Image}
+                    imageProps={{ width: 1000, height: 1000 }}
+                />
+            </Section>
+        </PageShell>
     )
 }

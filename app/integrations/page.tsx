@@ -1,21 +1,18 @@
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { IntegrationsPage } from "@/components/IntegrationsPage";
+import { PageShell } from "@/components/PageShell";
+import { copy } from "@/lib/copy";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Integrations | AutoBlogWriter",
-  description:
-    "Connect AutoBlogWriter to CMS platforms and modern app stacks with API-first publishing integrations.",
+  title: copy("meta.routes.sitesTitle"),
+  description: copy("meta.routes.sitesDescription"),
   path: "/integrations",
 });
 
 export default function IntegrationsPageRoute() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <PageShell>
       <IntegrationsPage />
-      <Footer />
-    </div>
+    </PageShell>
   );
 }

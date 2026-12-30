@@ -1,67 +1,70 @@
-import Link from "next/link";
-
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { CloseBand } from "@/components/CTA";
+import { FAQ } from "@/components/FAQ";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { PageShell } from "@/components/PageShell";
+import { Heading, Section } from "@/components/Section";
+import { TrackedLink } from "@/components/TrackedLink";
+import { copy } from "@/lib/copy";
+import { faqGroups } from "@/lib/faq-data";
 import { buildPageMetadata } from "@/lib/seo-metadata";
-import { faqs } from "@/lib/faq-data";
-
-const title = "FAQ | AutoBlogWriter";
-const description =
-  "Answers to common questions about AutoBlogWriter APIs, SDK workflows, pricing, integrations, and developer-led SEO automation.";
+import { faqSchema } from "@/lib/structured-data";
 
 export const metadata = buildPageMetadata({
-  title,
-  description,
+  title: copy("meta.routes.faqTitle"),
+  description: copy("meta.routes.faqDescription"),
   path: "/faq",
-  type: "article",
 });
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
+const closeLinks = [
+  { href: "/contact", label: copy("footer.links.contact") },
+  { href: "/pricing", label: copy("nav.bar.pricing") },
+  { href: "/terms", label: copy("footer.links.terms") },
+];
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <Navbar />
-      <main className="bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8">
-          <h1 className="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-            Frequently asked questions
-          </h1>
-          <p className="mt-6 max-w-2xl text-base/7 text-gray-600">
-            Have a different question and can&apos;t find the answer you&apos;re looking for? Reach out to our support team by{" "}
-            <Link href="/contact" className="font-semibold text-indigo-600 hover:text-indigo-500">
-              sending us an email
-            </Link>{" "}
-            and we&apos;ll get back to you as soon as we can.
-          </p>
-          <div className="mt-20">
-            <dl className="space-y-16 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-16 sm:space-y-0 lg:grid-cols-3 lg:gap-x-10">
-              {faqs.map((faq) => (
-                <div key={faq.question}>
-                  <dt className="text-base/7 font-semibold text-gray-900">{faq.question}</dt>
-                  <dd className="mt-2 text-base/7 text-gray-600">{faq.answer}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+    <PageShell>
+      <JsonLd data={faqSchema} />
+      <PageHero
+        title={copy("faq.intro.h1")}
+      >
+        <nav aria-label={copy("faq.intro.jump")} className="mt-8">
+          <ul className="flex flex-wrap gap-3">
+            {faqGroups.map((group) => (
+              <li key={group.id}>
+                <a href={`#${group.id}`} className="btn-outline">
+                  {group.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
+
+      {faqGroups.map((group, index) => (
+        <Section
+          key={group.id}
+          id={group.id}
+          className={index ? undefined : "lg:pt-24"}
+          wrapClassName="grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16"
+        >
+          <Heading level={2} className="lg:sticky lg:top-28 lg:self-start lg:text-[2.5rem]">
+            {group.title}
+          </Heading>
+          <FAQ items={group.items} section={`faq_${group.id}`} />
+        </Section>
+      ))}
+
+      <CloseBand title={copy("faq.close.h2")}>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {closeLinks.map((link) => (
+            <TrackedLink key={link.href} href={link.href} section="faq_close" className="btn-outline">
+              {link.label}
+            </TrackedLink>
+          ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </CloseBand>
+    </PageShell>
   );
 }

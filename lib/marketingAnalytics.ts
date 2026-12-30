@@ -1,6 +1,7 @@
 "use client";
 
-import { initPostHog, posthog } from "@/lib/posthog";
+import { hasTrackingConsent } from "@/lib/consent";
+import { getPostHog } from "@/lib/posthog";
 
 export type MarketingEventName =
   | "marketing_page_viewed"
@@ -88,17 +89,30 @@ function sanitizeProperties(
   return Object.fromEntries(entries) as Record<string, string | number | boolean | null>;
 }
 
+async function send(
+  event: string,
+  properties: Record<string, string | number | boolean | null>,
+): Promise<void> {
+  const posthog = await getPostHog();
+  posthog?.capture(event, properties);
+}
+
+/** Does nothing, and remembers nothing, unless optional tracking was accepted. */
 export function trackMarketingEvent(
   event: MarketingEventName,
   properties: MarketingEventProperties = {},
 ): void {
-  initPostHog();
-  const context = getUrlContext();
-  const payload = sanitizeProperties({ ...context, ...properties });
-
-  if (!posthog.__loaded) {
+  if (!hasTrackingConsent()) {
     return;
   }
+  void send(event, sanitizeProperties({ ...getUrlContext(), ...properties }));
+}
 
-  posthog.capture(event, payload);
+export function trackPageView(pagePath: string): void {
+  if (!hasTrackingConsent()) {
+    return;
+  }
+  const pageUrl = `${window.location.origin}${pagePath}`;
+  void send("$pageview", { $current_url: pageUrl });
+  trackMarketingEvent("marketing_page_viewed", { page_path: pagePath, page_url: pageUrl });
 }

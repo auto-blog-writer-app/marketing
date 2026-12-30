@@ -1,4 +1,8 @@
 const DEFAULT_APP_URL = "https://app.autoblogwriter.app";
+export const DOCS_URL = "https://docs.autoblogwriter.app/";
+export const SUPPORT_EMAIL = "support@autoblogwriter.app";
+export const OPERATOR_URL = "https://baylinedigital.com/";
+
 const ATTRIBUTION_PARAMS = [
   "gclid",
   "gbraid",
@@ -40,12 +44,22 @@ function applyAttributionParams(target: URL): URL {
   return target;
 }
 
-export function getSignupUrl(plan?: string): string {
+export type SignupPlan = "starter" | "growth" | "scale";
+
+type SignupUrlOptions = {
+  /** Copy campaign parameters across. Pass true only after consent. */
+  attribution?: boolean;
+};
+
+export function getSignupUrl(
+  plan?: SignupPlan,
+  { attribution = false }: SignupUrlOptions = {},
+): string {
   const signupUrl = new URL("/signup", `${getAppBaseUrl()}/`);
   if (plan) {
     signupUrl.searchParams.set("plan", plan);
   }
-  return applyAttributionParams(signupUrl).toString();
+  return (attribution ? applyAttributionParams(signupUrl) : signupUrl).toString();
 }
 
 export function getLoginUrl(): string {

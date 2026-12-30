@@ -1,123 +1,108 @@
-import Link from "next/link";
-import { CheckIcon } from "@heroicons/react/20/solid";
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
 
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { CloseBand } from "@/components/CTA";
+import { PageHero } from "@/components/PageHero";
+import { PageShell } from "@/components/PageShell";
+import { SDKShowcase } from "@/components/SDKShowcase";
+import { Heading, Section } from "@/components/Section";
+import { TrackedLink } from "@/components/TrackedLink";
+import { copy } from "@/lib/copy";
+import { DOCS_URL } from "@/lib/links";
+import { plans } from "@/lib/marketing-plans";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "Product Overview | AutoBlogWriter";
-const description =
-  "Explore the AutoBlogWriter platform for developer teams, from API-first drafting and metadata automation to publishing and indexing workflows.";
-
 export const metadata = buildPageMetadata({
-  title,
-  description,
+  title: copy("meta.routes.devTitle"),
+  description: copy("meta.routes.devDescription"),
   path: "/overview",
-  type: "article",
 });
 
-const features = [
+const routes = [
   {
-    name: "Agentic JSON Contracts",
-    description:
-      "The CLI returns deterministic JSON envelopes for every command, making it trivial for AI agents to orchestrate or parse content workflows natively.",
+    href: "/architecture",
+    label: copy("dev.routes.architecture"),
+    body: copy("dev.routes.archBody"),
   },
   {
-    name: "Context extraction",
-    description:
-      "Ingest docs, product pages, and existing content to build a normalized SEO context bundle before writing.",
+    href: "/agentic-workflows",
+    label: copy("dev.routes.workflow"),
+    body: copy("dev.routes.workflowBody"),
   },
   {
-    name: "Topic + keyword planning",
-    description:
-      "Generate prioritized opportunities from intent clusters and content gaps so every post has clear search value.",
+    href: "/tools/schema-validator",
+    label: copy("dev.routes.validator"),
+    body: copy("dev.routes.validatorBody"),
   },
-  {
-    name: "AI draft generation",
-    description:
-      "Create structured, long-form drafts tailored to your product positioning, audience, and technical depth.",
-  },
-  {
-    name: "Metadata and schema",
-    description:
-      "Generate titles, descriptions, canonicals, and JSON-LD alongside content to stay indexing-ready by default.",
-  },
-  {
-    name: "Related-post linking",
-    description:
-      "Related posts are suggested automatically and applied before scheduled publish so every article links into your site structure.",
-  },
-  {
-    name: "Publishing workflows",
-    description:
-      "Run draft, scheduled, or immediate publishing through API-first workflows that fit your engineering process.",
-  },
-  {
-    name: "Sitemap regeneration",
-    description:
-      "Update sitemap entries automatically after publish so crawlers discover and revisit new URLs faster.",
-  },
-  {
-    name: "Revalidation hooks",
-    description:
-      "Trigger framework revalidation hooks after publish to keep SSR and static routes in sync with fresh content.",
-  },
+  { href: DOCS_URL, label: copy("footer.links.docs"), body: copy("dev.routes.docsBody") },
+  { href: "/tools", label: copy("footer.links.tools"), body: copy("dev.routes.toolsBody") },
+  { href: "/changelog", label: copy("footer.links.changes"), body: copy("dev.routes.changesBody") },
 ];
 
-export default function OverviewPage() {
+export default function DevelopersPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main className="bg-white">
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
-          <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-5">
-            <div className="col-span-2">
-              <h1 className="text-base/7 font-semibold text-primary">Everything you need</h1>
-              <p className="mt-2 text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-                All-in-one SEO platform
-              </p>
-              <p className="mt-6 text-base/7 text-gray-700">
-                AutoBlogWriter is an agentic SEO platform: an API, SDK, and CLI
-                that generates and publishes search-optimized blog content for
-                Next.js, React, Astro, Remix, WordPress, and Shopify sites. One
-                agentic run researches, writes, and publishes a full post with
-                an optional hero image, validated metadata, and BlogPosting
-                JSON-LD schema, then triggers revalidation hooks that keep your
-                sitemap and blog routes fresh. Plans start at $19/month with a
-                3-day free trial.
-              </p>
-              <p className="mt-4 text-base/7 text-gray-700">
-                It gives technical teams and autonomous agents a complete
-                content operations layer, from strategy and generation to
-                metadata, publishing, and indexability.
-              </p>
-              <p className="mt-4 text-base/7 text-gray-700">
-                Need implementation details? Read the{" "}
-                <Link
-                  href="https://docs.autoblogwriter.app/"
-                  target="_blank"
-                  className="font-semibold text-primary hover:text-primary/80"
-                >
-                  docs
-                </Link>
-                .
-              </p>
-            </div>
-            <dl className="col-span-3 grid grid-cols-1 gap-x-8 gap-y-10 text-base/7 text-gray-600 sm:grid-cols-2 lg:gap-y-16">
-              {features.map((feature) => (
-                <div key={feature.name} className="relative pl-9">
-                  <dt className="font-semibold text-gray-900">
-                    <CheckIcon aria-hidden="true" className="absolute left-0 top-1 size-5 text-primary" />
-                    {feature.name}
-                  </dt>
-                  <dd className="mt-2">{feature.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+    <PageShell>
+      <PageHero
+        title={copy("dev.intro.h1")}
+        lead={copy("dev.intro.lead")}
+        visual={<SDKShowcase />}
+      >
+        <div className="mt-7 flex flex-wrap gap-3">
+          <TrackedLink
+            href={DOCS_URL}
+            section="for_developers"
+            event="marketing_docs_clicked"
+            className="btn-outline"
+          >
+            {copy("footer.links.docs")}
+          </TrackedLink>
+          <TrackedLink href="/integrations" section="for_developers" className="btn-outline">
+            {copy("nav.bar.sites")}
+          </TrackedLink>
         </div>
-      </main>
-      <Footer />
-    </div>
+      </PageHero>
+
+      <Section>
+        <Heading level={2}>
+          {copy("dev.routes.h2")}
+        </Heading>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+          {routes.map(({ href, label, body }, index) => (
+            <li key={href} data-reveal="" className="flex" style={{ "--i": index % 3 } as CSSProperties}>
+              <TrackedLink
+                href={href}
+                section="developer_routes"
+                eventProperties={{ cta_label: label }}
+                className="panel hover-line group flex w-full flex-col p-6 lg:min-h-48 lg:p-7"
+              >
+                <span className="type-h3 flex items-center justify-between gap-4">
+                  {label}
+                  <ArrowUpRight aria-hidden="true" strokeWidth={1.75} className="size-5 shrink-0 text-text-tertiary transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                </span>
+                <span className="type-body mt-3 block text-text-secondary">{body}</span>
+              </TrackedLink>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <CloseBand>
+        <p className="type-h2 text-[1.75rem] lg:text-[2.75rem]">
+          {copy("dev.close.keys", {
+            starterKeys: plans.starter.apiKeys,
+            growthKeys: plans.growth.apiKeys,
+            scaleKeys: plans.scale.apiKeys,
+          }).replace(/ (\d)/g, "\u00a0$1")}
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <TrackedLink href="/pricing" section="developer_close" className="btn-outline">
+            {copy("shared.action.compare")}
+          </TrackedLink>
+          <TrackedLink href="/contact" section="developer_close" className="btn-outline">
+            {copy("footer.links.contact")}
+          </TrackedLink>
+        </div>
+      </CloseBand>
+    </PageShell>
   );
 }

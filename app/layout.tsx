@@ -1,68 +1,49 @@
 import type { Metadata } from "next";
-import { Outfit, Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 
 import { createAutoBlogWriterFromEnv } from "@autoblogwriter/sdk";
 import "@autoblogwriter/sdk/styles.css";
 
+import { ConsentBanner } from "@/components/ConsentBanner";
+import { MotionRoot } from "@/components/MotionRoot";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { consentBootstrapScript } from "@/lib/consent-bootstrap";
+import { consentText } from "@/lib/consent-text";
+import { copy } from "@/lib/copy";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: "600",
 });
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
   weight: ["400", "500"],
+  preload: false,
 });
 
 const { siteUrl } = createAutoBlogWriterFromEnv();
 
-const siteTitle = "AutoBlogWriter | Agentic SEO Workflows for Developer Teams";
-
-const siteDescription =
-  "AutoBlogWriter gives engineering teams agentic SEO infrastructure: prompt-driven generation, metadata and schema enforcement, publishing workflows, and indexing-ready delivery.";
-
-const ga4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim();
-const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
-const googleTagLoaderId = googleAdsId || ga4Id;
-const linkedDomains = ["autoblogwriter.app", "app.autoblogwriter.app"];
-
+// No canonical here: a fallback must never point another page at the home page.
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: siteTitle,
-    description: siteDescription,
-    path: "/",
+    title: copy("meta.default.title"),
+    description: copy("meta.default.description"),
   }),
   metadataBase: new URL(siteUrl),
   applicationName: "AutoBlogWriter",
   authors: [{ name: "AutoBlogWriter Team" }],
   creator: "AutoBlogWriter",
   publisher: "AutoBlogWriter",
-  keywords: [
-    "developer content platform",
-    "agentic seo",
-    "agentic workflows",
-    "api first blog platform",
-    "react sdk publishing",
-    "content infrastructure",
-    "seo automation for developers",
-    "programmatic seo",
-    "blog api",
-    "automated blog publishing",
-    "metadata and schema automation",
-  ],
 };
 
 export default function RootLayout({
@@ -71,37 +52,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The inline script adds data-consent before hydration.
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {googleTagLoaderId ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${googleTagLoaderId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-tag-bootstrap" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = window.gtag || function(){dataLayer.push(arguments);};
-                gtag('js', new Date());
-                gtag('consent', 'default', {
-                  ad_storage: 'granted',
-                  ad_user_data: 'granted',
-                  ad_personalization: 'granted',
-                  analytics_storage: 'granted'
-                });
-                gtag('set', 'linker', { domains: ${JSON.stringify(linkedDomains)} });
-                ${ga4Id ? `gtag('config', '${ga4Id}', { linker: { domains: ${JSON.stringify(linkedDomains)} } });` : ""}
-                ${googleAdsId ? `gtag('config', '${googleAdsId}', { allow_enhanced_conversions: true, linker: { domains: ${JSON.stringify(linkedDomains)} } });` : ""}
-              `}
-            </Script>
-          </>
-        ) : null}
+        <script dangerouslySetInnerHTML={{ __html: consentBootstrapScript }} />
       </head>
       <body
-        className={`${outfit.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${interTight.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <a
+          href="#main-content"
+          className="type-small fixed top-2 left-2 z-50 -translate-y-24 rounded-lg border border-input bg-surface-2 px-4 py-3 font-medium focus:translate-y-0"
+        >
+          {copy("nav.bar.skip")}
+        </a>
+        <ConsentBanner text={consentText()} />
         <PostHogProvider>{children}</PostHogProvider>
+        <MotionRoot />
       </body>
     </html>
   );

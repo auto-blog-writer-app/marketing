@@ -1,69 +1,93 @@
+import "server-only";
+
+import { copy, releaseCopy } from "./copy";
+import { annualTotal, plans } from "./marketing-plans";
+
 export type FaqItem = {
+  id: string;
   question: string;
   answer: string;
 };
 
-export const faqs: FaqItem[] = [
-  {
-    question: "Is there a free trial?",
-    answer:
-      "Yes. Every paid plan includes a 3-day free trial with no credit card required. You can explore the full workflow before committing.",
-  },
-  {
-    question: "How do paid plans work?",
-    answer:
-      "Start a free trial on any plan and upgrade or downgrade at any time. Higher tiers unlock more AI throughput, analytics, research automation, and additional workspace capacity.",
-  },
-  {
-    question: "Will Google penalize AI-generated content?",
-    answer:
-      "Google's guidance is that it rewards helpful content regardless of how it is produced, and penalizes low-quality content made to manipulate rankings. AutoBlogWriter is built for the former: every post is researched, structured for search intent, styled to match your site, and shipped with validated metadata and schema — and you can edit anything before it publishes.",
-  },
-  {
-    question: "Is this just an AI blog writer?",
-    answer:
-      "No. The goal is not just content generation. AutoBlogWriter enforces metadata, schema, publishing cadence, and workflow reliability so SEO execution stays consistent over time.",
-  },
-  {
-    question: "Do I need to build a blog backend?",
-    answer:
-      "No. AutoBlogWriter acts as the managed content layer for drafts, metadata, schema, and scheduling. Your application renders the UI, without maintaining a separate CMS.",
-  },
-  {
-    question: "Can I control the final content?",
-    answer:
-      "Yes. Every post is fully editable before publishing. You can update copy, metadata, and scheduling settings at any time.",
-  },
-  {
-    question: "How does SEO metadata and schema work?",
-    answer:
-      "Metadata fields and structured data are generated and validated automatically so titles, descriptions, canonicals, and schema stay consistent and indexing-ready.",
-  },
-  {
-    question: "What platforms does this support?",
-    answer:
-      "First-class Next.js support with drop-in React components, framework-agnostic helpers for Remix, Astro, and Express, a WordPress plugin, a Shopify integration, and a REST API plus CLI for everything else. Integrations expand over time while maintaining consistent SEO enforcement.",
-  },
-  {
-    question: "Can I manage multiple products or clients?",
-    answer:
-      "Yes. Multi-workspace support lets you run independent content pipelines with separate positioning, context, and publishing schedules.",
-  },
-  {
-    question: "What happens if I cancel?",
-    answer:
-      "Your paid access remains active through the current billing period. After that, your account is suspended and you lose access to paid features, but your existing drafts are preserved.",
-  },
-];
+type FaqGroup = {
+  id: string;
+  title: string;
+  items: FaqItem[];
+};
 
-const HOMEPAGE_QUESTIONS = [
-  "Will Google penalize AI-generated content?",
-  "Is this just an AI blog writer?",
-  "Is there a free trial?",
-  "How do paid plans work?",
-  "What platforms does this support?",
-];
+const faqs = {
+  "setup.sites": { question: copy("faq.setup.sitesQ"), answer: copy("faq.setup.sitesA") },
+  "setup.start": { question: copy("faq.setup.startQ"), answer: copy("faq.setup.startA") },
+  "setup.details": { question: copy("faq.setup.detailsQ"), answer: copy("faq.setup.detailsA") },
+  "writing.ai": { question: copy("faq.writing.aiQ"), answer: copy("faq.writing.aiA") },
+  "writing.review": { question: copy("faq.writing.reviewQ"), answer: copy("faq.writing.reviewA") },
+  "writing.score": { question: copy("faq.writing.scoreQ"), answer: copy("faq.writing.scoreA") },
+  "writing.errors": { question: copy("faq.writing.errorsQ"), answer: copy("faq.writing.errorsA") },
+  "writing.visibility": {
+    question: copy("faq.writing.visibilityQ"),
+    answer: copy("faq.writing.visibilityA"),
+  },
+  "billing.trial": { question: copy("faq.billing.trialQ"), answer: copy("faq.billing.trialA") },
+  "billing.count": { question: copy("faq.billing.countQ"), answer: copy("faq.billing.countA") },
+  "billing.upgrade": {
+    question: copy("faq.billing.upgradeQ"),
+    answer: copy("faq.billing.upgradeA"),
+  },
+  "billing.annual": {
+    question: copy("faq.billing.annualQ"),
+    answer: copy("faq.billing.annualA", {
+      starterAnnual: annualTotal(plans.starter),
+      growthAnnual: annualTotal(plans.growth),
+      scaleAnnual: annualTotal(plans.scale),
+    }),
+  },
+  "billing.cancel": { question: copy("faq.billing.cancelQ"), answer: copy("faq.billing.cancelA") },
+};
 
-export const homepageFaqs: FaqItem[] = HOMEPAGE_QUESTIONS.map(
-  (question) => faqs.find((faq) => faq.question === question),
-).filter((faq): faq is FaqItem => Boolean(faq));
+export type FaqId = keyof typeof faqs;
+
+export function getFaqs(ids: FaqId[]): FaqItem[] {
+  return ids.map((id) => ({ id, ...faqs[id] }));
+}
+
+export const homeFaqs = getFaqs([
+  "setup.sites",
+  "writing.review",
+  "writing.score",
+  "billing.trial",
+]);
+
+export const billingFaqs = getFaqs([
+  "billing.trial",
+  "billing.count",
+  "billing.upgrade",
+  "billing.annual",
+  "billing.cancel",
+]);
+
+/** Exists only once the release that supports it is on. */
+function noWebsiteFaq(): FaqItem[] {
+  const question = releaseCopy("next.self.noneQ");
+  const answer = releaseCopy("next.self.noneA");
+  return question && answer ? [{ id: "setup.none", question, answer }] : [];
+}
+
+export const faqGroups: FaqGroup[] = [
+  {
+    id: "setup",
+    title: copy("faq.setup.h2"),
+    items: [...getFaqs(["setup.sites", "setup.start", "setup.details"]), ...noWebsiteFaq()],
+  },
+  {
+    id: "writing",
+    title: copy("faq.writing.h2"),
+    items: getFaqs([
+      "writing.ai",
+      "writing.review",
+      "writing.score",
+      "writing.errors",
+      "writing.visibility",
+    ]),
+  },
+  { id: "billing", title: copy("faq.billing.h2"), items: billingFaqs },
+];
