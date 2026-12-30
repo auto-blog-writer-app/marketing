@@ -1,16 +1,10 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import Link from "next/link";
-import {
-  CheckCircleIcon,
-  XCircleIcon,
-  ExclamationTriangleIcon,
-  ClipboardDocumentIcon,
-  ArrowPathIcon,
-} from "@heroicons/react/20/solid";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CircleCheck, CircleX, Copy, Eraser, TriangleAlert, type LucideIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -188,8 +182,10 @@ function validateSchema(input: string): SchemaValidation {
 
 // ─── Examples ─────────────────────────────────────────────────────────────────
 
-const EXAMPLES: Record<string, string> = {
-  BlogPosting: JSON.stringify({
+type FaqSample = { question: string; answer: string };
+
+const EXAMPLES: Record<string, (faq: FaqSample) => string> = {
+  BlogPosting: () => JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: "How to Automate Blog Publishing in Next.js",
@@ -200,7 +196,7 @@ const EXAMPLES: Record<string, string> = {
     mainEntityOfPage: { "@type": "WebPage", "@id": "https://autoblogwriter.app/blog/example" },
     image: ["https://autoblogwriter.app/og-image.png"],
   }, null, 2),
-  SoftwareApplication: JSON.stringify({
+  SoftwareApplication: () => JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "AutoBlogWriter",
@@ -210,249 +206,186 @@ const EXAMPLES: Record<string, string> = {
     description: "Automated blog content pipeline for React and Next.js apps.",
     offers: { "@type": "Offer", price: "19", priceCurrency: "USD" },
   }, null, 2),
-  FAQPage: JSON.stringify({
+  FAQPage: (faq) => JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
-      { "@type": "Question", name: "What is AutoBlogWriter?", acceptedAnswer: { "@type": "Answer", text: "An SDK for automating blog content pipelines in Next.js and React apps." } },
-      { "@type": "Question", name: "How long does setup take?", acceptedAnswer: { "@type": "Answer", text: "Most developers are live in under 5 minutes." } },
+      {
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      },
     ],
   }, null, 2),
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function SchemaValidatorClient() {
+const GROUPS: Array<{
+  severity: Severity;
+  title: string;
+  icon: LucideIcon;
+  tone: string;
+}> = [
+  { severity: "error", title: "Errors", icon: CircleX, tone: "text-destructive" },
+  { severity: "warning", title: "Warnings", icon: TriangleAlert, tone: "text-foreground" },
+  { severity: "info", title: "Passing", icon: CircleCheck, tone: "text-primary" },
+];
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+type SchemaValidatorClientProps = {
+  faqSample: FaqSample;
+  copyLabel: string;
+  clearLabel: string;
+};
+
+export function SchemaValidatorClient({
+  faqSample,
+  copyLabel,
+  clearLabel,
+}: SchemaValidatorClientProps) {
   const [input, setInput] = useState("");
   const [result, setResult] = useState<SchemaValidation | null>(null);
   const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
   const validate = useCallback(() => {
     if (!input.trim()) return;
     setResult(validateSchema(input));
   }, [input]);
 
-  const loadExample = (type: string) => {
-    setInput(EXAMPLES[type]);
+  const replaceInput = (value: string) => {
+    setInput(value);
     setResult(null);
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(input);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(input);
+    } catch {
+      return;
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    clearTimeout(copiedTimer.current);
+    copiedTimer.current = setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleClear = () => {
-    setInput("");
-    setResult(null);
-  };
-
-  const errors = result?.results.filter((r) => r.severity === "error") ?? [];
-  const warnings = result?.results.filter((r) => r.severity === "warning") ?? [];
-  const infos = result?.results.filter((r) => r.severity === "info") ?? [];
+  const count = (severity: Severity) =>
+    result?.results.filter((item) => item.severity === severity).length ?? 0;
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main>
-        {/* ── Header ── */}
-        <div className="bg-white border-b border-gray-100">
-          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-base/7 font-semibold text-primary">Free Tool</p>
-              <h1 className="mt-2 text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-                JSON-LD Schema Validator
-              </h1>
-              <p className="mt-4 text-lg text-gray-600">
-                Paste your structured data and instantly check for missing required fields, rich result eligibility, and common mistakes.
-                No account needed.
-              </p>
-              <p className="mt-3 text-sm text-gray-500">
-                Supports Article, BlogPosting, SoftwareApplication, FAQPage, Organization, WebSite, Product, and more.
-              </p>
-            </div>
-          </div>
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+      <div className="min-w-0">
+        <h2 className="type-h3">
+          <label htmlFor="json-ld-input">Your JSON-LD</label>
+        </h2>
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Load example">
+          <span aria-hidden="true" className="type-small text-text-secondary">
+            Load example:
+          </span>
+          {Object.entries(EXAMPLES).map(([type, build]) => (
+            <Button
+              key={type}
+              type="button"
+              variant="outline"
+              size="compact"
+              onClick={() => replaceInput(build(faqSample))}
+            >
+              {type}
+            </Button>
+          ))}
         </div>
 
-        {/* ── Main tool ── */}
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <textarea
+          id="json-ld-input"
+          value={input}
+          onChange={(event) => setInput(event.target.value)}
+          className="code-block type-code mt-3 block h-[26rem] w-full resize-y rounded-[0.625rem] border-input bg-background px-4 py-3"
+          spellCheck={false}
+        />
 
-            {/* Left: Input */}
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-gray-900">Your JSON-LD</h2>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-500">Load example:</span>
-                  {Object.keys(EXAMPLES).map((type) => (
-                    <button
-                      key={type}
-                      onClick={() => loadExample(type)}
-                      className="rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-200 transition-colors"
-                    >
-                      {type}
-                    </button>
-                  ))}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Button type="button" onClick={validate} disabled={!input.trim()}>
+            Validate Schema
+          </Button>
+          <Button type="button" variant="outline" size="icon" aria-label={copyLabel} title={copyLabel} className="size-12" onClick={handleCopy}>
+            <Copy aria-hidden="true" strokeWidth={1.75} />
+          </Button>
+          <Button type="button" variant="outline" size="icon" aria-label={clearLabel} title={clearLabel} className="size-12" onClick={() => replaceInput("")}>
+            <Eraser aria-hidden="true" strokeWidth={1.75} />
+          </Button>
+          <p role="status" className="type-small text-text-secondary">
+            {copied ? "Copied to clipboard" : ""}
+          </p>
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        <h2 id="validation-results" className="type-h3">
+          Validation Results
+        </h2>
+        {/* Only the summary is announced. The full list below can be long. */}
+        <div role="status" aria-labelledby="validation-results" className="mt-3">
+          {result ? (
+            <Card className="bg-surface-2">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex gap-3">
+                  {result.valid ? (
+                    <CircleCheck aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-primary" />
+                  ) : (
+                    <CircleX aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-destructive" />
+                  )}
+                  <div>
+                    <p className="font-semibold">
+                      {result.valid ? "Valid schema" : "Schema has errors"}
+                    </p>
+                    <p className="type-small text-text-secondary">
+                      {result.type ?? "Unknown type"} · {plural(count("error"), "error")} ·{" "}
+                      {plural(count("warning"), "warning")}
+                    </p>
+                  </div>
                 </div>
+                <p className="type-h3 shrink-0 tabular-nums">
+                  {result.score}
+                  <span className="type-small font-normal text-text-secondary"> / 100</span>
+                </p>
               </div>
+            </Card>
+          ) : (
+            <p className="type-body grid min-h-44 place-items-center rounded-[0.625rem] border border-border p-6 text-center text-text-secondary">
+              Results will appear here after validation
+            </p>
+          )}
+        </div>
 
-              <div className="relative">
-                <textarea
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={`Paste your JSON-LD schema here...\n\n{\n  "@context": "https://schema.org",\n  "@type": "BlogPosting",\n  ...\n}`}
-                  className="w-full h-[420px] rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 font-mono text-sm text-gray-800 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
-                  spellCheck={false}
-                />
-                <div className="absolute top-3 right-3 flex gap-1">
-                  <button onClick={handleCopy} title="Copy" className="rounded-md p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-600 transition-colors">
-                    <ClipboardDocumentIcon className="size-4" />
-                  </button>
-                  <button onClick={handleClear} title="Clear" className="rounded-md p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-600 transition-colors">
-                    <ArrowPathIcon className="size-4" />
-                  </button>
-                </div>
-              </div>
-
-              <button
-                onClick={validate}
-                disabled={!input.trim()}
-                className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                Validate Schema
-              </button>
-
-              {copied && <p className="text-center text-xs text-primary">Copied to clipboard</p>}
-            </div>
-
-            {/* Right: Results */}
-            <div className="flex flex-col gap-4">
-              <h2 className="text-sm font-semibold text-gray-900">Validation Results</h2>
-
-              {!result && (
-                <div className="flex h-[420px] items-center justify-center rounded-xl border border-dashed border-gray-200 bg-gray-50">
-                  <p className="text-sm text-gray-400">Results will appear here after validation</p>
-                </div>
-              )}
-
-              {result && (
-                <div className="flex flex-col gap-4">
-                  <div className={`rounded-xl border p-5 ${result.valid ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50"}`}>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        {result.valid
-                          ? <CheckCircleIcon className="size-7 text-green-600" />
-                          : <XCircleIcon className="size-7 text-red-500" />
-                        }
-                        <div>
-                          <p className={`text-sm font-semibold ${result.valid ? "text-green-800" : "text-red-700"}`}>
-                            {result.valid ? "Valid schema" : "Schema has errors"}
-                          </p>
-                          <p className="text-xs text-gray-500 mt-0.5">
-                            {result.type ?? "Unknown type"} · {errors.length} error{errors.length !== 1 ? "s" : ""} · {warnings.length} warning{warnings.length !== 1 ? "s" : ""}
-                          </p>
+        {result ? (
+          <div className="mt-6 space-y-6">
+            {GROUPS.filter((group) => count(group.severity) > 0).map((group) => (
+              <div key={group.severity}>
+                <h3 className="font-semibold">{group.title}</h3>
+                <ul className="mt-2 border-t border-border">
+                  {result.results
+                    .filter((item) => item.severity === group.severity)
+                    .map((item, index) => (
+                      <li key={`${item.field}-${index}`} className="flex gap-3 border-b border-border py-3">
+                        <group.icon aria-hidden="true" strokeWidth={1.75} className={`size-5 shrink-0 ${group.tone}`} />
+                        <div className="min-w-0">
+                          <p className="type-code break-words">{item.field}</p>
+                          <p className="type-small break-words text-text-secondary">{item.message}</p>
                         </div>
-                      </div>
-                      <div className="text-right">
-                        <p className={`text-3xl font-bold ${result.score >= 80 ? "text-green-700" : result.score >= 50 ? "text-yellow-600" : "text-red-600"}`}>
-                          {result.score}
-                        </p>
-                        <p className="text-xs text-gray-500">/ 100</p>
-                      </div>
-                    </div>
-                    <div className="mt-4 h-1.5 w-full rounded-full bg-white/60">
-                      <div
-                        className={`h-1.5 rounded-full transition-all ${result.score >= 80 ? "bg-green-500" : result.score >= 50 ? "bg-yellow-400" : "bg-red-400"}`}
-                        style={{ width: `${result.score}%` }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2 max-h-[320px] overflow-y-auto pr-1">
-                    {errors.length > 0 && (
-                      <div>
-                        <p className="text-xs font-semibold text-red-600 uppercase tracking-wide mb-2">Errors</p>
-                        {errors.map((r, i) => (
-                          <div key={i} className="flex gap-2.5 rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 mb-1.5">
-                            <XCircleIcon className="size-4 shrink-0 text-red-500 mt-0.5" />
-                            <div>
-                              <p className="text-xs font-mono font-medium text-red-700">{r.field}</p>
-                              <p className="text-xs text-red-600 mt-0.5">{r.message}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    {warnings.length > 0 && (
-                      <div>
-                        <p className="text-xs font-semibold text-yellow-600 uppercase tracking-wide mb-2 mt-1">Warnings</p>
-                        {warnings.map((r, i) => (
-                          <div key={i} className="flex gap-2.5 rounded-lg border border-yellow-100 bg-yellow-50 px-3 py-2.5 mb-1.5">
-                            <ExclamationTriangleIcon className="size-4 shrink-0 text-yellow-500 mt-0.5" />
-                            <div>
-                              <p className="text-xs font-mono font-medium text-yellow-700">{r.field}</p>
-                              <p className="text-xs text-yellow-700 mt-0.5">{r.message}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    {infos.length > 0 && (
-                      <div>
-                        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2 mt-1">Passing</p>
-                        {infos.map((r, i) => (
-                          <div key={i} className="flex gap-2.5 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2.5 mb-1.5">
-                            <CheckCircleIcon className="size-4 shrink-0 text-green-500 mt-0.5" />
-                            <div>
-                              <p className="text-xs font-mono font-medium text-gray-600">{r.field}</p>
-                              <p className="text-xs text-gray-500 mt-0.5">{r.message}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* ── Info section ── */}
-          <div className="mt-20 border-t border-gray-100 pt-16">
-            <div className="mx-auto max-w-3xl">
-              <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Why JSON-LD schema matters</h2>
-              <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-3 text-sm text-gray-600">
-                <div>
-                  <p className="font-semibold text-gray-900 mb-2">Rich results eligibility</p>
-                  <p>Google uses structured data to generate rich results — star ratings, FAQ dropdowns, article details. Missing required fields disqualifies your page entirely.</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900 mb-2">AI citation signals</p>
-                  <p>AI systems like Google's AI Overviews and Perplexity use schema to understand authorship, dates, and content type. Clean schema improves your chances of being cited.</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900 mb-2">Programmatic enforcement</p>
-                  <p>The best time to catch schema errors is at generation time, not after publishing. AutoBlogWriter enforces valid schema on every post automatically.</p>
-                </div>
+                      </li>
+                    ))}
+                </ul>
               </div>
-              <div className="mt-10 rounded-xl border border-gray-200 bg-gray-50 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-sm font-semibold text-gray-900">Want schema generated and validated automatically?</p>
-                  <p className="text-sm text-gray-500 mt-1">AutoBlogWriter enforces valid JSON-LD on every post — no manual checking needed.</p>
-                </div>
-                <Link
-                  href="https://app.autoblogwriter.app/signup"
-                  className="inline-flex h-10 shrink-0 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 transition-colors"
-                >
-                  Start Free Trial
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
-      </main>
-      <Footer />
+        ) : null}
+      </div>
     </div>
   );
 }

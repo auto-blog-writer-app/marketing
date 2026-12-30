@@ -1,97 +1,67 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-
-import { getSignupUrl } from "@/lib/links";
+import { CloseBand } from "@/components/CTA";
+import { OperatorByline } from "@/components/OperatorByline";
+import { PageHero } from "@/components/PageHero";
+import { PageShell } from "@/components/PageShell";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { CalendarScreen } from "@/components/ProductStudio";
+import { Heading, Section } from "@/components/Section";
+import { TrackedLink } from "@/components/TrackedLink";
+import { copy, copyTemplate } from "@/lib/copy";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
-const title = "About | AutoBlogWriter";
-const description =
-  "Learn why AutoBlogWriter was built for developers and product teams that need API-first, repeatable content operations.";
-
 export const metadata = buildPageMetadata({
-  title,
-  description,
+  title: copy("meta.routes.aboutTitle"),
+  description: copy("meta.routes.aboutDescription"),
   path: "/about",
-  type: "article",
 });
 
+const shares = [
+  { who: "AutoBlogWriter", text: copy("about.process.work") },
+  { who: copy("visual.mock.you"), text: copy("about.process.owner") },
+];
+
 export default function AboutPage() {
+  // Stays empty until the owner supplies approved company details.
+  const ownerDetails = copyTemplate("about.identity.ownerOnly");
+
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <p className="text-sm font-medium text-primary mb-3 tracking-wide uppercase">
-            About
-          </p>
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl mb-6">
-            We built the content engine we wanted as developers.
-          </h1>
-          <p className="text-text-secondary text-lg mb-12 leading-relaxed">
-            Engineering teams know content compounds. The problem is execution.
-            Topic research, drafting, SEO metadata, scheduling, and publishing get
-            pushed behind product work. AutoBlogWriter exists to make content a
-            reliable system instead of a side project.
-          </p>
+    <PageShell>
+      <PageHero
+        title={copy("about.intro.h1")}
+        lead={copy("about.intro.lead")}
+        visual={
+          <PhotoSlot id="owner" sizes="(min-width: 75rem) 35rem, 92vw" priority>
+            <CalendarScreen legend={false} className="absolute top-6 right-0 left-6 rounded-r-none border-r-0 lg:top-10 lg:left-10" />
+          </PhotoSlot>
+        }
+      />
 
-          <div className="space-y-10 text-text-secondary leading-relaxed">
-            <section>
-              <h2 className="font-display text-xl font-bold text-foreground mb-3">
-                The gap we saw
-              </h2>
-              <p>
-                Most tools either force you into a generic CMS or stop at AI text
-                generation. Teams still end up stitching together SEO, scheduling,
-                and rendering by hand. We wanted one workflow that fits how
-                React + SSR teams actually ship.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-xl font-bold text-foreground mb-3">
-                How AutoBlogWriter works
-              </h2>
-              <p className="mb-4">
-                AutoBlogWriter handles topic ideation, draft generation, metadata,
-                and publish scheduling in a managed content layer. Your app keeps
-                control of presentation through React components and SDK helpers.
-              </p>
-              <p>
-                The result is a headless blog workflow where AutoBlogWriter is the
-                CMS layer, without maintaining a separate custom backend stack.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-xl font-bold text-foreground mb-3">
-                Who we serve
-              </h2>
-              <p>
-                Our core users are dev founders, indie hackers, and lean growth
-                teams that need consistent organic traffic but cannot justify a
-                full-time content operation.
-              </p>
-            </section>
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row gap-4">
-            <Button variant="accent" asChild>
-              <Link href={getSignupUrl()}>
-                Start Free
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/contact">Get in Touch</Link>
-            </Button>
-          </div>
+      <Section>
+        <Heading level={2}>{copy("about.process.h2")}</Heading>
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-2 lg:gap-16">
+          {shares.map(({ who, text }) => (
+            <div key={who} data-reveal="" className="border-t border-border pt-6">
+              <p className="type-h3">{who}</p>
+              <p className="type-body mt-3 text-text-secondary lg:text-[1.125rem]">{text}</p>
+            </div>
+          ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+        <p className="type-body mt-14 text-text-secondary">
+          <OperatorByline />
+        </p>
+        {ownerDetails ? <p className="type-body prose-cap mt-4">{ownerDetails}</p> : null}
+      </Section>
+
+      <CloseBand title={copy("about.close.h2")}>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <TrackedLink href="/use-cases" section="about_close" className="btn-outline">
+            {copy("nav.bar.examples")}
+          </TrackedLink>
+          <TrackedLink href="/contact" section="about_close" className="btn-outline">
+            {copy("footer.links.contact")}
+          </TrackedLink>
+        </div>
+      </CloseBand>
+    </PageShell>
   );
 }

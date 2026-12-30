@@ -1,67 +1,84 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-import { trackMarketingEvent } from "@/lib/marketingAnalytics";
-import { initPostHog, posthog } from "@/lib/posthog";
+import { useConsent } from "@/lib/consent";
+import { googleTagsWereLoaded, startGoogleTags, stopGoogleTags } from "@/lib/googleTags";
+import { trackPageView } from "@/lib/marketingAnalytics";
+import { resumePostHog, stopPostHog } from "@/lib/posthog";
+import { clearTrackingStorage } from "@/lib/trackingStorage";
 
-function PostHogTracker({ children }: { children: React.ReactNode }) {
+/**
+ * A Google script cannot be unloaded. After consent is withdrawn, internal links
+ * do a full page load so the old script is gone, and link decoration is removed.
+ */
+function leaveStaleTagsBehind(event: MouseEvent): void {
+  if (!googleTagsWereLoaded() || !(event.target instanceof Element)) {
+    return;
+  }
+  const link = event.target.closest("a");
+  if (!link?.href) {
+    return;
+  }
+  const url = new URL(link.href);
+  if (url.searchParams.has("_gl")) {
+    url.searchParams.delete("_gl");
+    link.href = url.toString();
+  }
+  const samePage = url.origin === location.origin && url.pathname === location.pathname;
+  if (!samePage) {
+    event.stopImmediatePropagation();
+  }
+}
+
+function ConsentedTracking() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const query = useSearchParams().toString();
+  const consent = useConsent();
+  const wasAccepted = useRef(false);
+  const lastPage = useRef<string | null>(null);
 
   useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    let idleId: number | undefined;
-
-    const startPostHog = () => {
-      initPostHog();
-    };
-
-    if ("requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(startPostHog, { timeout: 5000 });
-    } else {
-      timeoutId = setTimeout(startPostHog, 3000);
-    }
-
-    return () => {
-      if (idleId !== undefined && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== undefined) {
-        clearTimeout(timeoutId);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!pathname) {
+    if (consent === "accepted") {
+      wasAccepted.current = true;
+      resumePostHog();
+      startGoogleTags();
       return;
     }
 
-    let currentUrl = `${window.location.origin}${pathname}`;
-    const query = searchParams.toString();
-    if (query) {
-      currentUrl += `?${query}`;
+    if (wasAccepted.current) {
+      stopPostHog();
+      stopGoogleTags();
+      wasAccepted.current = false;
+      lastPage.current = null;
     }
-
-    if (posthog.__loaded) {
-      posthog.capture("$pageview", { $current_url: currentUrl });
+    if (consent === "declined") {
+      clearTrackingStorage();
     }
+    window.addEventListener("click", leaveStaleTagsBehind, true);
+    return () => window.removeEventListener("click", leaveStaleTagsBehind, true);
+  }, [consent]);
 
-    trackMarketingEvent("marketing_page_viewed", {
-      page_path: `${pathname}${query ? `?${query}` : ""}`,
-      page_url: currentUrl,
-    });
-  }, [pathname, searchParams]);
+  useEffect(() => {
+    const page = `${pathname}${query ? `?${query}` : ""}`;
+    if (consent !== "accepted" || lastPage.current === page) {
+      return;
+    }
+    lastPage.current = page;
+    trackPageView(page);
+  }, [consent, pathname, query]);
 
-  return <>{children}</>;
+  return null;
 }
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<>{children}</>}>
-      <PostHogTracker>{children}</PostHogTracker>
-    </Suspense>
+    <>
+      {children}
+      <Suspense fallback={null}>
+        <ConsentedTracking />
+      </Suspense>
+    </>
   );
 }

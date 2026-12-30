@@ -1,16 +1,16 @@
-import Link from "next/link";
-
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import { CloseBand } from "@/components/CTA";
+import { PageHero } from "@/components/PageHero";
+import { PageShell } from "@/components/PageShell";
+import { Heading, Section } from "@/components/Section";
+import { TrackedLink } from "@/components/TrackedLink";
+import { copy } from "@/lib/copy";
+import { DOCS_URL } from "@/lib/links";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Changelog | AutoBlogWriter",
-  description:
-    "Track AutoBlogWriter release notes across CLI and skill launches, SDK updates, publishing reliability, sitemap freshness, and indexing performance.",
+  title: copy("meta.routes.changesTitle"),
+  description: copy("meta.routes.changesDescription"),
   path: "/changelog",
-  type: "article",
 });
 
 type ChangelogEntry = {
@@ -47,7 +47,6 @@ const changelogEntries: ChangelogEntry[] = [
     summary:
       "Improved publish reliability and faster route freshness after live updates.",
     added: [
-      "Event-level publish telemetry to trace draft -> published -> indexed transitions.",
       "Workspace-level publish status indicators for multi-product pipelines.",
     ],
     improved: [
@@ -98,8 +97,7 @@ const changelogEntries: ChangelogEntry[] = [
   {
     version: "v0.9.3",
     date: "January 14, 2026",
-    summary:
-      "Strengthened metadata/schema defaults for safer indexing-ready publishes.",
+    summary: "Strengthened metadata and schema defaults.",
     added: [
       "Additional schema validation checks before publish completion.",
       "Canonical normalization pass for edge-case URL formatting differences.",
@@ -116,11 +114,9 @@ const changelogEntries: ChangelogEntry[] = [
   {
     version: "v0.9.2",
     date: "December 30, 2025",
-    summary:
-      "Refined sitemap regeneration and indexing signal flow for faster discovery.",
+    summary: copy("changes.history.sitemap"),
     added: [
       "Publish-triggered sitemap delta updates per affected content route.",
-      "Optional indexing notification hook support after sitemap updates.",
     ],
     improved: [
       "Sitemap update latency under concurrent publish operations.",
@@ -142,7 +138,6 @@ const changelogEntries: ChangelogEntry[] = [
     ],
     improved: [
       "Developer onboarding copy around content lifecycle automation.",
-      "Docs IA for quicker path from setup to first live indexed post.",
     ],
     fixed: [
       "Inconsistent naming between marketing pages and docs sections.",
@@ -151,99 +146,67 @@ const changelogEntries: ChangelogEntry[] = [
   },
 ];
 
+const closeLinks = [
+  { href: "/architecture", label: copy("dev.routes.architecture") },
+  { href: DOCS_URL, label: copy("footer.links.docs") },
+  { href: "/pricing", label: copy("nav.bar.pricing") },
+];
+
+function ChangeGroup({ title, items }: { title: "Added" | "Improved" | "Fixed"; items: string[] }) {
+  if (items.length === 0) {
+    return null;
+  }
+  return (
+    <div className="mt-8">
+      <h3 className="type-label">{title}</h3>
+      <ul className="type-body mt-2 list-disc space-y-1.5 pl-5 text-text-secondary marker:text-[var(--input)]">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function ChangelogPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main className="bg-white pb-20">
-        <section className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-base/7 font-semibold text-primary">Changelog</p>
-            <h1 className="mt-2 text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-              Product updates and release notes
-            </h1>
-            <p className="mt-6 text-base/7 text-gray-700">
-              We ship continuous improvements across the CLI, agentic skill, SDK, publishing reliability, indexing
-              readiness, and SEO workflow automation. Each release summarizes what was <strong>Added</strong>,{" "}
-              <strong>Improved</strong>, and{" "}
-              <strong>Fixed</strong>.
-            </p>
-          </div>
-        </section>
+    <PageShell>
+      <PageHero
+        title="Product updates and release notes"
+        lead={copy("changes.history.lead")}
+      />
 
-        <section className="mx-auto mt-14 max-w-7xl px-6 lg:px-8">
-          <div className="relative">
-            <div className="absolute bottom-0 left-3 top-0 hidden w-px bg-gray-200 md:block" />
-            <div className="space-y-8">
-              {changelogEntries.map((entry) => (
-                <article key={entry.version} className="relative rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:pl-10">
-                  <div className="absolute left-0 top-7 hidden h-2.5 w-2.5 -translate-x-[0.36rem] rounded-full bg-primary md:block" />
-                  <div className="flex flex-wrap items-center gap-3">
-                    <p className="inline-flex rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-semibold text-gray-700">
-                      {entry.version}
-                    </p>
-                    <p className="text-sm text-gray-500">{entry.date}</p>
-                  </div>
-                  <p className="mt-4 text-base/7 text-gray-700">{entry.summary}</p>
-
-                  <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-                    <div>
-                      <h2 className="text-sm font-semibold text-gray-900">Added</h2>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm/6 text-gray-600">
-                        {entry.added.map((item) => (
-                          <li key={`${entry.version}-added-${item}`}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h2 className="text-sm font-semibold text-gray-900">Improved</h2>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm/6 text-gray-600">
-                        {entry.improved.map((item) => (
-                          <li key={`${entry.version}-improved-${item}`}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h2 className="text-sm font-semibold text-gray-900">Fixed</h2>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm/6 text-gray-600">
-                        {entry.fixed.map((item) => (
-                          <li key={`${entry.version}-fixed-${item}`}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              ))}
+      <Section className="lg:pt-24">
+        {changelogEntries.map((entry) => (
+          <article key={entry.version} className="grid gap-x-16 gap-y-5 border-t border-border py-10 lg:grid-cols-[4fr_8fr] lg:py-14">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <Heading level={2} className="lg:text-[2.5rem]">
+                {entry.version}
+              </Heading>
+              <p className="type-small mt-1.5 text-text-tertiary">{entry.date}</p>
             </div>
-          </div>
-        </section>
-
-        <section className="mx-auto mt-16 max-w-7xl px-6 lg:px-8">
-          <div className="rounded-3xl border border-[var(--border-accent)] bg-emerald-50/50 p-8 sm:p-10">
-            <h2 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
-              Want implementation details?
-            </h2>
-            <p className="mt-4 max-w-3xl text-base/7 text-gray-700">
-              Dive into the architecture flow and SDK docs to see exactly how publishing, revalidation, sitemap
-              regeneration, and indexing signals are orchestrated.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button variant="accent" asChild>
-                <Link href="/architecture">View Architecture</Link>
-              </Button>
-              <Button variant="outline" asChild>
-                <Link href="https://docs.autoblogwriter.app/" target="_blank">
-                  Read SDK Docs
-                </Link>
-              </Button>
-              <Button variant="outline" asChild>
-                <Link href="/pricing">View Pricing</Link>
-              </Button>
+            <div className="min-w-0">
+              <p className="type-h3 text-pretty">{entry.summary}</p>
+              <ChangeGroup title="Added" items={entry.added} />
+              <ChangeGroup title="Improved" items={entry.improved} />
+              <ChangeGroup title="Fixed" items={entry.fixed} />
             </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+          </article>
+        ))}
+      </Section>
+
+      <CloseBand>
+        <p className="type-h2 max-w-[26ch] lg:text-[2.75rem]">
+          {copy("changes.history.close")}
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {closeLinks.map((link) => (
+            <TrackedLink key={link.href} href={link.href} section="changelog" className="btn-outline">
+              {link.label}
+            </TrackedLink>
+          ))}
+        </div>
+      </CloseBand>
+    </PageShell>
   );
 }

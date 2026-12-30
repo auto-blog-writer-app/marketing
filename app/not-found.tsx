@@ -1,24 +1,37 @@
-
 import Link from "next/link";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+
+import { PageShell } from "@/components/PageShell";
+import { Heading } from "@/components/Section";
 import { Button } from "@/components/ui/button";
+import { copy } from "@/lib/copy";
+import { buildPageMetadata } from "@/lib/seo-metadata";
+
+// No path, so this page never claims a canonical address. Next adds noindex.
+export const metadata = buildPageMetadata({
+  title: copy("meta.routes.missingTitle"),
+  description: copy("meta.routes.missingDescription"),
+});
 
 export default function NotFound() {
-    return (
-        <div className="min-h-screen bg-background flex flex-col">
-            <Navbar />
-            <main className="flex-1 flex flex-col items-center justify-center text-center px-4">
-                <h1 className="text-9xl font-bold text-primary mb-4">404</h1>
-                <h2 className="text-2xl font-semibold mb-6">Page not found</h2>
-                <p className="text-muted-foreground max-w-md mb-8">
-                    Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.
-                </p>
-                <Button asChild size="lg">
-                    <Link href="/">Go back home</Link>
-                </Button>
-            </main>
-            <Footer />
+  return (
+    <PageShell>
+      <section className="page-hero">
+        <div className="wrap flex min-h-[60vh] flex-col items-center justify-start pt-16 pb-24 text-center lg:pt-24">
+          <p className="type-code text-text-tertiary">404</p>
+          <Heading level={1} className="mt-5 lg:text-[5.75rem]">
+            {copy("missing.recovery.h1")}
+          </Heading>
+          <p className="type-lead mt-6">{copy("missing.recovery.body")}</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Button asChild>
+              <Link href="/">{copy("missing.recovery.home")}</Link>
+            </Button>
+            <Link href="/contact" className="btn-outline min-h-12">
+              {copy("footer.links.contact")}
+            </Link>
+          </div>
         </div>
-    );
+      </section>
+    </PageShell>
+  );
 }

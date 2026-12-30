@@ -1,58 +1,37 @@
 import * as React from "react"
-import * as AccordionPrimitive from "@radix-ui/react-accordion"
-import { ChevronDown } from "lucide-react"
+import { Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const Accordion = AccordionPrimitive.Root
+/**
+ * Native disclosure rows. Closed answers stay in the server HTML, and the rows
+ * open with a mouse, touch, Enter or Space before any script has loaded.
+ */
+function Accordion({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
+    return <div className={cn("grid", className)} {...props} />
+}
 
-const AccordionItem = React.forwardRef<
-    React.ElementRef<typeof AccordionPrimitive.Item>,
-    React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
->(({ className, ...props }, ref) => (
-    <AccordionPrimitive.Item
-        ref={ref}
-        className={cn(
-            "rounded-2xl border border-border bg-surface-2 px-6 transition-colors data-[state=open]:border-[var(--border-accent)]",
-            className
-        )}
-        {...props}
-    />
-))
-AccordionItem.displayName = "AccordionItem"
+function AccordionItem({ className, ...props }: React.ComponentPropsWithoutRef<"details">) {
+    return <details className={cn("faq-item group", className)} {...props} />
+}
 
-const AccordionTrigger = React.forwardRef<
-    React.ElementRef<typeof AccordionPrimitive.Trigger>,
-    React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-    <AccordionPrimitive.Header className="flex">
-        <AccordionPrimitive.Trigger
-            ref={ref}
+function AccordionTrigger({ className, children, ...props }: React.ComponentPropsWithoutRef<"summary">) {
+    return (
+        <summary
             className={cn(
-                "flex flex-1 items-center justify-between py-5 font-medium text-foreground transition-all hover:text-primary [&[data-state=open]>svg]:rotate-180",
+                "flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden",
                 className
             )}
             {...props}
         >
             {children}
-            <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary transition-transform duration-200" />
-        </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
-))
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
+            <Plus aria-hidden="true" strokeWidth={1.75} className="size-5 shrink-0 text-text-secondary transition-[rotate,color] duration-300 group-open:rotate-45 group-hover:text-foreground" />
+        </summary>
+    )
+}
 
-const AccordionContent = React.forwardRef<
-    React.ElementRef<typeof AccordionPrimitive.Content>,
-    React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-    <AccordionPrimitive.Content
-        ref={ref}
-        className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
-        {...props}
-    >
-        <div className={cn("pb-5 pt-0 text-text-secondary", className)}>{children}</div>
-    </AccordionPrimitive.Content>
-))
-AccordionContent.displayName = AccordionPrimitive.Content.displayName
+function AccordionContent({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
+    return <div className={cn("faq-answer type-body max-w-[65ch] pr-8 pb-6 text-text-secondary", className)} {...props} />
+}
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }

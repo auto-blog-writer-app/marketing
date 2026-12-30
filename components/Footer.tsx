@@ -1,55 +1,91 @@
-"use client"
+import Link from "next/link";
 
-import Link from "next/link"
-import { Github, Twitter } from "lucide-react"
+import { ConsentSettings } from "@/components/ConsentSettings";
+import { WordMark } from "@/components/Navbar";
+import { OperatorByline } from "@/components/OperatorByline";
+import { TrackedLink } from "@/components/TrackedLink";
+import { copy } from "@/lib/copy";
+import { consentSettingsText } from "@/lib/consent-text";
+import { developerLinks, helpLinks, primaryLinks, type SiteLink } from "@/lib/site-links";
 
-import { trackMarketingEvent } from "@/lib/marketingAnalytics"
+const linkClass =
+  "inline-flex min-h-11 min-w-11 items-center text-text-secondary transition-colors duration-150 hover:text-foreground";
+
+function LinkGroup({
+  title,
+  links,
+  className,
+}: {
+  title: string;
+  links: SiteLink[];
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <h2 className="font-medium">{title}</h2>
+      <ul className="mt-2">
+        {links.map((link) => (
+          <li key={link.href}>
+            <TrackedLink href={link.href} section="footer" position="footer_link" className={linkClass}>
+              {link.label}
+            </TrackedLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Footer() {
-    return (
-        <footer className="border-t border-border bg-surface-1">
-            <div className="container mx-auto px-4 py-16 md:px-6 md:py-20">
-                <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
-                    <div className="lg:col-span-2">
-                        <Link href="/" className="flex items-center gap-1.5 mb-4" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_logo" })}>
-                            <span className="font-display text-xl font-bold text-foreground tracking-tight">
-                                autoblogwriter
-                            </span>
-                            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                        </Link>
-                        <p className="text-sm text-text-secondary max-w-xs mb-8 leading-relaxed">
-                            AI-powered blog automation for React and SSR apps.
-                        </p>
-                    </div>
+  const productLinks = primaryLinks().filter((link) => link.href !== "/faq");
 
-                    <div className="flex flex-col gap-3">
-                        <h3 className="font-display font-bold text-sm mb-1">Product</h3>
-                        <Link href="/#features" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_product_features" })}>Features</Link>
-                        <Link href="/pricing" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_product_pricing" })}>Pricing</Link>
-                        <Link href="https://docs.autoblogwriter.app/" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_product_docs" })}>Documentation</Link>
-                    </div>
+  return (
+    <footer className="type-small border-t border-border">
+      <div className="wrap pt-14 pb-8 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-5">
+            <Link
+              href="/"
+              aria-label={copy("nav.bar.home")}
+              className="type-wordmark mb-2 inline-flex min-h-11 items-center gap-2.5"
+            >
+              <WordMark />
+            </Link>
+            <p className="max-w-xs text-text-secondary">{copy("footer.links.line")}</p>
+            <p className="mt-4 max-w-xs text-text-secondary">
+              <OperatorByline />
+            </p>
+          </div>
+          <LinkGroup
+            title={copy("footer.links.product")}
+            links={productLinks}
+            className="lg:col-span-3"
+          />
+          <LinkGroup
+            title={copy("footer.links.help")}
+            links={helpLinks()}
+            className="lg:col-span-2"
+          />
+          <LinkGroup
+            title={copy("footer.links.technical")}
+            links={developerLinks()}
+            className="col-span-2"
+          />
+        </div>
 
-                    <div className="flex flex-col gap-3">
-                        <h3 className="font-display font-bold text-sm mb-1">Resources</h3>
-                        <Link href="/blog" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_blog" })}>Blog</Link>
-                        <Link href="/#how-it-works" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_how_it_works" })}>How It Works</Link>
-                        <Link href="/faq" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_faq" })}>FAQ</Link>
-                        <Link href="/tools/schema-validator" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_resources_faq" })}>Schema Validator</Link>
-                    </div>
-
-                    <div className="flex flex-col gap-3">
-                        <h3 className="font-display font-bold text-sm mb-1">Company</h3>
-                        <Link href="/about" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_company_about" })}>About</Link>
-                        <Link href="/contact" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_company_contact" })}>Contact</Link>
-                        <Link href="/terms" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_company_terms" })}>Terms</Link>
-                        <Link href="/privacy" className="text-sm text-text-secondary hover:text-foreground transition-colors" onClick={() => trackMarketingEvent("marketing_nav_clicked", { section: "footer", position: "footer_company_privacy" })}>Privacy</Link>
-                    </div>
-                </div>
-
-                <div className="mt-16 pt-8 border-t border-border text-sm text-text-tertiary">
-                    <p>&copy; {new Date().getFullYear()} AutoBlogWriter. All rights reserved.</p>
-                </div>
-            </div>
-        </footer>
-    )
+        <div className="mt-12 flex flex-wrap items-center gap-x-6 border-t border-border pt-4 text-text-secondary">
+          <p className="mr-auto py-2">
+            {copy("footer.links.copyright", { year: new Date().getFullYear() })}
+          </p>
+          <Link href="/privacy" className={linkClass}>
+            {copy("footer.links.privacy")}
+          </Link>
+          <Link href="/terms" className={linkClass}>
+            {copy("footer.links.terms")}
+          </Link>
+          <ConsentSettings text={consentSettingsText()} />
+        </div>
+      </div>
+    </footer>
+  );
 }

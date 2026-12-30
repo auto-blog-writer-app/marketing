@@ -1,59 +1,89 @@
+import { copy } from "./copy";
+import { faqGroups } from "./faq-data";
+import { OPERATOR_URL, SUPPORT_EMAIL } from "./links";
+import { planList, plans, type MarketingPlan } from "./marketing-plans";
+
 const SITE_URL = "https://autoblogwriter.app";
 
-const SITE_DESCRIPTION =
-  "AutoBlogWriter is the API and SDK platform for agentic SEO execution. Generate posts, images, and social content, then publish through reliable workflows with indexing-ready metadata.";
+const summary = copy("meta.schema.summary");
+const ORGANIZATION_ID = `${OPERATOR_URL}#organization`;
 
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "AutoBlogWriter",
-  url: SITE_URL,
-  logo: `${SITE_URL}/og-image.png`,
-  description: SITE_DESCRIPTION,
-  sameAs: [
-    "https://www.npmjs.com/package/@autoblogwriter/sdk",
-    "https://github.com/auto-blog-writer-app",
-  ],
+  "@id": ORGANIZATION_ID,
+  name: copy("operator.identity.name"),
+  url: OPERATOR_URL,
+  description: copy("operator.identity.byline", { operator: copy("operator.identity.name") }),
   contactPoint: {
     "@type": "ContactPoint",
-    email: "support@autoblogwriter.app",
-    contactType: "customer support",
+    email: SUPPORT_EMAIL,
+    contactType: copy("meta.schema.support"),
   },
 };
+
+const publisher = { "@id": ORGANIZATION_ID };
 
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "AutoBlogWriter",
   url: SITE_URL,
-  description: SITE_DESCRIPTION,
+  description: summary,
+  publisher,
 };
 
-export const softwareApplicationSchema = {
+function monthlyOffer(plan: MarketingPlan) {
+  const price = String(plan.monthlyCents / 100);
+  return {
+    "@type": "Offer",
+    name: plan.name,
+    price,
+    priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "USD",
+      unitCode: "MON",
+    },
+    url: `${SITE_URL}/pricing`,
+  };
+}
+
+const application = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "AutoBlogWriter",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   url: SITE_URL,
-  description: SITE_DESCRIPTION,
-  offers: {
-    "@type": "AggregateOffer",
-    lowPrice: "19",
-    highPrice: "149",
-    priceCurrency: "USD",
-    offerCount: 3,
-    url: `${SITE_URL}/pricing`,
-  },
-  featureList: [
-    "Agentic SEO workflow orchestration",
-    "Structured metadata and schema generation",
-    "Programmatic content scheduling",
-    "Prompt-to-output blog post and image generation",
-    "Managed content layer for modern app stacks",
-    "Multi-workspace content pipelines",
-    "Publishing automation with deployment hooks",
-  ],
+  description: summary,
+  publisher,
+};
+
+/** Home shows only the Starter price. */
+export const homeApplicationSchema = {
+  ...application,
+  offers: monthlyOffer(plans.starter),
+};
+
+export const pricingSchema = {
+  ...application,
+  // The operator is named in full here because Organization itself is on the home page.
+  publisher: { "@type": "Organization", ...publisher, name: organizationSchema.name, url: OPERATOR_URL },
+  offers: planList.map(monthlyOffer),
+};
+
+export const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((group) =>
+    group.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  ),
 };
 
 export function buildBreadcrumbSchema(
